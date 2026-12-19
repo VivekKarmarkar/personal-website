@@ -40,6 +40,7 @@ import ClaudeCodeLM from './pages/ClaudeCodeLM'
 import ClaudeSense from './pages/ClaudeSense'
 import AgenticAlgorithmDiscovery from './pages/AgenticAlgorithmDiscovery'
 import AgenticResearchVsProduct from './pages/AgenticResearchVsProduct'
+import AstraBenchmarking from './pages/AstraBenchmarking'
 
 function App() {
   return (
@@ -86,6 +87,7 @@ function App() {
         <Route path="/claudesense" element={<ClaudeSense />} />
         <Route path="/agentic-algorithm-discovery" element={<AgenticAlgorithmDiscovery />} />
         <Route path="/agentic-research-vs-product" element={<AgenticResearchVsProduct />} />
+        <Route path="/gpt-6-3-astra-external-benchmarking" element={<AstraBenchmarking />} />
       </Routes>
     </BrowserRouter>
   )

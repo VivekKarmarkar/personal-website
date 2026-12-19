@@ -68,11 +68,11 @@ export const lines = {
     id: 'W',
     name: 'W Train',
     fullName: 'Writing',
-    description: 'Long-form essays and position papers, co-authored with Claude',
+    description: 'Long-form essays and position papers co-authored with Claude, plus my own notes',
     direction: 'All Islands Express',
     color: 'mta-brown',
     colorHex: '#996633',
-    stations: ['agentic-algorithm-discovery', 'agentic-research-vs-product'],
+    stations: ['agentic-algorithm-discovery', 'agentic-research-vs-product', 'gpt-6-3-astra-external-benchmarking'],
   },
   G: {
     id: 'G',

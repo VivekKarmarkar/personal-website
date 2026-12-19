@@ -152,6 +152,14 @@ export const stations = {
     description: 'Why one-shotting works for research and fails for novel products',
     url: '/agentic-research-vs-product',
   },
+  'gpt-6-3-astra-external-benchmarking': {
+    id: 'gpt-6-3-astra-external-benchmarking',
+    name: 'GPT 6.3 Astra',
+    fullName: 'GPT 6.3 Astra “External Benchmarking”',
+    position: 60,
+    description: 'Seven kinds of demos that caught my attention',
+    url: '/gpt-6-3-astra-external-benchmarking',
+  },
   'imu-le': {
     id: 'imu-le',
     name: 'IMU-LE',
