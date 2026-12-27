@@ -212,3 +212,11 @@ Source: `song-bench/index.html`, one offline HTML file: a canvas waveform player
 **Benchmark titles (Vivek, 2026-12-26):** each page title carries the icon from its card (`<BenchTitle id="…" />`), and nothing sits beside it. "11 songs · Under 4 s" and "Session 01" were removed as "irrelevant information".
 
 **Benchmark tags (Vivek, 2026-12-26):** each card has three tags from its data entry: `model` (orange), `capability` (sky) and `space` (green, `DevRel` for both so far), in the project pages' tag colors.
+
+### SoundBench — 2026-12-27 — Pattern A — third benchmark page
+
+The source was three original MP3s from the OpenAI Sound experiment, covering the Deccan Queen at Pune Junction, the Tejas Rajdhani at New Delhi and the F train at Lexington Avenue–63rd Street. The files are unchanged in `public/sound-bench/`. There was no article, demo video or standalone page.
+
+Vivek wanted a lean page for the three recordings. `src/pages/benchmarks/SoundBench.jsx` uses the shared benchmark layout and title, a single listening question and one player per announcement. Each clip has its own illustration, a seekable waveform measured from the MP3 and a download link. Track data lives in `src/data/soundBench.json`.
+
+As on SongBench, the player stays dark in either theme. Phones use the full row for the waveform in portrait. In landscape, extra space at the sides keeps the fixed theme button away from the controls as the page scrolls.
