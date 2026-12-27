@@ -450,7 +450,7 @@ function VoiceFlowDiagram() {
 }
 
 // ── Install command with a copy button ──────────────────────────────
-const INSTALL_COMMAND = 'npx plugins add VivekKarmarkar/claude-code-lm'
+const INSTALL_COMMAND = 'npx plugins add VivekKarmarkar/nblm-podcast-api'
 
 function InstallCommand() {
   const [copied, setCopied] = useState(false)
@@ -739,7 +739,7 @@ export default function ClaudeCodeLM() {
             <InstallCommand />
             <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2">
             <a
-              href="https://github.com/VivekKarmarkar/claude-code-lm"
+              href="https://github.com/VivekKarmarkar/nblm-podcast-api"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 min-h-11 text-dark-muted hover:text-white transition-colors"
@@ -750,7 +750,7 @@ export default function ClaudeCodeLM() {
               View on GitHub
             </a>
             <a
-              href="https://skills.sh/VivekKarmarkar/claude-code-lm"
+              href="https://skills.sh/VivekKarmarkar/nblm-podcast-api"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 min-h-11 text-dark-muted hover:text-white transition-colors"
