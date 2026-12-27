@@ -22,7 +22,7 @@ export default function ClaudeCodeProjects() {
 
         <section>
           <h2>Finding it</h2>
-          <p>I have a Claude Code skill, <code>/cc-team-tweets</code>, that goes on Twitter and tells me what’s new with Claude Code. A couple of months ago it brought up Boris Cherny’s setup with Claude Code projects and cloud sessions. The architecture Boris was talking about was an orchestrator creating its own threads and sessions to handle very complicated, integrated work. I really wanted that, without needing my laptop.</p>
+          <p>I have a Claude Code skill, <code>/cc-team-summarized-tweets</code>, that goes through the Claude Code team’s tweets and gives me a short, plain summary of what’s new. A couple of months ago it brought up Boris Cherny’s setup with Claude Code projects and cloud sessions. The architecture Boris was talking about was an orchestrator creating its own threads and sessions to handle very complicated, integrated work. I really wanted that, without needing my laptop.</p>
           <p>But I couldn’t find it. I went to the phone app and clicked on projects, and it looked like the old projects, which I had already tried and did not like. Then I ran my skill again, saw the same discussion, and thought maybe I’d missed something. On claude.ai/code, projects looked a little different, but I had to really look, because the UI was not clear enough. It was while talking to another Claude Code session that I saw that it’s in beta, that Claude Code acts as a coordinator, and that it can run in the cloud. Okay, great.</p>
         </section>
 
