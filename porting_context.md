@@ -223,3 +223,5 @@ As on SongBench, the player stays dark in either theme. Phones use the full row 
 
 **SoundBench follow-up (Vivek, 2026-12-27):** Codex built and shipped the page (PR 13) from a cloud session, and Claude added the text. The write-up is condensed from Vivek's dictation. It has no "mental model" part, because he didn't give one for this benchmark. The card question now names the F train.
 **Model label:** OpenAI's Sound System Card (https://deploymentsafety.openai.com/sound, 2026-12-23) says a separate model, trained to generate audio from text, makes these sounds in ChatGPT and Codex. GPT Astra 6.3 can direct it but doesn't make the audio, so the tag stays `OpenAI Sound`. The capability tag uses OpenAI's own term, `Sound generation`.
+
+**Benchmark tag layout (Vivek, 2026-12-27):** the tags must sit the same way on every card. They used to wrap by word length, so on wider phones SoundBench broke in a different place from the other two. `Benchmarks.jsx` now fixes the rows: on phones, model on its own line with capability and space together below; from 640px, all three in one row; under 350px, one per line.
