@@ -294,10 +294,10 @@ export default function SongBench() {
             {/* Vivek's write-up, condensed from his Medium article */}
             <div className="mt-6 max-w-[72ch] space-y-3 text-[17px] leading-[1.7] text-pretty">
               <p>
-                I think of “audio understanding” in terms of how I process audio: I listen to acoustic input, process it and take a subsequent action. When OpenAI announced that GPT Astra 6.3 has “audio understanding”, I wanted to test if my “mental model” made sense. So I came up with an experiment called “SongBench”, which is about guessing a song just by hearing the initial bit of the song.
+                OpenAI just announced that GPT Astra 6.3 has “audio understanding”. But what does “audio understanding” even mean? Here is a mental model I use to make sense of the term: I listen to acoustic input, process it and take a subsequent action.
               </p>
               <p>
-                This is primarily a case of an acoustic input to my brain, my brain processing it and checking its knowledge base, and producing an action signaling song recognition. I thought that if GPT Astra 6.3 has “audio understanding”, it too should be able to guess famous songs from their initial bits, and indeed it was able to do so…
+                Guessing a song fits this mental model well: there is an acoustic input to my brain, my brain processes it and checks its knowledge base, and produces an action signaling song recognition. So, can GPT Astra 6.3 identify famous tunes from their first few seconds? Indeed, it was able to do so…
               </p>
               <p className="text-sm">
                 <a href={article} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline underline-offset-4">
@@ -307,7 +307,7 @@ export default function SongBench() {
             </div>
           </header>
 
-          {/* The text around the player comes from the SongBench README */}
+          {/* The text above the player comes from the SongBench README */}
           <section aria-labelledby="sb-challenge" className="mt-8">
             <h2 id="sb-challenge">Can you name a song from the same few seconds GPT Astra 6.3 heard?</h2>
             <p className="note mt-2">
@@ -315,12 +315,6 @@ export default function SongBench() {
             </p>
             <Player />
           </section>
-
-          <footer className="note mt-8 space-y-3">
-            <p>To test native audio understanding, we gave GPT Astra 6.3 shuffled, unlabeled openings. If it held off on a guess, it heard a longer clip starting at the same point. We recorded its first title before checking the answer. Some songs had come up earlier in the project, so the model still had that context.</p>
-            <p>The marker shows <strong>how much audio the model heard</strong> when it first named the song correctly. A shorter clip might also have worked. The experiment didn't time how long the model took to respond.</p>
-            <p>We picked 11 songs the model got right on its first guess with less than four seconds of audio. That selection can't tell you its overall accuracy. The player replays the clips and shows the recorded results without calling a model.</p>
-          </footer>
         </div>
       </main>
     </BenchLayout>

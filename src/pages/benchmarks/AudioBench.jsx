@@ -511,10 +511,10 @@ export default function AudioBench() {
             </div>
             <div className="mt-4 max-w-[72ch] space-y-3 text-[17px] leading-[1.7] text-pretty">
               <p>
-                I think of “audio understanding” in terms of how I process audio: I listen to acoustic input, process it and take a subsequent action. When OpenAI announced that GPT Astra 6.3 has “audio understanding”, I wanted to test if my “mental model” made sense. So I came up with an experiment called “AudioBench”, which analyzes audio clips beyond just transcribing them.
+                OpenAI just announced that GPT Astra 6.3 has “audio understanding”. But what does “audio understanding” even mean? Here is a mental model I use to make sense of the term: I listen to acoustic input, process it and take a subsequent action.
               </p>
               <p>
-                I expected GPT Astra 6.3 to go beyond text transcription and identify what a human instinctively would, like the narrator’s accent, gender and tone. I was also curious if it could report features that a human could have guessed easily if they were paying attention. Finally, I wanted to know if it could go beyond what a human would do even if they were paying full attention. Astra 6.3 did not disappoint…
+                So, what can GPT Astra 6.3 hear in an audio clip beyond just transcribing it? I expected it to identify what a human instinctively would, like the narrator’s accent, gender and tone. I was also curious if it could report features that a human could have guessed easily if they were paying attention. Finally, I wanted to know if it could go beyond what a human would do even if they were paying full attention. Astra 6.3 did not disappoint…
               </p>
               <p className="text-sm">
                 <a href={article} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline underline-offset-4">
