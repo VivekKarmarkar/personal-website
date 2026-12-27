@@ -3,7 +3,7 @@ export const benchmarks = [
   {
     id: 'sound-bench',
     title: 'SoundBench',
-    description: 'Can OpenAI Sound generate realistic train announcements? Enjoy the results for the Deccan Queen, Rajdhani Express and the F train.',
+    description: 'Can OpenAI Sound generate realistic multilingual train announcements? Three trains, three languages.',
     model: 'OpenAI Sound',
     capability: 'Audio generation',
     space: 'DevRel',
