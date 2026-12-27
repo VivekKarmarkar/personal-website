@@ -1,0 +1,96 @@
+/* The interactive diagram in the Claude Code Projects essay. */
+.cf {
+  --cf-ask: #f97316;
+  --cf-done: #4ade80;
+  --cf-card: #161b22;
+  --cf-edge: #3a424d;
+  --cf-area: #10141a;
+  margin: 2.5rem 0;
+  padding: 20px 16px;
+  border: 1px solid var(--cf-edge);
+  border-radius: 16px;
+  display: grid;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+[data-theme="light"] .cf {
+  --cf-ask: #c2410c;
+  --cf-done: #15803d;
+  --cf-card: #ffffff;
+  --cf-edge: #cfd4da;
+  --cf-area: #f5f6f8;
+}
+
+.cf-canvas {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.cf-canvas text {
+  text-anchor: middle;
+  fill: var(--color-dark-text);
+}
+
+.cf-canvas .cf-label { font-size: 11.5px; font-weight: 700; }
+.cf-canvas .cf-note { font-size: 12px; fill: var(--color-dark-muted); }
+.cf-cloud { fill: var(--cf-area); stroke: var(--cf-edge); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.cf-line { fill: none; stroke: var(--cf-edge); stroke-width: 2; transition: stroke 0.3s; }
+.cf-line.cf-on { stroke: var(--cf-ask); }
+.cf-line.cf-on.cf-back { stroke: var(--cf-done); }
+.cf-dot { fill: var(--cf-ask); }
+.cf-dot.cf-back { fill: var(--cf-done); }
+
+.cf-node { cursor: pointer; outline: none; }
+.cf-node rect, .cf-laptop rect {
+  fill: var(--cf-card);
+  stroke: var(--cf-edge);
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+.cf-node:hover rect { stroke: var(--color-dark-muted); }
+.cf-node.cf-on rect { stroke: var(--cf-ask); stroke-width: 2.5; }
+.cf-node:focus-visible rect { stroke: var(--color-dark-text); stroke-width: 3; }
+.cf-laptop { opacity: 0.5; }
+.cf-laptop rect { stroke-dasharray: 4 4; }
+
+.cf-side { display: flex; flex-direction: column; gap: 16px; }
+.cf-detail { min-height: 172px; }
+.prose-medium .cf-detail p { margin: 0; }
+.prose-medium .cf-detail .cf-count { font-size: 13px; color: var(--color-dark-muted); }
+.prose-medium .cf-detail .cf-title { margin: 2px 0 6px; font-size: 18px; font-weight: 700; line-height: 1.35; }
+
+.cf-controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.cf-controls button {
+  min-height: 44px;
+  border: 1px solid var(--cf-edge);
+  border-radius: 10px;
+  color: var(--color-dark-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cf-controls button:hover { border-color: var(--color-dark-muted); }
+.cf-controls .cf-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 104px;
+  padding: 0 16px;
+  background: var(--cf-ask);
+  border-color: var(--cf-ask);
+  color: #0a0a0a;
+}
+[data-theme="light"] .cf-controls .cf-play { color: #ffffff; }
+.cf-steps { display: flex; gap: 6px; }
+.cf-steps button { width: 36px; }
+.cf-steps button[aria-current] { border-color: var(--cf-ask); box-shadow: inset 0 0 0 1px var(--cf-ask); }
+
+@media (min-width: 700px) {
+  .cf { grid-template-columns: 370px 1fr; align-items: center; padding: 24px 20px; }
+  .cf-detail { min-height: 215px; }
+}

@@ -194,3 +194,7 @@ Reference: `audio-bench/session-1/index.html`, one offline HTML file with a vani
 Vivek: short pieces pile up and are "not like a train line", so the W line became a card page like the benchmarks one, then was removed (`lines.js`, `stations.js`, `arrivalTimes`, `--color-mta-brown`). The scroll icon sits left of the bench on the main page and opens `/writing`. The three essays kept their addresses; the W badge at their top became a `<BackToWriting />` link.
 **To add a piece:** one entry at the top of `src/data/writing.js` (title, description, date, tags, url, a light `color`, a lucide `icon`), one page, one route. Put `<BackToWriting />` at the top of the page. Tags are small and lowercase (`note`, `essay`, `paper`, `devrel`), with no filters.
 **Learned:** pages in `<Layout>` don't reset the scroll, so `<BackToWriting />` does it when a piece opens. The third icon needs more room, so the main page header now starts lower below 640px, not 540px.
+
+### Claude Code Projects essay — 2026-12-26 — first piece written for the Writing page
+Source: Vivek's voice dictation, kept in his words and order with light cleanup ("I don't want the article to be too verbose"). Page: `src/pages/writing/ClaudeCodeProjects.jsx`.
+**Interactive diagram:** `CloudFlowDiagram.jsx` follows the Wonyp idea (tap a node, moving dots, a detail text), but uses a narrow 360-wide viewBox with the text beside it on laptops and below it on phones, so it reads in portrait without a rotate notice. Its colors are CSS variables in `cloud-flow.css`, so it follows the dark/light toggle.
