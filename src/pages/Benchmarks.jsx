@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
+import BenchIcon from '../components/BenchIcon'
 import BenchLayout from '../components/BenchLayout'
 import { benchmarks } from '../data/benchmarks'
 
@@ -9,11 +10,7 @@ function BenchmarkCard({ bench }) {
       to={bench.url}
       className="flex items-center gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-4 transition-colors hover:border-neutral-500 hover:bg-neutral-900/50"
     >
-      <span className="flex size-14 flex-shrink-0 items-center justify-center rounded-lg text-[#131612]" style={{ backgroundColor: bench.color }}>
-        <svg viewBox={bench.icon.viewBox} className="w-8" fill="none" stroke="currentColor" strokeWidth="4.1" strokeLinecap="round" aria-hidden="true">
-          <path d={bench.icon.path} />
-        </svg>
-      </span>
+      <BenchIcon bench={bench} />
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-semibold leading-snug">{bench.title}</span>
         <span className="mt-1 block text-sm leading-relaxed text-dark-muted">{bench.description}</span>

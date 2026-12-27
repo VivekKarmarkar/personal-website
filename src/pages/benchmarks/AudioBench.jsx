@@ -4,6 +4,7 @@ import {
   ArrowUpRight, AudioLines, ChevronDown, Copy, Download, Info, Pause, Play, Repeat, SkipBack, SkipForward, X,
 } from 'lucide-react'
 import BenchLayout from '../../components/BenchLayout'
+import BenchTitle from '../../components/BenchTitle'
 import tracks from '../../data/audioBench.json'
 import './audio-bench.css'
 
@@ -505,10 +506,7 @@ export default function AudioBench() {
 
           {/* Vivek's write-up, condensed from his Medium article */}
           <header>
-            <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-bold tracking-tight">AudioBench</h1>
-              <span className="session">Session 01</span>
-            </div>
+            <BenchTitle id="audio-bench" />
             <div className="mt-4 max-w-[72ch] space-y-3 text-[17px] leading-[1.7] text-pretty">
               <p>
                 OpenAI just announced that GPT Astra 6.3 has “audio understanding”. But what does “audio understanding” even mean? Here is a mental model I use to make sense of the term: I listen to acoustic input, process it and take a subsequent action.
