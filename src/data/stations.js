@@ -136,30 +136,6 @@ export const stations = {
     position: 50,
     description: 'Guided code walkthroughs with Claude',
   },
-  'agentic-algorithm-discovery': {
-    id: 'agentic-algorithm-discovery',
-    name: 'AAD',
-    fullName: 'Agentic Algorithm Discovery',
-    position: 50, // W-line express stop — essays cut across every island
-    description: 'The case for letting AI agents discover the algorithms',
-    url: '/agentic-algorithm-discovery',
-  },
-  'agentic-research-vs-product': {
-    id: 'agentic-research-vs-product',
-    name: 'ARPD',
-    fullName: 'Agentic Research Beats Agentic Product Development',
-    position: 55,
-    description: 'Why one-shotting works for research and fails for novel products',
-    url: '/agentic-research-vs-product',
-  },
-  'gpt-6-3-astra-external-benchmarking': {
-    id: 'gpt-6-3-astra-external-benchmarking',
-    name: 'GPT 6.3 Astra',
-    fullName: 'GPT 6.3 Astra “External Benchmarking”',
-    position: 60,
-    description: 'Seven kinds of demos that caught my attention',
-    url: '/gpt-6-3-astra-external-benchmarking',
-  },
   'imu-le': {
     id: 'imu-le',
     name: 'IMU-LE',

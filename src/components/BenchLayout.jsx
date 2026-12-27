@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { House } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
-// Shell for the benchmark pages: home at top left, theme toggle at top right.
+// Shell for the card pages (benchmarks, writing): home at top left, theme toggle at top right.
 export default function BenchLayout({ children }) {
-  // The bench icon follows the scroll on the main page, so start the new page at its top.
+  // The bench and scroll icons follow the scroll on the main page, so start the new page at its top.
   useLayoutEffect(() => { window.scrollTo(0, 0) }, [])
 
   return (

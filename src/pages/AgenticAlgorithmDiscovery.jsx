@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BackToWriting from '../components/BackToWriting'
 import Layout from '../components/Layout'
 import ResolutionNotice from '../components/ResolutionNotice'
 
@@ -280,20 +281,9 @@ export default function AgenticAlgorithmDiscovery() {
           {/* Resolution guidance: phone portrait → landscape, laptop split → fullscreen */}
           <ResolutionNotice />
 
-          {/* W Train Badge */}
-          <div className="flex items-center gap-4 mb-8 flex-wrap">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                style={{ backgroundColor: '#996633' }}
-              >
-                W
-              </span>
-              <span className="text-dark-muted">Writing</span>
-            </div>
-          </div>
+          <div className="mb-6"><BackToWriting /></div>
 
-          {/* Title + byline/dateline (W-line essay convention) */}
+          {/* Title + byline/dateline (essay convention) */}
           <section className="mb-8">
             <h1>Agentic Algorithm Discovery</h1>
             <p className="text-dark-muted text-lg mt-2" style={{ marginBottom: 0 }}>What happens when AI agents invent the algorithms behind scientific discovery?</p>
