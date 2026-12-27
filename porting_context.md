@@ -186,3 +186,5 @@ Reference: `audio-bench/session-1/index.html`, one offline HTML file with a vani
 **What carried over:** text checked verbatim against the source by script; the page's CSS scoped under `.ab` in `audio-bench.css`, its `@media` rules included. The listening deck keeps the source's dark colors in both themes. The base64 audio became three MP3 files in `public/audio-bench/`, byte-identical to the repo's samples.
 **Vivek's calls:** the top of the page carries his Medium write-up, lightly cleaned and shortened ("don't twist it too much"), with SongBench left out.
 **Learned:** an effect written `() => window.scrollTo(0, 0)` returns a promise in current Chromium, and React then crashes on unmount calling it as a cleanup. Use braces. The main page title already sat under the theme toggle on phones, so the main page header now starts lower below 540px.
+
+**AudioBench follow-up (Vivek, 2026-12-26):** ResolutionNotice removed from the page. He read it on his phone and "felt that landscape mode was not the best" for a quick article with things to click on. Benchmark pages like this one go without the notice; it stays on the other project pages.
