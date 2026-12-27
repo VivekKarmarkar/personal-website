@@ -121,7 +121,7 @@ export default function SoundBench() {
             {/* Vivek's write-up, condensed from his dictation */}
             <div className="mt-4 max-w-[72ch] space-y-3 text-[17px] leading-[1.7] text-pretty">
               <p>
-                OpenAI just announced “sound generation” in ChatGPT and Codex. I usually use ElevenLabs for that, so I was curious what OpenAI’s own sound model could do. I thought a very fun benchmark would be train announcements, because I’m really into the New York City subway and some Indian trains, and their announcements have nuances.
+                OpenAI just announced “audio generation” in ChatGPT and Codex. I usually use ElevenLabs for that, so I was curious what OpenAI’s own sound model could do. I thought a very fun benchmark would be train announcements, because I’m really into the New York City subway and some Indian trains, and their announcements have nuances.
               </p>
               <p>
                 So, can OpenAI Sound capture those nuances? On the F train from Roosevelt Island to Lexington Avenue, you have the “stand clear of the closing doors”, the doors shutting, the beep, the electric sound of the train picking up speed and slowing down, the cars rattling and swaying through the tunnel, the air whooshing past, and even the “MTA is hiring” announcement. It nailed all of those details, which is super impressive.
