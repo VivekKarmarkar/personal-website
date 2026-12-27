@@ -3,7 +3,7 @@ export const benchmarks = [
   {
     id: 'song-bench',
     title: 'SongBench',
-    description: 'Eleven songs identified from less than four seconds of audio on the first try. Hear the opening that prompted each answer.',
+    description: 'Can GPT Astra 6.3 identify famous tunes from their first few seconds? Eleven songs, each from under four seconds of audio.',
     model: 'GPT Astra 6.3',
     capability: 'Audio understanding',
     url: '/benchmarks/song-bench',
