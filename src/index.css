@@ -260,8 +260,8 @@ body {
   border-color: #e5e5e5;
 }
 
-/* On phones the main page title starts below the bench and theme buttons */
-@media (max-width: 539px) {
+/* On phones the main page title starts below the scroll, bench and theme buttons */
+@media (max-width: 639px) {
   .home header {
     padding-top: 5.5rem;
   }

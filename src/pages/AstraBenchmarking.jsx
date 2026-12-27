@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { ArrowUp, ArrowUpRight, Maximize2 } from 'lucide-react'
+import BackToWriting from '../components/BackToWriting'
 import Layout from '../components/Layout'
 import ResolutionNotice from '../components/ResolutionNotice'
 
@@ -149,10 +150,7 @@ export default function AstraBenchmarking() {
 
         <header className="mb-7">
           <div className="mb-6 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-dark-muted">
-              <span className="flex size-10 items-center justify-center rounded-full bg-mta-brown font-bold text-[#fff]">W</span>
-              Writing
-            </div>
+            <BackToWriting />
             <a href={medium} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium">
               Read on Medium <ArrowUpRight size={16} aria-hidden="true" />
             </a>

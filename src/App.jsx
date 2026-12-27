@@ -41,6 +41,7 @@ import ClaudeSense from './pages/ClaudeSense'
 import AgenticAlgorithmDiscovery from './pages/AgenticAlgorithmDiscovery'
 import AgenticResearchVsProduct from './pages/AgenticResearchVsProduct'
 import AstraBenchmarking from './pages/AstraBenchmarking'
+import Writing from './pages/Writing'
 import Benchmarks from './pages/Benchmarks'
 import AudioBench from './pages/benchmarks/AudioBench'
 
@@ -90,6 +91,7 @@ function App() {
         <Route path="/agentic-algorithm-discovery" element={<AgenticAlgorithmDiscovery />} />
         <Route path="/agentic-research-vs-product" element={<AgenticResearchVsProduct />} />
         <Route path="/gpt-6-3-astra-external-benchmarking" element={<AstraBenchmarking />} />
+        <Route path="/writing" element={<Writing />} />
         <Route path="/benchmarks" element={<Benchmarks />} />
         <Route path="/benchmarks/audio-bench" element={<AudioBench />} />
       </Routes>
