@@ -227,3 +227,5 @@ As on SongBench, the player stays dark in either theme. Phones use the full row 
 **Benchmark tag layout (Vivek, 2026-12-27):** the tags must sit the same way on every card. They used to wrap by word length, so on wider phones SoundBench broke in a different place from the other two. `Benchmarks.jsx` now fixes the rows: on phones, model on its own line with capability and space together below; from 640px, all three in one row; under 350px, one per line.
 
 **SoundBench wording (Vivek, 2026-12-27):** the capability is called `Audio generation`, on the tag and in the write-up, not OpenAI's "sound generation". The card names the trains ("Enjoy the announcements for the Deccan Queen…") instead of listing cities and languages.
+
+**SoundBench structure (Vivek, 2026-12-27):** each clip sits right under its own paragraph: F train, then Deccan Queen (Marathi), then Rajdhani (Hindi, a few sentences). He wanted Marathi and Hindi split because their announcements differ subtly. Each player is its own card now, and Codex's line above the old list is gone.

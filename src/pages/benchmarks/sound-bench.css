@@ -1,25 +1,25 @@
 /* Keep the player dark in both themes, as in AudioBench and SongBench. */
 .sound-bench {
-  ul {
+  p { max-width: 72ch; text-wrap: pretty; }
+  p + p { margin-top: 12px; }
+
+  .player {
     --wave: #75808d;
     background: #171b21;
     border: 1px solid #2d333c;
     border-radius: 20px;
-    padding-inline: 26px;
     color: #f7f8fa;
-  }
-
-  li {
     display: grid;
     grid-template-columns: 120px 1fr auto;
     grid-template-areas: "cover details download" "cover controls controls";
     gap: 14px 24px;
     align-items: center;
-    padding-block: 25px;
+    padding: 25px 26px;
+    margin-block: 20px 36px;
     scroll-margin-top: 84px;
   }
 
-  li + li { border-top: 1px solid #343a43; }
+  .player:last-child { margin-bottom: 0; }
   img { grid-area: cover; border-radius: 11px; }
   .details { grid-area: details; }
   h2 { font-size: 21px; font-weight: 650; letter-spacing: -.03em; line-height: 1.25; }
@@ -90,12 +90,13 @@
   .time span { color: #adb7c5; }
 
   @media (max-width: 680px) {
-    ul { padding-inline: 16px; border-radius: 16px; }
-    li {
+    .player {
+      border-radius: 16px;
       grid-template-columns: 60px 1fr 32px;
       grid-template-areas: "cover details download" "controls controls controls";
-      padding-block: 17px;
+      padding: 17px 16px;
       gap: 12px;
+      margin-block: 16px 28px;
     }
     img { border-radius: 7px; }
     h2 { font-size: 17px; }
@@ -107,8 +108,7 @@
   }
 
   @media (max-width: 370px) {
-    ul { padding-inline: 12px; }
-    li { grid-template-columns: 48px 1fr 28px; gap: 10px; }
+    .player { grid-template-columns: 48px 1fr 28px; gap: 10px; padding-inline: 12px; }
     .controls { gap: 10px; }
     h2 { font-size: 16px; }
     .details p { font-size: 12px; }
@@ -116,13 +116,12 @@
   }
 
   @media (max-width: 680px) and (max-height: 740px) {
-    li { padding-block: 12px; row-gap: 8px; }
+    .player { padding-block: 12px; row-gap: 8px; }
   }
 
   /* Leave room for the site's fixed theme button on a phone held sideways. */
   @media (orientation: landscape) and (max-height: 600px) and (min-width: 560px) {
     > div { padding-inline: 80px; padding-block: 76px 24px; }
     > div > a { margin-bottom: 8px; }
-    ul { margin-top: 12px; }
   }
 }
