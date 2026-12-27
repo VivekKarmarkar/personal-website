@@ -45,6 +45,7 @@ import Writing from './pages/Writing'
 import Benchmarks from './pages/Benchmarks'
 import AudioBench from './pages/benchmarks/AudioBench'
 import SongBench from './pages/benchmarks/SongBench'
+import SoundBench from './pages/benchmarks/SoundBench'
 import ClaudeCodeProjects from './pages/writing/ClaudeCodeProjects'
 
 function App() {
@@ -97,6 +98,7 @@ function App() {
         <Route path="/benchmarks" element={<Benchmarks />} />
         <Route path="/benchmarks/audio-bench" element={<AudioBench />} />
         <Route path="/benchmarks/song-bench" element={<SongBench />} />
+        <Route path="/benchmarks/sound-bench" element={<SoundBench />} />
         <Route path="/writing/claude-code-projects-getting-started" element={<ClaudeCodeProjects />} />
       </Routes>
     </BrowserRouter>

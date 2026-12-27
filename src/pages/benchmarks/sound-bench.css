@@ -1,0 +1,128 @@
+/* Keep the player dark in both themes, as in AudioBench and SongBench. */
+.sound-bench {
+  ul {
+    --wave: #75808d;
+    background: #171b21;
+    border: 1px solid #2d333c;
+    border-radius: 20px;
+    padding-inline: 26px;
+    color: #f7f8fa;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    grid-template-areas: "cover details download" "cover controls controls";
+    gap: 14px 24px;
+    align-items: center;
+    padding-block: 25px;
+    scroll-margin-top: 84px;
+  }
+
+  li + li { border-top: 1px solid #343a43; }
+  img { grid-area: cover; border-radius: 11px; }
+  .details { grid-area: details; }
+  h2 { font-size: 21px; font-weight: 650; letter-spacing: -.03em; line-height: 1.25; }
+  .details p { color: #bdc5d0; font-size: 14px; margin-top: 4px; line-height: 1.45; }
+  .details span { padding-inline: 3px; color: var(--ink); }
+  [role="alert"] { grid-column: 1 / -1; color: #ffbaac; font-size: 14px; }
+
+  .controls {
+    grid-area: controls;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+
+  button, .download {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    scroll-margin-top: 84px;
+  }
+
+  .download { grid-area: download; color: #bdc5d0; justify-self: end; margin-right: -10px; }
+  .download:hover { background: #2d333c; color: white; }
+  button { background: var(--ink); color: #10151a; }
+  button:hover { filter: brightness(1.1); }
+  button:active { transform: scale(.96); }
+  button:focus-visible, .download:focus-visible, .waveform:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .waveform {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    border-radius: 3px;
+  }
+
+  .waveform svg { width: 100%; height: 88%; }
+  .waveform::after {
+    content: "";
+    position: absolute;
+    left: var(--progress);
+    width: 2px;
+    height: 100%;
+    background: var(--ink);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .waveform input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    scroll-margin-top: 84px;
+  }
+
+  .time { font: 13px/1.4 ui-monospace, monospace; white-space: nowrap; }
+  .time span { color: #adb7c5; }
+
+  @media (max-width: 680px) {
+    ul { padding-inline: 16px; border-radius: 16px; }
+    li {
+      grid-template-columns: 60px 1fr 32px;
+      grid-template-areas: "cover details download" "controls controls controls";
+      padding-block: 17px;
+      gap: 12px;
+    }
+    img { border-radius: 7px; }
+    h2 { font-size: 17px; }
+    .details p { font-size: 13px; margin-top: 3px; }
+    .details span { padding-inline: 0; }
+    .controls { gap: 12px; }
+    .waveform { height: 44px; }
+    .time { font-size: 11px; }
+  }
+
+  @media (max-width: 370px) {
+    ul { padding-inline: 12px; }
+    li { grid-template-columns: 48px 1fr 28px; gap: 10px; }
+    .controls { gap: 10px; }
+    h2 { font-size: 16px; }
+    .details p { font-size: 12px; }
+    .time span { display: block; }
+  }
+
+  @media (max-width: 680px) and (max-height: 740px) {
+    li { padding-block: 12px; row-gap: 8px; }
+  }
+
+  /* Leave room for the site's fixed theme button on a phone held sideways. */
+  @media (orientation: landscape) and (max-height: 600px) and (min-width: 560px) {
+    > div { padding-inline: 80px; padding-block: 76px 24px; }
+    > div > a { margin-bottom: 8px; }
+    header p, ul { margin-top: 12px; }
+  }
+}
