@@ -64,16 +64,6 @@ export const lines = {
     colorHex: '#A7A9AC',
     stations: ['claude-code-os', 'rcp', 'professor-claude', 'vm-claude', 'claude-caudio', 'codeguide'],
   },
-  W: {
-    id: 'W',
-    name: 'W Train',
-    fullName: 'Writing',
-    description: 'Long-form essays and position papers co-authored with Claude, plus my own notes',
-    direction: 'All Islands Express',
-    color: 'mta-brown',
-    colorHex: '#996633',
-    stations: ['agentic-algorithm-discovery', 'agentic-research-vs-product', 'gpt-6-3-astra-external-benchmarking'],
-  },
   G: {
     id: 'G',
     name: 'G Train',
@@ -122,4 +112,4 @@ export const lines = {
   },
 };
 
-export const lineOrder = ['P', 'A', 'E', 'D', 'I', 'W', 'G', 'S', 'F'];
+export const lineOrder = ['P', 'A', 'E', 'D', 'I', 'G', 'S', 'F'];

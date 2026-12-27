@@ -1,3 +1,4 @@
+import BackToWriting from '../components/BackToWriting'
 import Layout from '../components/Layout'
 import ResolutionNotice from '../components/ResolutionNotice'
 
@@ -17,18 +18,7 @@ export default function AgenticResearchVsProduct() {
 
           <ResolutionNotice />
 
-          {/* W Train Badge */}
-          <div className="flex items-center gap-4 mb-8 flex-wrap">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                style={{ backgroundColor: '#996633' }}
-              >
-                W
-              </span>
-              <span className="text-dark-muted">Writing</span>
-            </div>
-          </div>
+          <div className="mb-6"><BackToWriting /></div>
 
           {/* Hero */}
           <section className="mb-8">
