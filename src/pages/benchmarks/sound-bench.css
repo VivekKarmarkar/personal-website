@@ -123,6 +123,6 @@
   @media (orientation: landscape) and (max-height: 600px) and (min-width: 560px) {
     > div { padding-inline: 80px; padding-block: 76px 24px; }
     > div > a { margin-bottom: 8px; }
-    header p, ul { margin-top: 12px; }
+    ul { margin-top: 12px; }
   }
 }

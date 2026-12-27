@@ -220,3 +220,6 @@ The source was three original MP3s from the OpenAI Sound experiment, covering th
 Vivek wanted a lean page for the three recordings. `src/pages/benchmarks/SoundBench.jsx` uses the shared benchmark layout and title, a single listening question and one player per announcement. Each clip has its own illustration, a seekable waveform measured from the MP3 and a download link. Track data lives in `src/data/soundBench.json`.
 
 As on SongBench, the player stays dark in either theme. Phones use the full row for the waveform in portrait. In landscape, extra space at the sides keeps the fixed theme button away from the controls as the page scrolls.
+
+**SoundBench follow-up (Vivek, 2026-12-27):** Codex built and shipped the page (PR 13) from a cloud session, and Claude added the text. The write-up is condensed from Vivek's dictation. It has no "mental model" part, because he didn't give one for this benchmark. The card question now names the F train.
+**Model label:** OpenAI's Sound System Card (https://deploymentsafety.openai.com/sound, 2026-12-23) says a separate model, trained to generate audio from text, makes these sounds in ChatGPT and Codex. GPT Astra 6.3 can direct it but doesn't make the audio, so the tag stays `OpenAI Sound`. The capability tag uses OpenAI's own term, `Sound generation`.

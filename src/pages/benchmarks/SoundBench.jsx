@@ -118,11 +118,23 @@ export default function SoundBench() {
           </Link>
           <header>
             <BenchTitle id="sound-bench" />
-            <p className="mt-3 leading-relaxed text-pretty sm:mt-5 sm:text-[17px]">
-              How real do these AI-generated train announcements sound?
-            </p>
+            {/* Vivek's write-up, condensed from his dictation */}
+            <div className="mt-4 max-w-[72ch] space-y-3 text-[17px] leading-[1.7] text-pretty">
+              <p>
+                OpenAI just announced “sound generation” in ChatGPT and Codex. I usually use ElevenLabs for that, so I was curious what OpenAI’s own sound model could do. I thought a very fun benchmark would be train announcements, because I’m really into the New York City subway and some Indian trains, and their announcements have nuances.
+              </p>
+              <p>
+                So, can OpenAI Sound capture those nuances? On the F train from Roosevelt Island to Lexington Avenue, you have the “stand clear of the closing doors”, the doors shutting, the beep, the electric sound of the train picking up speed and slowing down, the cars rattling and swaying through the tunnel, the air whooshing past, and even the “MTA is hiring” announcement. It nailed all of those details, which is super impressive.
+              </p>
+              <p>
+                The Deccan Queen in Marathi and the Rajdhani in Hindi test different languages, accents and tonality. Those announcements have their own structure and style: the train number, where it is coming from, the platform number. Then there is the horn, the train coming in and the ambient sound on the platform. It struggled a little here, but it was still very impressive.
+              </p>
+            </div>
           </header>
-          <ul aria-label="Train announcements" className="mt-5 sm:mt-7">
+          <p className="mt-6 font-semibold leading-relaxed text-pretty sm:text-[17px]">
+            How real do these AI-generated train announcements sound?
+          </p>
+          <ul aria-label="Train announcements" className="mt-3 sm:mt-4">
             {tracks.map(track => <Recording key={track.file} track={track} active={active} />)}
           </ul>
         </div>
