@@ -4,7 +4,6 @@ import {
   ArrowUpRight, AudioLines, ChevronDown, Copy, Download, Info, Pause, Play, Repeat, SkipBack, SkipForward, X,
 } from 'lucide-react'
 import BenchLayout from '../../components/BenchLayout'
-import ResolutionNotice from '../../components/ResolutionNotice'
 import tracks from '../../data/audioBench.json'
 import './audio-bench.css'
 
@@ -503,7 +502,6 @@ export default function AudioBench() {
           <Link to="/benchmarks" className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-dark-muted hover:text-dark-text">
             <span aria-hidden="true">←</span> Back to Benchmarks
           </Link>
-          <ResolutionNotice />
 
           {/* Vivek's write-up, condensed from his Medium article */}
           <header>
