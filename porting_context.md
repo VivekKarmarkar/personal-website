@@ -198,3 +198,9 @@ Vivek: short pieces pile up and are "not like a train line", so the W line becam
 ### Claude Code Projects essay — 2026-12-26 — first piece written for the Writing page
 Source: Vivek's voice dictation, kept in his words and order with light cleanup ("I don't want the article to be too verbose"). Page: `src/pages/writing/ClaudeCodeProjects.jsx`.
 **Interactive diagram:** `CloudFlowDiagram.jsx` follows the Wonyp idea (tap a node, moving dots, a detail text), but uses a narrow 360-wide viewBox with the text beside it on laptops and below it on phones, so it reads in portrait without a rotate notice. Its colors are CSS variables in `cloud-flow.css`, so it follows the dark/light toggle.
+
+### SongBench — 2026-12-26 — Pattern A — second benchmark page, first built with `/add-benchmark`
+Source: `song-bench/index.html`, one offline HTML file: a canvas waveform player for eleven song openings, dark mode only. Rebuilt natively as `src/pages/benchmarks/SongBench.jsx`, with its CSS scoped under `.sb`, song data in `src/data/songBench.json` and the eleven WAV clips byte-identical in `public/song-bench/`.
+**Vivek's calls:** the YouTube demo is embedded "nice up top", so it sits right under the title and above the write-up. The write-up uses the SongBench part of the same Medium article, in the same wording as AudioBench's.
+**Differences from the source:** the player keeps its dark colors in both themes, and the song list got light-mode colors. The list scrolls with the page, not in its own box, because the page now holds more than the player. The source page has no explanatory text, so the lines around the player are the repo README's, verbatim, including its note that the selection can't show overall accuracy.
+**Learned:** the theme toggle is fixed on screen, so anything scrolled to the top needs `scroll-margin-top` of about 84px to clear it. The video's width is capped by the screen height, so it fits on a phone held sideways.
