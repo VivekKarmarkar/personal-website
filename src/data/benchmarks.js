@@ -8,8 +8,8 @@ export const benchmarks = [
     capability: 'Audio understanding',
     url: '/benchmarks/song-bench',
     color: '#62f1cc',
-    // Bars of the SongBench logo, scaled from its 30 × 30 grid to 38 × 38
-    icon: { viewBox: '0 0 38 38', path: 'M3.8 15.2v7.6m7.6-13.9v20.3m7.6-25.3v30.4m7.6-22.8v15.2m7.6-11.4v7.6' },
+    // A pair of music notes. The logo's bars look too much like AudioBench's.
+    icon: { viewBox: '0 0 38 38', path: 'M14 28.5V9.5l18-4v19M14 28.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0M32 24.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0' },
   },
   {
     id: 'audio-bench',

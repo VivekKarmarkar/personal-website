@@ -206,3 +206,5 @@ Source: `song-bench/index.html`, one offline HTML file: a canvas waveform player
 **Learned:** the theme toggle is fixed on screen, so anything scrolled to the top needs `scroll-margin-top` of about 84px to clear it. The video's width is capped by the screen height, so it fits on a phone held sideways.
 
 **SongBench and AudioBench follow-up (Vivek, 2026-12-26):** both write-ups now open the same way: OpenAI's announcement, "But what does “audio understanding” even mean?", his mental model, then the question the benchmark asks. The SongBench card asks a question too, because the first version was "not as catchy" as AudioBench's. The README's method notes were removed from the end of SongBench: "We want to keep these websites very lean." So don't add explanatory text that the source page doesn't have.
+
+**SongBench icon (Vivek, 2026-12-26):** its card shows music notes, not the bars from its logo, because those looked the same as AudioBench's. Every benchmark card needs an icon that's clearly different from the others.
