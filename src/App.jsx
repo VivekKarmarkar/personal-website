@@ -43,6 +43,7 @@ import AgenticResearchVsProduct from './pages/AgenticResearchVsProduct'
 import AstraBenchmarking from './pages/AstraBenchmarking'
 import Benchmarks from './pages/Benchmarks'
 import AudioBench from './pages/benchmarks/AudioBench'
+import ClaudeCodeProjects from './pages/writing/ClaudeCodeProjects'
 
 function App() {
   return (
@@ -92,6 +93,7 @@ function App() {
         <Route path="/gpt-6-3-astra-external-benchmarking" element={<AstraBenchmarking />} />
         <Route path="/benchmarks" element={<Benchmarks />} />
         <Route path="/benchmarks/audio-bench" element={<AudioBench />} />
+        <Route path="/writing/claude-code-projects-getting-started" element={<ClaudeCodeProjects />} />
       </Routes>
     </BrowserRouter>
   )
