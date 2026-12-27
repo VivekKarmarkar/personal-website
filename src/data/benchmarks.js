@@ -3,9 +3,9 @@ export const benchmarks = [
   {
     id: 'sound-bench',
     title: 'SoundBench',
-    description: 'Can OpenAI Sound make a train announcement sound real? Three recordings in Marathi, Hindi and English.',
+    description: "Can OpenAI Sound make you feel like you’re on the F train? Three announcements: Pune in Marathi, New Delhi in Hindi and New York in English.",
     model: 'OpenAI Sound',
-    capability: 'Audio generation',
+    capability: 'Sound generation',
     space: 'DevRel',
     url: '/benchmarks/sound-bench',
     color: '#ffca70',
