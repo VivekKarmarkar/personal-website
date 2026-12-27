@@ -265,3 +265,12 @@ body {
     padding-top: 5.5rem;
   }
 }
+
+/* Tags on the benchmark cards, in the project pages' tag colors, darker in light mode */
+.bench-tag { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.bench-tag-model { color: #f97316; }
+.bench-tag-capability { color: #38bdf8; }
+.bench-tag-space { color: #4ade80; }
+[data-theme="light"] .bench-tag-model { color: #c2410c; }
+[data-theme="light"] .bench-tag-capability { color: #0369a1; }
+[data-theme="light"] .bench-tag-space { color: #15803d; }

@@ -14,9 +14,9 @@ function BenchmarkCard({ bench }) {
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-semibold leading-snug">{bench.title}</span>
         <span className="mt-1 block text-sm leading-relaxed text-dark-muted">{bench.description}</span>
-        <span className="mt-2 flex flex-wrap gap-2 text-xs text-dark-muted">
-          {[bench.model, bench.capability].map(tag => (
-            <span key={tag} className="rounded-full border border-dark-muted/40 px-2.5 py-0.5">{tag}</span>
+        <span className="mt-2 flex flex-wrap gap-2 text-xs">
+          {['model', 'capability', 'space'].map(kind => (
+            <span key={kind} className={`bench-tag bench-tag-${kind} rounded-full border px-2.5 py-0.5`}>{bench[kind]}</span>
           ))}
         </span>
       </span>

@@ -6,6 +6,7 @@ export const benchmarks = [
     description: 'Can GPT Astra 6.3 identify famous tunes from their first few seconds? Eleven songs, each from under four seconds of audio.',
     model: 'GPT Astra 6.3',
     capability: 'Audio understanding',
+    space: 'DevRel',
     url: '/benchmarks/song-bench',
     color: '#62f1cc',
     // A pair of music notes. The logo's bars look too much like AudioBench's.
@@ -17,6 +18,7 @@ export const benchmarks = [
     description: 'What can GPT Astra 6.3 hear beyond the words? Three short clips: a joke, a coffee ad and a line of narration.',
     model: 'GPT Astra 6.3',
     capability: 'Audio understanding',
+    space: 'DevRel',
     url: '/benchmarks/audio-bench',
     color: '#cefa70',
     // Bars of the AudioBench logo, on its original 38 × 34 grid
