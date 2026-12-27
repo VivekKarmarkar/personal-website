@@ -6,10 +6,8 @@ import { writing } from '../data/writing'
 function WritingCard({ piece }) {
   const Icon = piece.icon
   return (
-    // A full page load, like the station links, so each piece opens at its top.
     <Link
       to={piece.url}
-      reloadDocument
       className="flex items-center gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-4 transition-colors hover:border-neutral-500 hover:bg-neutral-900/50"
     >
       <span className="flex size-14 flex-shrink-0 items-center justify-center rounded-lg text-[#131612]" style={{ backgroundColor: piece.color }}>
