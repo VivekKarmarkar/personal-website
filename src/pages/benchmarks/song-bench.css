@@ -16,8 +16,6 @@
 
   button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:background-color .15s,color .15s,transform .15s}
   button:focus-visible{outline:2px solid var(--active-text);outline-offset:3px}
-  .summary{display:flex;align-items:center;gap:10px;margin-left:9px;padding-left:19px;border-left:1px solid #8a8d86;color:var(--color-dark-muted);font-size:14px;font-weight:500;white-space:nowrap}
-  .summary i{width:3px;height:3px;border-radius:100%;background:currentColor}
   /* Never taller than the screen, so the whole video shows on a phone held sideways. */
   .video{position:relative;aspect-ratio:16/9;width:100%;max-width:calc(82dvh * 16 / 9);margin-top:20px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--border)}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -105,7 +103,6 @@
     td:last-child{padding-right:9px;font-size:12px}
   }
   @media(max-width:359px){
-    .summary{font-size:11px;gap:5px;margin-left:1px;padding-left:10px}
     .deck{padding-inline:12px}
     #sb-title{font-size:16px}
     #sb-status{font-size:11px}

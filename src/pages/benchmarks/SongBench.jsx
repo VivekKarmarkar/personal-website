@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import BenchLayout from '../../components/BenchLayout'
+import BenchTitle from '../../components/BenchTitle'
 import songs from '../../data/songBench.json'
 import './song-bench.css'
 
@@ -276,10 +277,7 @@ export default function SongBench() {
           </Link>
 
           <header>
-            <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-bold tracking-tight">SongBench</h1>
-              <div className="summary"><span>{songs.length} songs</span><i aria-hidden="true" />Under 4 s</div>
-            </div>
+            <BenchTitle id="song-bench" />
 
             <div className="video">
               <iframe

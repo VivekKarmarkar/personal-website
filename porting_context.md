@@ -208,3 +208,5 @@ Source: `song-bench/index.html`, one offline HTML file: a canvas waveform player
 **SongBench and AudioBench follow-up (Vivek, 2026-12-26):** both write-ups now open the same way: OpenAI's announcement, "But what does “audio understanding” even mean?", his mental model, then the question the benchmark asks. The SongBench card asks a question too, because the first version was "not as catchy" as AudioBench's. The README's method notes were removed from the end of SongBench: "We want to keep these websites very lean." So don't add explanatory text that the source page doesn't have.
 
 **SongBench icon (Vivek, 2026-12-26):** its card shows music notes, not the bars from its logo, because those looked the same as AudioBench's. Every benchmark card needs an icon that's clearly different from the others.
+
+**Benchmark titles (Vivek, 2026-12-26):** each page title carries the icon from its card (`<BenchTitle id="…" />`), and nothing sits beside it. "11 songs · Under 4 s" and "Session 01" were removed as "irrelevant information".
