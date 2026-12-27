@@ -210,3 +210,5 @@ Source: `song-bench/index.html`, one offline HTML file: a canvas waveform player
 **SongBench icon (Vivek, 2026-12-26):** its card shows music notes, not the bars from its logo, because those looked the same as AudioBench's. Every benchmark card needs an icon that's clearly different from the others.
 
 **Benchmark titles (Vivek, 2026-12-26):** each page title carries the icon from its card (`<BenchTitle id="…" />`), and nothing sits beside it. "11 songs · Under 4 s" and "Session 01" were removed as "irrelevant information".
+
+**Benchmark tags (Vivek, 2026-12-26):** each card has three tags from its data entry: `model` (orange), `capability` (sky) and `space` (green, `DevRel` for both so far), in the project pages' tag colors.
