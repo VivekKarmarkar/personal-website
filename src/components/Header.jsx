@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 
 export default function Header() {
+  // On phones the title starts below the theme button, which would cover its end.
   return (
-    <header className="w-full pt-12 pb-4 px-4">
+    <header className="w-full pt-12 max-[519px]:pt-[5.5rem] pb-4 px-4">
       <div className="max-w-3xl mx-auto">
         {/* NYC Subway Station Sign Style - clickable to go home */}
         <Link to="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
