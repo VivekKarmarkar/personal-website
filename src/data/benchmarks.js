@@ -3,7 +3,7 @@ export const benchmarks = [
   {
     id: 'sound-bench',
     title: 'SoundBench',
-    description: "Can OpenAI Sound make you feel like you’re at the station? Enjoy the announcements for the Deccan Queen, the Rajdhani Express and, if you’re a New Yorker, the F train.",
+    description: 'Can OpenAI Sound generate realistic train announcements? Enjoy the results for the Deccan Queen, Rajdhani Express and the F train.',
     model: 'OpenAI Sound',
     capability: 'Audio generation',
     space: 'DevRel',
