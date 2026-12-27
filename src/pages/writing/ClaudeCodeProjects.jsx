@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
-import BenchLayout from '../../components/BenchLayout'
+import BackToWriting from '../../components/BackToWriting'
+import Layout from '../../components/Layout'
 import CloudFlowDiagram from './CloudFlowDiagram'
 
 export default function ClaudeCodeProjects() {
   return (
-    <BenchLayout>
-      <article className="mx-auto max-w-[704px] px-4 pt-28 pb-16 prose-medium [&_p]:text-pretty">
+    <Layout>
+      <article className="mx-auto max-w-[704px] px-4 py-10 sm:py-16 prose-medium [&_p]:text-pretty">
         <header className="mb-8">
+          <div className="mb-6"><BackToWriting /></div>
           <h1 className="mb-4! text-[clamp(1.75rem,7.5vw,2.5rem)]! text-balance">
             Claude Code Projects and Cloud Sessions — Getting Started
           </h1>
@@ -14,7 +16,7 @@ export default function ClaudeCodeProjects() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-dark-muted">
             <span className="font-medium text-dark-text">Vivek Karmarkar</span>
             <time dateTime="2026-12-26">26 December 2026</time>
-            <span className="rounded-full border border-dark-muted/40 px-3 py-1">DevRel</span>
+            <span className="rounded-full border border-dark-muted/40 px-3 py-1">devrel</span>
           </div>
         </header>
 
@@ -43,9 +45,9 @@ export default function ClaudeCodeProjects() {
           <h2>What happened</h2>
           <p><Link to="/benchmarks">The bench</Link> is live, with AudioBench as its first card. The thread that built it used three of my skills: <code>port-reference-site</code>, <code>addon-feature</code> and <code>visual-verify</code>. Another thread wrote a new skill, <code>add-benchmark</code>, and pushed it to Claude Code OS. It hasn’t been tried on a second benchmark yet.</p>
           <p>I also wanted to see if it could see and verify things. It checked the live pages in a cloud browser, at phone and laptop sizes. For that, I first had to add my website’s domain to the allowed domains in the environment settings, so keep that step in mind.</p>
-          <p>Then I sent one more voice note. One thread built the page of cards for my writing, and another wrote this essay from what I said. I think it’s a nice way to get started.</p>
+          <p>Then I sent one more voice note. One thread built <Link to="/writing">the page of cards for my writing</Link>, and another wrote this essay from what I said. I think it’s a nice way to get started.</p>
         </section>
       </article>
-    </BenchLayout>
+    </Layout>
   )
 }

@@ -22,7 +22,7 @@ const threads = [
   { id: 'skill', icon: '🛠️', label: 'New skill',
     text: 'Wrote the add-benchmark skill, with AudioBench as its example, and pushed it to Claude Code OS.' },
   { id: 'writing', icon: '📜', label: 'Writing',
-    text: 'Built the page of write-ups behind the scroll icon, and moved my two older essays into it.' },
+    text: 'Built the page of cards behind the scroll icon, moved my older write-ups onto it, and retired the W line.' },
   { id: 'essay', icon: '✍️', label: 'This essay',
     text: 'Turned my voice note into this essay and drew this diagram, at the same time as the Writing thread.' },
 ]
