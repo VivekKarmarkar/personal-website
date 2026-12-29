@@ -8,7 +8,7 @@ export const writing = [
     title: 'The Dream Architecture',
     description: 'One conversation on my phone, and everything else in the cloud',
     date: '28 December 2026',
-    tags: ['philosophy'],
+    tags: ['agentic AI'],
     url: '/writing/the-dream-architecture',
     color: '#fde68a',
     icon: KeyRound,
