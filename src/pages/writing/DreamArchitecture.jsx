@@ -28,7 +28,7 @@ export default function DreamArchitecture() {
           <h2>The laptop had to stay open</h2>
           <p>There was one bottleneck. That session was running on my laptop, so the laptop had to be open the whole time. I had to switch it on, keep things hosted on it, and live with the noise it makes. I basically wanted the same architecture, but with my laptop shut.</p>
           <p>A lot of that works now. <Link to="/writing/claude-code-projects-getting-started">My projects can run in the cloud</Link>, and I talk to them from my phone. Even the step counts in that graph came back through the cloud, without my laptop.</p>
-          <p>So say the laptop is closed. What are the remaining bottlenecks? Mostly, it’s me. I’m still the one who moves between projects, remembers what each one is doing, and carries messages between Claude and Codex.</p>
+          <p>So say the laptop is closed. What are the remaining bottlenecks? Mostly, it’s context switching: going from one project to another, and between Claude and Codex.</p>
           <p>This isn’t a guide to setting any of this up. It’s about the idea I’m aiming towards.</p>
         </section>
 
@@ -39,7 +39,8 @@ export default function DreamArchitecture() {
           <p><strong>Why one orchestrator?</strong> Because I want one surface. I don’t want to keep switching context between apps, sessions and projects. I talk in one place, and the orchestrator manages the layers below.</p>
           <p><strong>Why two vendors?</strong> Because I don’t want to be locked into Anthropic or OpenAI. They’re similar, but each has distinct things that I like. Right now, GPT 6.3 Astra understands audio and video natively, and Codex can generate sound without needing an ElevenLabs MCP. On the other side, I prefer how a Claude Code project works, with an orchestrator that starts its own threads. In terms of communication, I’d say Opus 5.6 and GPT 6.3 Astra are on par, but a few months ago I would have said GPT was better. The strengths keep changing, and I want both.</p>
           <p>Even if both are very, very good, I want one to verify the other. I think it’s easier, initially, for an AI to verify an AI’s work before the human gets involved. So Claude and Codex would check each other’s work, back and forth, until they’re both satisfied. Then it comes to me.</p>
-          <p><strong>Why the cloud and voice?</strong> For throughput. In the cloud, there’s no laptop to switch on and off. With voice, I’m not bound to my desk. I can say what I want while I’m walking, and the work below can carry on without me managing each piece.</p>
+          <p><strong>Why voice and the cloud?</strong> For high throughput. Voice is more natural than typing, and I can speak much faster than I can type. And because I’m doing voice from my phone, it doesn’t restrict my mobility or keep me desk-bound. That’s the way I’d like to live.</p>
+          <p>Then there are the costs that go away. There’s no laptop to switch on, boot up and switch off every time. There’s no context switching to manage, and no recap each time I come back to something. Those costs are gone.</p>
         </section>
 
         <section>

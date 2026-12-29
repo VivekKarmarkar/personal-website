@@ -11,12 +11,12 @@ const place = (boxes, layout) =>
 
 const dream = {
   vivek: { icon: 'voice', title: 'Vivek', words: 'talks from a phone, by voice', status: 'today', tone: 'gold',
-    detail: 'I talk by voice note or in a live conversation, so I’m not bound to my desk.' },
+    detail: 'Voice is more natural than typing, and much faster. And because it’s on my phone, I’m not desk-bound.' },
   main: { icon: 'network', title: 'One main orchestrator', words: ['always running, remembers everything,', 'understands emotions'], status: 'hope',
     detail: 'One surface, so I don’t have to keep switching context. It manages the layers below.' },
-  claude: { icon: 'robot', title: 'Claude Code', words: 'orchestrator above its projects', status: 'hope',
+  claude: { icon: 'robot', title: 'Claude Code orchestrator', words: 'above its projects', status: 'hope',
     detail: 'One of two vendors, so I’m not locked in. Claude and Codex would check each other’s work until they’re both satisfied.' },
-  codex: { icon: 'code', title: 'Codex', words: 'orchestrator above its projects', status: 'hope',
+  codex: { icon: 'code', title: 'Codex orchestrator', words: 'above its projects', status: 'hope',
     detail: 'The other vendor, with its own strengths. Right now, one of them is generating sound.' },
   claudeProjects: { icon: 'folder', title: 'Claude Code projects', words: 'already use the harness', status: 'today', tone: 'green',
     detail: 'These work today. Each project has its own orchestrator, its own threads and its own memory.' },
@@ -33,12 +33,11 @@ const dreamWide = place(dream, {
   codexProjects: { x: 430, y: 410, w: 330, h: 76, iconHeight: 40 },
 })
 
-const narrowWords = ['orchestrator', 'above its projects']
 const dreamNarrow = place(dream, {
   vivek: { x: 20, y: 12, w: 320, h: 74, iconRoom: 88, iconHeight: 40 },
   main: { x: 14, y: 156, w: 332, h: 94, iconRoom: 78, words: ['always running,', 'remembers everything,', 'understands emotions'] },
-  claude: { x: 14, y: 292, w: 160, h: 122, stacked: true, iconHeight: 38, words: narrowWords },
-  codex: { x: 186, y: 292, w: 160, h: 122, stacked: true, iconHeight: 38, words: narrowWords },
+  claude: { x: 14, y: 292, w: 160, h: 122, stacked: true, iconHeight: 38, title: ['Claude Code', 'orchestrator'] },
+  codex: { x: 186, y: 292, w: 160, h: 122, stacked: true, iconHeight: 38, title: ['Codex', 'orchestrator'] },
   claudeProjects: { x: 14, y: 456, w: 160, h: 138, stacked: true, iconHeight: 36, title: ['Claude Code', 'projects'], words: ['already use', 'the harness'] },
   codexProjects: { x: 186, y: 456, w: 160, h: 138, stacked: true, iconHeight: 36, title: ['Codex', 'projects'], words: ['using the', 'same harness'] },
 })
@@ -69,7 +68,7 @@ export function DreamDiagram() {
   const [picked, setPicked] = useState(null)
   const props = { picked, onSelect: setPicked }
   return (
-    <DiagramFigure title="The dream architecture" byline="by Vivek Karmarkar, Codex and Claude Code"
+    <DiagramFigure title="The dream architecture"
       label="Interactive diagram: Vivek talks to one main orchestrator in the cloud, which directs a Claude Code orchestrator and a Codex orchestrator, each above its own projects">
       <Canvas size={[800, 506]} wide>
         <DreamDrawing boxes={dreamWide} area={{ x: 4, y: 122, width: 792, height: 382 }} spread={65} {...props} />
