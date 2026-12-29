@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import BackToWriting from '../../components/BackToWriting'
 import Layout from '../../components/Layout'
 import StepsChart from './StepsChart'
-import { DreamSlide, KeysSlide, TodaySlide } from './DreamSlides'
-import './dream-architecture.css'
+import { DreamDiagram, KeysDiagram, TodayDiagram } from './DreamDiagrams'
 
 export default function DreamArchitecture() {
   return (
@@ -36,7 +35,7 @@ export default function DreamArchitecture() {
         <section>
           <h2>The dream</h2>
           <p>All I do is talk from my phone, with a voice note or in a live conversation, to one main orchestrator. It runs all the time on a cloud computer. It’s very intelligent, it has memory, and it understands emotions. Below it there is a Claude Code orchestrator and a Codex orchestrator, and those orchestrate the projects.</p>
-          <DreamSlide />
+          <DreamDiagram />
           <p><strong>Why one orchestrator?</strong> Because I want one surface. I don’t want to keep switching context between apps, sessions and projects. I talk in one place, and the orchestrator manages the layers below.</p>
           <p><strong>Why two vendors?</strong> Because I don’t want to be locked into Anthropic or OpenAI. They’re similar, but each has distinct things that I like. Right now, GPT 6.3 Astra understands audio and video natively, and Codex can generate sound without needing an ElevenLabs MCP. On the other side, I prefer how a Claude Code project works, with an orchestrator that starts its own threads. In terms of communication, I’d say Opus 5.6 and GPT 6.3 Astra are on par, but a few months ago I would have said GPT was better. The strengths keep changing, and I want both.</p>
           <p>Even if both are very, very good, I want one to verify the other. I think it’s easier, initially, for an AI to verify an AI’s work before the human gets involved. So Claude and Codex would check each other’s work, back and forth, until they’re both satisfied. Then it comes to me.</p>
@@ -46,7 +45,7 @@ export default function DreamArchitecture() {
         <section>
           <h2>How much of it is real</h2>
           <p>Some of it is. My harness, meaning my own skills and the setup they need, already runs in the cloud in Claude Code projects. Each project has its own orchestrator, its own threads and its own memory.</p>
-          <TodaySlide />
+          <TodayDiagram />
           <p>The top of the picture is still a hope. I don’t have one orchestrator that sits above all my projects, never stops, remembers everything, and directs both Claude Code and Codex. I also haven’t run my harness in Codex’s cloud yet.</p>
         </section>
 
@@ -54,7 +53,7 @@ export default function DreamArchitecture() {
           <h2>Building for what comes next</h2>
           <p>I can’t control what gets released next, or when. I can control how I build. I’m trying to build systems that are forward compatible, meaning that with new models and new harnesses, things should easily transfer over.</p>
           <p>For me, that comes down to three pieces. The environment holds the hard requirements. <Link to="/claude-code-os">Claude Code OS</Link>, where my skills live, is the blueprint. Cloud setup is the installation. Those are the keys.</p>
-          <KeysSlide />
+          <KeysDiagram />
           <p>If an orchestrator that sits above projects is released tomorrow, this entire thing should transfer to it. I can’t test that yet, because I don’t have that orchestrator. But if you know what you’re aiming towards, the small tests can always be done along the way.</p>
           <p>The same keys should open the next door.</p>
         </section>

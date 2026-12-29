@@ -1,0 +1,132 @@
+/* Card diagrams. The light colors are the ones in Vivek's LaTeX slides; the dark ones are the same hues for a dark page. */
+.cd {
+  --cd-bg: #0d1016;
+  --cd-edge: #2a313c;
+  --cd-navy: #a9c4f2;
+  --cd-title: #dfe9fa;
+  --cd-ink: #e5e7eb;
+  --cd-slate: #9aa6b8;
+  --cd-figure: #94a9cc;
+  --cd-face: #0d1016;
+  --cd-synapse: #40506b;
+  --cd-window: #131b29;
+  --cd-globe: #6da8ea;
+  --cd-globe-face: #12233a;
+  --cd-green: #6fc48a;
+  --cd-red: #e8705f;
+  --cd-active: #f97316;
+  --cd-gold-fill: #2a2412;   --cd-gold-border: #b08d34;
+  --cd-green-fill: #12251a;  --cd-green-border: #4c8a60;
+  --cd-blue-fill: #111a2b;   --cd-blue-border: #4b659a;
+  --cd-purple-fill: #201a2d; --cd-purple-border: #7a68a3;
+  margin: 2.5rem 0;
+  padding: 18px 12px 12px;
+  border: 1px solid var(--cd-edge);
+  border-radius: 14px;
+  background: var(--cd-bg);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+[data-theme="light"] .cd {
+  --cd-bg: #ffffff;
+  --cd-edge: #cdd5df;
+  --cd-navy: #1a3c6e;
+  --cd-title: #1a3c6e;
+  --cd-ink: #1f2937;
+  --cd-slate: #657183;
+  --cd-figure: #4a5d7a;
+  --cd-face: #ffffff;
+  --cd-synapse: #c7d2e4;
+  --cd-window: #f4f7fc;
+  --cd-globe: #2f6fb5;
+  --cd-globe-face: #e8f1fb;
+  --cd-green: #2e7d45;
+  --cd-red: #c0392b;
+  --cd-active: #c2410c;
+  --cd-gold-fill: #fff3cd;   --cd-gold-border: #e0b84c;
+  --cd-green-fill: #e9f5ec;  --cd-green-border: #8cc29b;
+  --cd-blue-fill: #eaf0fb;   --cd-blue-border: #8fa8d8;
+  --cd-purple-fill: #f1ecf8; --cd-purple-border: #b3a3d6;
+}
+
+@media (min-width: 640px) { .cd { padding: 24px 24px 16px; } }
+@media (min-width: 1000px) { .cd { margin-inline: -88px; } }
+
+.cd > svg { width: 100%; height: auto; overflow: visible; }
+.cd-head { margin-bottom: 18px; padding-bottom: 8px; border-bottom: 1.5px solid var(--cd-red); }
+.prose-medium .cd p { margin: 0; }
+.prose-medium .cd .cd-heading { font-size: clamp(20px, 3.4vw, 26px); font-weight: 700; line-height: 1.25; color: var(--cd-title); }
+.prose-medium .cd .cd-byline { margin-top: 4px; font-size: 14px; color: var(--cd-red); }
+.cd-key { margin-top: 14px; font-size: 13px; color: var(--cd-slate); }
+
+/* Boxes */
+.cd-card { stroke-width: 1.4; }
+.cd-gold .cd-card { fill: var(--cd-gold-fill); stroke: var(--cd-gold-border); }
+.cd-green .cd-card { fill: var(--cd-green-fill); stroke: var(--cd-green-border); }
+.cd-blue .cd-card { fill: var(--cd-blue-fill); stroke: var(--cd-blue-border); }
+.cd-purple .cd-card { fill: var(--cd-purple-fill); stroke: var(--cd-purple-border); }
+.cd-dashed .cd-card { fill: var(--cd-bg); stroke: var(--cd-slate); stroke-dasharray: 5 4; }
+.cd-title { font-size: 16px; font-weight: 700; fill: var(--cd-title); }
+.cd-words { font-size: 13px; fill: var(--cd-slate); }
+.cd-status rect { fill: var(--cd-bg); stroke: currentColor; }
+.cd-status text { font-size: 11px; font-weight: 700; fill: currentColor; }
+.cd-today { color: var(--cd-green); }
+.cd-hope { color: var(--cd-slate); }
+.cd-button { cursor: pointer; outline: none; }
+@media (hover: hover) { .cd-button:not(.cd-on):hover .cd-card { stroke: var(--cd-ink); } }
+.cd-button.cd-on .cd-card { stroke: var(--cd-active); stroke-width: 2.4; }
+.cd-button:focus-visible .cd-card { stroke: var(--cd-ink); stroke-width: 3; }
+
+/* Arrows */
+.cd-arrow { color: var(--cd-slate); }
+.cd-arrow.cd-solid { color: var(--cd-navy); }
+.cd-arrow.cd-on { color: var(--cd-active); }
+.cd-arrow path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 4 4; }
+.cd-arrow.cd-solid path { stroke-dasharray: none; }
+.cd-arrow polygon, .cd-arrow circle { fill: currentColor; }
+
+/* Areas that hold boxes */
+.cd-area { stroke-width: 1.4; }
+.cd-area.cd-blue { fill: var(--cd-blue-fill); stroke: var(--cd-blue-border); }
+.cd-area.cd-gold { fill: var(--cd-gold-fill); stroke: var(--cd-gold-border); }
+.cd-area-title { font-size: 15px; font-weight: 700; fill: var(--cd-title); }
+
+/* The line of text for the picked box */
+.cd-detail { min-height: 104px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cd-edge); }
+.prose-medium .cd .cd-detail p { font-size: 15px; line-height: 1.5; color: var(--cd-ink); }
+.prose-medium .cd .cd-detail strong { color: var(--cd-title); }
+@media (min-width: 640px) { .cd-detail { min-height: 62px; } }
+
+/* Two lists side by side, or stacked on a phone */
+.cd-lists { display: grid; justify-items: center; gap: 8px; }
+.cd-list { width: 100%; padding: 20px 18px; border: 1.4px solid; border-radius: 10px; text-align: center; }
+.cd-list.cd-green { background: var(--cd-green-fill); border-color: var(--cd-green-border); }
+.cd-list.cd-dashed { border: 1.6px dashed var(--cd-slate); }
+.cd-list > svg { margin: 0 auto 8px; }
+.prose-medium .cd .cd-list p { font-size: 20px; font-weight: 700; color: var(--cd-title); }
+.cd-list ul { margin: 14px 0 0; padding: 0; list-style: none; text-align: left; font-size: 16px; color: var(--cd-ink); }
+.cd-list li { display: flex; gap: 10px; margin-top: 10px; }
+.cd-list li span { color: var(--cd-slate); }
+.cd-list.cd-green li span { color: var(--cd-green); }
+.cd-lists > svg { width: 14px; height: 40px; overflow: visible; }
+@media (min-width: 640px) {
+  .cd-lists { grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 10px; }
+  .cd-list { align-self: stretch; padding: 28px 22px; }
+  .cd-lists > svg { transform: rotate(-90deg); }
+}
+
+.prose-medium .cd .cd-principle { margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--cd-ink); }
+.prose-medium .cd .cd-principle strong { color: var(--cd-title); }
+
+/* Pictures */
+.cd-robot-tile { fill: #252525; }
+.cd-fill-navy { fill: var(--cd-navy); }
+.cd-fill-slate { fill: var(--cd-figure); }
+.cd-line-slate { fill: none; stroke: var(--cd-figure); stroke-width: 1.8; stroke-linecap: round; }
+.cd-line-slate[stroke-width] { stroke-width: 2.6; }
+.cd-face { fill: var(--cd-face); stroke: var(--cd-figure); stroke-width: 2.2; }
+.cd-synapse { stroke: var(--cd-synapse); stroke-width: 0.9; }
+.cd-window { fill: var(--cd-window); stroke: var(--cd-navy); stroke-width: 2; }
+.cd-globe { fill: none; stroke: var(--cd-globe); stroke-width: 1.6; }
+.cd-globe-face { fill: var(--cd-globe-face); }
