@@ -230,7 +230,7 @@ As on SongBench, the player stays dark in either theme. Phones use the full row 
 
 **SoundBench structure (Vivek, 2026-12-27):** each clip sits right under its own paragraph: F train, then Deccan Queen (Marathi), then Rajdhani (Hindi, a few sentences). He wanted Marathi and Hindi split because their announcements differ subtly. Each player is its own card now, and Codex's line above the old list is gone.
 
-### The Dream Architecture essay — 2026-12-28 — first `philosophy` piece
+### The Dream Architecture essay — 2026-12-28 — first `agentic AI` piece (tagged `philosophy` at first)
 Source: Vivek's voice dictation, lightly cleaned up. Vivek wanted it high level and relaxed, about the idea, and "not a DevRel article". Page: `src/pages/writing/DreamArchitecture.jsx`.
 **Slides:** `public/dream-architecture/slide-1..3.svg` are the pages of Vivek's PDF, converted with `pdftocairo -svg` and unchanged. Below 640px their text is too small to read, so `DreamSlides.jsx` stacks the same words and colors in HTML, with the icons cropped from those SVGs. If a slide changes, update both.
 **Chart:** `StepsChart.jsx` redraws Vivek's Garmin graph from the same daily numbers, so it follows the dark/light toggle and reads on a phone.

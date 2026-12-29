@@ -15,7 +15,7 @@ export default function DreamArchitecture() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-dark-muted">
             <span className="font-medium text-dark-text">Vivek Karmarkar</span>
             <time dateTime="2026-12-28">28 December 2026</time>
-            <span className="rounded-full border border-dark-muted/40 px-3 py-1">philosophy</span>
+            <span className="rounded-full border border-dark-muted/40 px-3 py-1">agentic AI</span>
           </div>
         </header>
 
@@ -45,7 +45,7 @@ export default function DreamArchitecture() {
 
         <section>
           <h2>How much of it is real</h2>
-          <p>Some of it is. My harness, meaning my own skills and the setup they need, already runs in the cloud in Claude Code projects. Each project has its own orchestrator, its own threads and its own memory.</p>
+          <p>Some of it is. My custom harness, which gives the AI what it needs to do the work, already runs in the cloud in Claude Code projects. Each project has its own orchestrator, its own threads and its own memory.</p>
           <TodayDiagram />
           <p>The rest is still a hope. I don’t have one orchestrator that sits above all my projects, never stops, remembers everything, and directs both Claude Code and Codex. I also haven’t run my harness in Codex’s cloud yet.</p>
         </section>
@@ -53,7 +53,7 @@ export default function DreamArchitecture() {
         <section>
           <h2>Building for what comes next</h2>
           <p>I can’t control what gets released next, or when. I can control how I build. I’m trying to build systems that are forward compatible, meaning that with new models and new harnesses, things should easily transfer over.</p>
-          <p>For me, that comes down to three pieces. The environment holds the hard requirements. <Link to="/claude-code-os">Claude Code OS</Link>, where my skills live, is the blueprint. Cloud setup is the installation. Those are the keys.</p>
+          <p>For me, that comes down to three pieces. The environment holds the hard requirements. <Link to="/claude-code-os">Claude Code OS</Link> is the blueprint for my custom harness: the skills, MCPs, hooks and workflows that give the AI what it needs to do the work. Cloud setup is the installation. Those are the keys.</p>
           <KeysDiagram />
           <p>If an orchestrator that sits above projects is released tomorrow, this entire thing should transfer to it. I can’t test that yet, because I don’t have that orchestrator. But if you know what you’re aiming towards, the small tests can always be done along the way.</p>
           <p>The same keys should open the next door.</p>
