@@ -9,6 +9,15 @@ const counted = steps.filter(Boolean)
 const total = counted.reduce((sum, n) => sum + n, 0)
 const average = Math.round(total / counted.length)
 
+// One blue that gets darker up to 50,000, then a different color.
+const levels = [
+  { id: 'below', label: 'Below average', from: 0 },
+  { id: 'above', label: 'Above average', from: average },
+  { id: 'over40', label: 'Above 40,000', from: 40000 },
+  { id: 'over50', label: 'Above 50,000', from: 50000 },
+]
+const levelOf = n => levels.findLast(level => n > level.from).id
+
 const dayName = i => (i < 18 ? `${14 + i} July` : `${i - 17} August`)
 const dateTicks = [[0, '14 Jul'], [13, '27 Jul'], [31, '14 Aug']]
 
@@ -31,7 +40,7 @@ function Bars({ width, height, className, selected, onSelect }) {
           <rect x={left + i * slot} y="0" width={slot} height={bottom} fill="transparent" />
           {n
             ? <rect x={left + i * slot + 1} y={y(n)} width={slot - 2} height={bottom - y(n)} rx="1.5"
-                className={selected === i ? 'da-bar da-on' : 'da-bar'} />
+                className={`da-bar da-${levelOf(n)}${selected === i ? ' da-on' : ''}`} />
             : <circle cx={left + (i + 0.5) * slot} cy={bottom - 5} r="1.8" className="da-missing" />}
         </g>
       ))}
@@ -53,6 +62,9 @@ export default function StepsChart() {
         <strong>{total.toLocaleString('en-US')} steps in New York City</strong>
         <span>Steps per day, 14 July to 19 August 2026 (Garmin)</span>
       </figcaption>
+      <ul className="da-legend">
+        {levels.map(level => <li key={level.id}><span className={`da-${level.id}`} aria-hidden="true" />{level.label}</li>)}
+      </ul>
       <Bars width={340} height={230} className="sm:hidden" {...props} />
       <Bars width={660} height={300} className="hidden sm:block" {...props} />
       <p className="da-readout" aria-live="polite">
