@@ -47,7 +47,7 @@ export default function DreamArchitecture() {
           <h2>How much of it is real</h2>
           <p>Some of it is. My harness, meaning my own skills and the setup they need, already runs in the cloud in Claude Code projects. Each project has its own orchestrator, its own threads and its own memory.</p>
           <TodayDiagram />
-          <p>The top of the picture is still a hope. I don’t have one orchestrator that sits above all my projects, never stops, remembers everything, and directs both Claude Code and Codex. I also haven’t run my harness in Codex’s cloud yet.</p>
+          <p>The rest is still a hope. I don’t have one orchestrator that sits above all my projects, never stops, remembers everything, and directs both Claude Code and Codex. I also haven’t run my harness in Codex’s cloud yet.</p>
         </section>
 
         <section>
