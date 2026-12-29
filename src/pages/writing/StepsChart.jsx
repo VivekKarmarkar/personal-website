@@ -1,0 +1,65 @@
+import { useState } from 'react'
+
+// Garmin steps per day, 14 July to 19 August 2026. null = no data that day.
+const steps = [
+  23371, 27328, 27790, 30396, null, 25113, 42619, 34640, 36502, 43504, 33873, 30955, 53337, 54369, 42465, null, 26648, 50609, // July
+  42430, 35813, null, 27110, 32409, 33701, 41340, 22849, 19421, 21879, 31742, 8635, null, 56256, null, null, null, null, null, // August
+]
+const counted = steps.filter(Boolean)
+const total = counted.reduce((sum, n) => sum + n, 0)
+const average = Math.round(total / counted.length)
+
+const dayName = i => (i < 18 ? `${14 + i} July` : `${i - 17} August`)
+const dateTicks = [[0, '14 Jul'], [13, '27 Jul'], [31, '14 Aug']]
+
+function Bars({ width, height, className, selected, onSelect }) {
+  const left = 34
+  const bottom = height - 24
+  const slot = (width - left) / steps.length
+  const y = n => bottom - (n / 60000) * (bottom - 12)
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className={className} role="img"
+      aria-label={`Bar chart: ${total.toLocaleString('en-US')} steps, an average of ${average.toLocaleString('en-US')} on the ${counted.length} days with data, and ${Math.max(...counted).toLocaleString('en-US')} on the biggest day, 14 August`}>
+      {[0, 20000, 40000, 60000].map(n => (
+        <g key={n}>
+          <line x1={left} x2={width} y1={y(n)} y2={y(n)} className="da-grid" />
+          <text x={left - 6} y={y(n) + 4} textAnchor="end">{n ? `${n / 1000}k` : 0}</text>
+        </g>
+      ))}
+      {steps.map((n, i) => (
+        <g key={i} onPointerEnter={() => onSelect(i)} onClick={() => onSelect(i)}>
+          <rect x={left + i * slot} y="0" width={slot} height={bottom} fill="transparent" />
+          {n
+            ? <rect x={left + i * slot + 1} y={y(n)} width={slot - 2} height={bottom - y(n)} rx="1.5"
+                className={selected === i ? 'da-bar da-on' : 'da-bar'} />
+            : <circle cx={left + (i + 0.5) * slot} cy={bottom - 5} r="1.8" className="da-missing" />}
+        </g>
+      ))}
+      <line x1={left} x2={width} y1={y(average)} y2={y(average)} className="da-average" />
+      {dateTicks.map(([i, label]) => (
+        <text key={i} x={left + (i + 0.5) * slot} y={height - 5} textAnchor={i ? 'middle' : 'start'} dx={i ? 0 : -slot / 2}>{label}</text>
+      ))}
+    </svg>
+  )
+}
+
+export default function StepsChart() {
+  const [selected, setSelected] = useState(null)
+  const value = selected === null ? null : steps[selected]
+  const props = { selected, onSelect: setSelected }
+  return (
+    <figure className="da-chart">
+      <figcaption>
+        <strong>{total.toLocaleString('en-US')} steps in New York City</strong>
+        <span>Steps per day, 14 July to 19 August 2026 (Garmin)</span>
+      </figcaption>
+      <Bars width={340} height={230} className="sm:hidden" {...props} />
+      <Bars width={660} height={300} className="hidden sm:block" {...props} />
+      <p className="da-readout" aria-live="polite">
+        {selected === null
+          ? `Dashed line: average of ${average.toLocaleString('en-US')} on days with data. Dots: no data.`
+          : `${dayName(selected)}: ${value ? `${value.toLocaleString('en-US')} steps` : 'no data'}`}
+      </p>
+    </figure>
+  )
+}

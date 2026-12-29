@@ -1,8 +1,18 @@
-import { Cloud, FlaskConical, Layers, Waypoints } from 'lucide-react'
+import { Cloud, FlaskConical, KeyRound, Layers, Waypoints } from 'lucide-react'
 
 // One entry per piece of writing, newest first. Each becomes a card on /writing.
 // icon is any lucide-react icon, drawn in near-black on color, so pick a light color.
 export const writing = [
+  {
+    id: 'the-dream-architecture',
+    title: 'The Dream Architecture',
+    description: 'One conversation on my phone, and everything else in the cloud',
+    date: '28 December 2026',
+    tags: ['philosophy'],
+    url: '/writing/the-dream-architecture',
+    color: '#fde68a',
+    icon: KeyRound,
+  },
   {
     id: 'claude-code-projects-getting-started',
     title: 'Claude Code Projects and Cloud Sessions — Getting Started',
