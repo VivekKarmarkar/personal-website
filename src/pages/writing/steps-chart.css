@@ -22,4 +22,11 @@
 .da-legend span { width: 11px; height: 11px; border-radius: 2px; }
 .da-missing { fill: var(--color-dark-muted); }
 .da-average { stroke: var(--color-dark-text); stroke-width: 1.25; stroke-dasharray: 5 4; pointer-events: none; }
-.prose-medium .da-readout { margin: 8px 0 0; font-size: 14px; color: var(--color-dark-muted); min-height: 42px; }
+.da-bars { touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.da-day { fill: var(--color-dark-text); opacity: 0.18; }
+.da-picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.da-picker button { display: flex; align-items: center; justify-content: center; width: 48px; height: 44px; flex-shrink: 0; border: 1px solid var(--color-dark-muted); border-radius: 10px; color: var(--color-dark-text); cursor: pointer; touch-action: manipulation; }
+.da-picker button:disabled { opacity: 0.35; cursor: default; }
+.prose-medium .da-readout { margin: 0; font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.prose-medium .da-note { margin: 8px 0 0; font-size: 14px; color: var(--color-dark-muted); }
+@media (min-width: 640px) { .da-picker { justify-content: center; } .prose-medium .da-readout { min-width: 260px; } }

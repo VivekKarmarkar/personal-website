@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import './steps-chart.css'
 
 // Garmin steps per day, 14 July to 19 August 2026. null = no data that day.
@@ -26,9 +27,15 @@ function Bars({ width, height, className, selected, onSelect }) {
   const left = 34
   const bottom = height - 24
   const slot = (width - left) / steps.length
+  // The bars are too thin for a finger, so the whole chart listens and picks the day under it, also while sliding.
+  const pick = e => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - box.left) / box.width) * width
+    onSelect(Math.min(steps.length - 1, Math.max(0, Math.floor((x - left) / slot))))
+  }
   const y = n => bottom - (n / 60000) * (bottom - 12)
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={className} role="img"
+    <svg viewBox={`0 0 ${width} ${height}`} className={`da-bars ${className}`} role="img" onPointerDown={pick} onPointerMove={pick}
       aria-label={`Bar chart: ${total.toLocaleString('en-US')} steps, an average of ${average.toLocaleString('en-US')} on the ${counted.length} days with data, and ${Math.max(...counted).toLocaleString('en-US')} on the biggest day, 14 August`}>
       {[0, 20000, 40000, 60000].map(n => (
         <g key={n}>
@@ -37,8 +44,8 @@ function Bars({ width, height, className, selected, onSelect }) {
         </g>
       ))}
       {steps.map((n, i) => (
-        <g key={i} onPointerEnter={() => onSelect(i)} onClick={() => onSelect(i)}>
-          <rect x={left + i * slot} y="0" width={slot} height={bottom} fill="transparent" />
+        <g key={i}>
+          {selected === i && <rect x={left + i * slot - 1} y="0" width={slot + 2} height={bottom} className="da-day" />}
           {n
             ? <rect x={left + i * slot + 1} y={y(n)} width={slot - 2} height={bottom - y(n)} rx="1.5"
                 className={`da-bar da-${levelOf(n)}${selected === i ? ' da-on' : ''}`} />
@@ -56,6 +63,7 @@ function Bars({ width, height, className, selected, onSelect }) {
 export default function StepsChart() {
   const [selected, setSelected] = useState(null)
   const value = selected === null ? null : steps[selected]
+  const move = by => setSelected(selected === null ? (by > 0 ? 0 : steps.length - 1) : Math.min(steps.length - 1, Math.max(0, selected + by)))
   const props = { selected, onSelect: setSelected }
   return (
     <figure className="da-chart">
@@ -66,13 +74,18 @@ export default function StepsChart() {
       <ul className="da-legend">
         {levels.map(level => <li key={level.id}><span className={`da-${level.id}`} aria-hidden="true" />{level.label}</li>)}
       </ul>
+      <div className="da-picker">
+        <button type="button" aria-label="Previous day" disabled={selected === 0} onClick={() => move(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>
+        <p className="da-readout" aria-live="polite">
+          {selected === null
+            ? 'Tap or slide across the bars'
+            : <>{dayName(selected)}: <strong>{value ? `${value.toLocaleString('en-US')} steps` : 'no data'}</strong></>}
+        </p>
+        <button type="button" aria-label="Next day" disabled={selected === steps.length - 1} onClick={() => move(1)}><ChevronRight size={22} aria-hidden="true" /></button>
+      </div>
       <Bars width={340} height={230} className="sm:hidden" {...props} />
       <Bars width={660} height={300} className="hidden sm:block" {...props} />
-      <p className="da-readout" aria-live="polite">
-        {selected === null
-          ? `Dashed line: average of ${average.toLocaleString('en-US')} on days with data. Dots: no data.`
-          : `${dayName(selected)}: ${value ? `${value.toLocaleString('en-US')} steps` : 'no data'}`}
-      </p>
+      <p className="da-note">{`Dashed line: average of ${average.toLocaleString('en-US')} on days with data. Dots: no data.`}</p>
     </figure>
   )
 }
