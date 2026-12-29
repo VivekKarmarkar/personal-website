@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './steps-chart.css'
 
 // Garmin steps per day, 14 July to 19 August 2026. null = no data that day.
 const steps = [
