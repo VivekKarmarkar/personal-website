@@ -57,7 +57,6 @@
 .cd-head { margin-bottom: 18px; padding-bottom: 8px; border-bottom: 1.5px solid var(--cd-red); }
 .prose-medium .cd p { margin: 0; }
 .prose-medium .cd .cd-heading { font-size: clamp(20px, 3.4vw, 26px); font-weight: 700; line-height: 1.25; color: var(--cd-title); }
-.prose-medium .cd .cd-byline { margin-top: 4px; font-size: 14px; color: var(--cd-red); }
 .cd-key { margin-top: 14px; font-size: 13px; color: var(--cd-slate); }
 
 /* Boxes */

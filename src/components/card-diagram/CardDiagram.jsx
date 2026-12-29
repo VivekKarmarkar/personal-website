@@ -88,12 +88,11 @@ export function Canvas({ size, wide, children }) {
   )
 }
 
-export function DiagramFigure({ title, byline, label, children }) {
+export function DiagramFigure({ title, label, children }) {
   return (
     <figure className="cd" aria-label={label}>
       <div className="cd-head">
         <p className="cd-heading">{title}</p>
-        {byline && <p className="cd-byline">{byline}</p>}
       </div>
       {children}
       <figcaption className="cd-key">Solid = exists today, dashed = still a hope</figcaption>
