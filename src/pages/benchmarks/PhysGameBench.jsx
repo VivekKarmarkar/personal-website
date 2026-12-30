@@ -82,10 +82,10 @@ export default function PhysGameBench() {
               That tests a lot of things at once. Can the cloud computer reach all these websites? Does Claude have the computer use to play the games, and the intelligence to play them easily and explain them clearly? And does the custom harness I’ve set up in the cloud, with its skills, MCPs and API keys, work for it?
             </p>
             <p>
-              A year ago, I had incidents with Opus 4.6 cheating and having trouble with computer use, and it wasn’t able to play all these games. It had no nice cloud computer either, so I had to set up a virtual machine, which cost me money and was a hassle to talk to. The bottleneck was intelligence, computer use, setup, and amalgamating all of those.
+              A year ago, there was a lot of headache with the setup. There was no nice cloud computer for Claude, so I had to set up a virtual machine, which cost me money and time, and there was trouble talking to it. Making the videos was clunky too. On top of that, I had incidents with Opus 4.6 cheating and having trouble with computer use, and it wasn’t able to play all these games. So the bottleneck was intelligence, computer use, setup, and amalgamating all of those.
             </p>
             <p>
-              Now that entire bottleneck is clearly gone. Claude absolutely nailed it, and this page is part of the test: Claude built it too.
+              Now that entire bottleneck is clearly gone. It’s smooth, frictionless and integrated, and Claude absolutely nailed it. This page is part of the test: Claude built it too.
             </p>
           </div>
 
