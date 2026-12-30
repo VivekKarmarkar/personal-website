@@ -721,7 +721,8 @@ const ElectrostaticEquilibrium = () => {
                 onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp}
               />
             )}
-            fell={landed && trailPoints.length > 0} animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter} landed={landed}
+            fell={landed && trailPoints.length > 0} animating={animating} toggle={toggleAnimation} center={moveToCenter}
+            magnitude={negativeCharges.some((c) => Math.hypot(testChargePos.x - c.x, testChargePos.y - c.y) <= 6) ? null : magnitude} isAtCenter={isAtCenter} landed={landed}
             surface={showGaussianSurface} setSurface={setShowGaussianSurface} lines={showFieldLines} setLines={setShowFieldLines}
             vectors={showFieldVectors} setVectors={setShowFieldVectors} radius={gaussianRadius} setRadius={setGaussianRadius}
             data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}

@@ -104,3 +104,9 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
 - **Matrix:** dots at the back are dimmer, so that front and back can be told apart; the names of the axes stay in sight.
 - **Projectile:** when the ball only rolls, the next launch can be made.
 - **All that move step by step:** at most 60 steps a second, so a phone with a faster screen doesn't play them faster.
+
+### Round 4: Earnshaw held up; Feynman close
+- **Feynman:** a sum with an old and a new water level was told that the old one was the mistake, but both are needed
+  to find what one block adds. Now the old one is only blamed when nothing newer is in the sum. A message about the box,
+  the window, the rug or the ruler changes when the thing does. While blocks lie in the open, only the title of the
+  garden or the rug covers them again.

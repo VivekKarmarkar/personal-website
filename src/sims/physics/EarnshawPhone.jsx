@@ -20,7 +20,7 @@ export default function EarnshawPhone({
           : <button className={`ew-main ${animating ? 'ph-stop' : 'ph-go'}`} onClick={toggle}>{animating ? '⏹ Stop' : '▶ Release Charge!'}</button>}
       </div>
       <p className="ew-state">
-        <span className="ph-num">|E| at P₀: <b>{magnitude.toFixed(2)}</b></span>
+        <span className="ph-num">|E| at P₀: <b>{magnitude === null ? '–' : magnitude.toFixed(2)}</b></span>
         <span className={isAtCenter ? 'at' : ''}>{state}</span>
       </p>
       <p className="ew-why">

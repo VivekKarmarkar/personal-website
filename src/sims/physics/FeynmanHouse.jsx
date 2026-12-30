@@ -16,6 +16,7 @@ const KNOWN = [
 const ROOMS = { living: '🛋️ Living Room', bath: '🚿 Bathroom' }
 const other = (room) => (room === 'living' ? 'bath' : 'living')
 const plural = (n) => `${n} block${n === 1 ? '' : 's'}`
+const withUnit = (value, unit) => (unit === 'blocks' && value === 1 ? '1 block' : `${written(value)} ${unit}`)
 
 // A floor is a grid of places as large as a block, so that blocks can lie there without covering each other
 const cellOf = ({ columns, rows }, i) => ({
@@ -87,7 +88,8 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
   const save = () => {
     const right = Math.abs(value - (target === 'total' ? TOTAL : count(target))) < 0.01
     const used = formula.filter(item => item.id).map(item => measurements.find(m => m.id === item.id)).filter(Boolean)
-    const old = used.find(isOld)
+    // An old measurement beside a new one of the same thing is how one block's share is found, so that is no mistake
+    const old = used.find(m => isOld(m) && !used.some(n => n.kind === m.kind && !isOld(n)))
     if (right && !used.some(m => m.kind)) return setWrong('That is only a number you typed. Find it from what you measured.')
     // A right account of the places counted so far, with others still to be found, as Feynman's mother has it
     const missing = target === 'total' && value < TOTAL && used.length > 0
@@ -115,7 +117,7 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
   }
   const chip = (m) => (
     <button key={m.id} className="fh-measure" onClick={() => add({ value: m.value, id: m.id })}>
-      <span>{m.name}{isOld(m) && <i> old</i>}</span><b>{written(m.value)} {m.unit}</b>
+      <span>{m.name}{isOld(m) && <i> old</i>}</span><b>{withUnit(m.value, m.unit)}</b>
     </button>
   )
 
@@ -195,7 +197,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     const next = !first ? ''
       : kind === 'toybox' && !measurements.some(m => m.kind === 'pad') ? ' What does one block weigh?'
       : kind === 'tub' ? ' How far does one more block raise it?' : ''
-    setMessage(`💾 ${name}: ${written(value)} ${unit}, saved for the calculator.${next}`)
+    setMessage(`💾 ${name}: ${withUnit(value, unit)}, saved for the calculator.${next}`)
   }
   const put = (id, at, where = {}) => change(h => ({ ...h, blocks: h.blocks.map(b => (b.id === id ? { ...b, at, ...where } : b)) }))
   const freePlace = (to) => free(blocks.filter(b => b.at === to), house.grids[to])
@@ -258,11 +260,13 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     if (over && onPad) return setMessage('There is a block on the scale. Take it off first.')
     if (onScale !== house.boxOnScale) change(h => ({ ...h, boxOnScale: onScale }))
     if (onScale) setMessage('The box and what is in it. Tap 💾 to keep the weight.')
+    else if (house.boxOnScale) setMessage('The toy box is back in its place.')
   }
   const dropRuler = (middle, finger) => {
     const inTub = under(middle, finger).includes('tub')
     change(h => ({ ...h, ruler: inTub }))
     if (inTub) setMessage('The height of the water. Tap 💾 to keep it.')
+    else if (house.ruler) setMessage('The ruler is out of the tub.')
   }
 
   // A finger that moves drags; one that stays is a tap
@@ -310,7 +314,16 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       ? room === 'living' ? 'Look under the rug and out of the window. Weigh the toy box.' : 'Blocks may be in the dirty water. Drag the ruler to the tub.'
       : room === 'living' ? 'Drag blocks into the toy box, under the rug, out of the window or to the bathroom.' : 'Drag blocks into the tub, and the ruler too.')
   }
-  const go = (to) => { change(h => ({ ...h, room: to })); setDrag(null) }
+  const go = (to) => {
+    change(h => ({ ...h, room: to }))
+    setDrag(null)
+    if (to !== room) {
+      setMessage(!doors[to] ? 'Open the door to count the blocks inside.'
+        : seen[to] ? `${plural(seen[to])} in sight here. Tap ${to === 'bath' ? '🚿' : '🛋️'} at the top to save the count.` : 'No blocks in sight here.')
+    }
+  }
+  // While blocks lie in the open, only the title covers them again, so that a finger beside a block does nothing
+  const beside = (e, at) => count(at) > 0 && !e.target.closest('span')
 
   const account = [
     ['living', '🛋️', doors.living ? seen.living : null, null, 'Seen in living room'],
@@ -360,7 +373,8 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   })
   const uncover = (key, at, words) => {
     change(h => ({ ...h, [key]: !h[key] }))
-    if (!house[key]) setMessage(count(at) ? `${plural(count(at))} ${words}! Tap them to bring them in, so that they are counted.` : 'Nothing here.')
+    if (house[key]) setMessage(key === 'rugFolded' ? 'The rug lies on the floor again.' : 'The window is closed again.')
+    else setMessage(count(at) ? `${plural(count(at))} ${words}! Tap them to bring them in, so that they are counted.` : 'Nothing here.')
   }
 
   return (
@@ -390,11 +404,11 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
 
         {open && room === 'living' && (
           <>
-            <div data-drop="garden" role="button" aria-label={house.windowOpen ? 'Close the window' : 'Open the window'} className={`fh-garden ${house.windowOpen ? 'open' : ''}`} onClick={() => uncover('windowOpen', 'garden', 'in the garden')}>
-              <span>{house.windowOpen ? '🌿 Garden' : '🪟 Open window'}</span>
+            <div data-drop="garden" role="button" aria-label={house.windowOpen ? 'Close the window' : 'Open the window'} className={`fh-garden ${house.windowOpen ? 'open' : ''}`} onClick={(e) => (house.windowOpen && beside(e, 'garden') ? null : uncover('windowOpen', 'garden', 'in the garden'))}>
+              <span>{house.windowOpen ? '🌿 Garden ✕' : '🪟 Open window'}</span>
               {house.windowOpen && <div className="fh-fit">{small('garden')}</div>}
             </div>
-            <div data-drop="rug" role="button" aria-label={house.rugFolded ? 'Unfold the rug' : 'Look under the rug'} className={`fh-rug ${house.rugFolded ? 'folded' : ''}`} onClick={() => uncover('rugFolded', 'rug', 'under the rug')}>
+            <div data-drop="rug" role="button" aria-label={house.rugFolded ? 'Unfold the rug' : 'Look under the rug'} className={`fh-rug ${house.rugFolded ? 'folded' : ''}`} onClick={(e) => (house.rugFolded && beside(e, 'rug') ? null : uncover('rugFolded', 'rug', 'under the rug'))}>
               <span>{house.rugFolded ? 'Unfold the rug' : '🧹 Look under rug'}</span>
               {house.rugFolded ? <div className="fh-fit">{small('rug')}</div> : <div className="fh-fit fh-bulges">{blocks.filter(b => b.at === 'rug').map(b => <i key={b.id} />)}</div>}
             </div>
@@ -413,7 +427,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
               <div className="fh-water" style={{ height: `${(level / 9) * 100}%` }} />
               <span>🛁 Bathtub</span>
               <button
-                className="fh-who" onClick={(e) => { e.stopPropagation(); if (!game) change(h => ({ ...h, mom: !h.mom })) }}
+                className="fh-who" onClick={(e) => { e.stopPropagation(); if (game) return; change(h => ({ ...h, mom: !h.mom })); setMessage(house.mom ? 'You are Dennis: tap the water to take a block out.' : 'You are Mom: the water is too dirty to see or reach the blocks.') }}
                 aria-label={house.mom ? 'You are Mom' : 'You are Dennis'}
               >{house.mom ? '👩 Mom' : '👦 Dennis'}{game && <i> (locked)</i>}</button>
             </div>
@@ -439,6 +453,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
             data-drop="toybox" className={`fh-box ${house.boxOpen ? 'open' : ''} ${house.boxOnScale ? 'weighed' : ''}`}
             {...grab('box', dropBox, () => {
               if (game) return setMessage(house.boxOnScale ? 'Tap 💾 to keep the weight.' : 'The toy box is locked. Drag it to the scale to weigh it.')
+              setMessage(house.boxOpen ? 'Closed. Only its weight tells how many are inside.' : 'The box is open. Drag blocks into it.')
               return change(h => ({ ...h, boxOpen: !h.boxOpen }))
             })}
           >
