@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import FeynmanPhone from '../../components/FeynmanPhone'
-import { PhoneBetaNotice } from '../../components/PhoneSim'
+import { SimNotice } from '../../components/PhoneSim'
 import usePhone from '../../hooks/usePhone'
 import FeynmanConservationSim from '../../sims/physics/FeynmanConservationSim'
 
@@ -20,7 +20,7 @@ export default function FeynmanConservation() {
           Back to Simulations
         </Link>
 
-        <PhoneBetaNotice />
+        <SimNotice />
 
         {/* Simulation - full width */}
         <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">

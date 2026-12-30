@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
-import PhoneSim, { LandscapeNotice } from '../../components/PhoneSim'
+import PhoneSim, { SimNotice } from '../../components/PhoneSim'
 import MatrixTransformsSim from '../../sims/maths/MatrixTransformsSim'
 
 // The whole view turns, wherever the finger is
@@ -28,7 +28,7 @@ export default function MatrixTransforms() {
           </div>
 
           {/* Simulation */}
-          <LandscapeNotice />
+          <SimNotice />
           <PhoneSim name="matrix" grabPoint={grabView}>
             <MatrixTransformsSim />
           </PhoneSim>

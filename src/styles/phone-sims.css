@@ -13,11 +13,14 @@
 [data-theme="light"] .sim-dark .border-neutral-800 { border-color: #262626; }
 [data-theme="light"] .phone-sim-sequence { background-color: #0a0a0a; border-radius: 1rem; padding: 1rem; }
 
-/* Matrix Transforms has a white panel, where the page's light text could not be read */
-.phone-sim-matrix .matrix-panel { color: #1f2937; }
+/* Matrix Transforms has a white panel, where the dark theme's light text could not be read. In the light theme
+   its page looks as in its demo film. */
+[data-theme="dark"] .phone-sim-matrix .matrix-panel { color: #1f2937; }
+[data-theme="light"] .phone-sim-matrix { color: #1a1a1a; }
+[data-theme="light"] .phone-sim-matrix .text-white { color: #1a1a1a; }
 
 .landscape-notice .rn-fullscreen { display: none !important; }
-.phone-beta-notice { display: none; }
+.phone-notice, .split-notice { display: none; }
 
 /* Everything up to "Laptops" is for phones only. usePhone.js has the same condition.
    The rule: the simulation is on the first screen, with its controls beside it or right below it. */
@@ -25,7 +28,7 @@
   .fullscreen-notice { display: none !important; }
   .landscape-notice .rn-rotate { margin-bottom: 0.75rem; padding: 0.5rem; }
   .landscape-notice strong { white-space: nowrap; }
-  .phone-beta-notice {
+  .phone-notice {
     display: block; margin-bottom: 0.75rem; padding: 0.375rem 0.5rem; border-radius: 0.5rem;
     font-size: 0.875rem; line-height: 1.25rem; text-align: center;
     background-color: #f9731620; color: #f97316; border: 1px solid #f9731640;
@@ -124,9 +127,9 @@
 }
 
 /* On its side a phone is very low. The picture is as high as the screen and stays there, and the rest scrolls
-   beside it. --screen is what is left below the header's line, with the browser's own bar showing. */
+   beside it. --screen is what is left below the header's line and the message, with the browser's own bar showing. */
 @media (pointer: coarse) and (max-width: 1023px) and (orientation: landscape) {
-  .sim-layout { --screen: calc(100vh - 3.5rem); --screen: calc(100svh - 3.5rem); position: relative; }
+  .sim-layout { --screen: calc(100vh - 5.75rem); --screen: calc(100svh - 5.75rem); position: relative; }
 
   /* Header, the way back, Demo Video and the theme button share one line */
   .sim-layout > header { position: absolute; top: 0; left: 0; }
@@ -139,7 +142,7 @@
   .canvas-sim > * { grid-column: 2; }
   .canvas-sim .sim-canvas { grid-area: 1 / 1 / span 5; position: sticky; top: 0.5rem; }
   .canvas-sim > :last-child:not(.side-by-side) { grid-column: 1 / -1; }
-  .canvas-sim .landscape-notice { display: none; }
+  .canvas-sim .phone-notice { margin: 0; }
   .canvas-sim .sim-back { margin: 0; justify-content: flex-start; }
   .sim-canvas canvas { width: auto; max-width: 54vw; max-height: calc(100vh - 2.5rem); max-height: calc(100svh - 2.5rem); }
   .phone-sim-projectile .sim-canvas canvas { max-height: calc(var(--screen) - 2.25rem); }
@@ -178,8 +181,15 @@
   .seq-plot { height: calc(var(--screen) - 5rem); }
 }
 
-/* Laptops. In a split screen the parts stand below each other instead of being cut off. */
+/* Laptops. In a full window the simulations look as in their demo films (project files, sim-demos), so nothing
+   here may change them there. In a split screen the parts stand below each other instead of being cut off. */
 @media (pointer: fine) and (max-width: 1023px) {
+  .split-notice {
+    display: block; margin-bottom: 1.5rem; border-radius: 0.5rem; padding: 0.75rem 1rem; text-align: center;
+    background-color: #78350f; color: #fbbf24; font-weight: bold; font-size: 14px; letter-spacing: 0.05em;
+  }
+  .sim-layout .fullscreen-notice { display: none !important; }
+
   .lego { height: auto !important; }
   .lego-body { flex-direction: column; }
   .lego-build, .lego-code { width: 100% !important; }
@@ -196,14 +206,19 @@
   .emg-scene > div:first-child { height: auto; }
   .emg-scene svg { height: auto; aspect-ratio: 590 / 430; max-height: 80vh; }
 
-  .sim-canvas canvas { width: auto; max-width: 100%; max-height: 70vh; margin-inline: auto; }
+  .sim-canvas canvas { margin-inline: auto; }
+  .phone-sim-earnshaw .sim-canvas canvas { width: min(100%, 70vh * 600 / 500); }
+  .phone-sim-projectile .sim-canvas canvas { width: min(100%, 70vh * 800 / 500); }
 }
 
-/* In a full window the canvas is never higher than the screen, so that its controls stay beside it. */
+/* Earnshaw's film shows the whole drawing beside its controls. On a low laptop screen the drawing shrinks for that. */
 @media (pointer: fine) and (min-width: 1024px) {
-  .sim-canvas { align-self: start; }
-  .sim-canvas canvas { width: auto; max-width: 100%; max-height: calc(100vh - 11rem); margin-inline: auto; }
-  .emg { min-height: 800px; }
+  .phone-sim-earnshaw .sim-canvas canvas { width: min(100%, max(24rem, 100vh - 11rem) * 600 / 500); margin-inline: auto; }
+}
+
+/* In a low laptop window the ruler's Save button was cut off. From 900px on, as in the film, this changes nothing. */
+@media (pointer: fine) {
+  .feynman-rooms { min-height: 900px; }
 }
 
 /* Feynman's blocks on a phone, inside the frame of FeynmanPhone. The text pages are as high as their text. */

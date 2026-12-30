@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { LandscapeNotice } from '../../components/PhoneSim';
+import { SimNotice } from '../../components/PhoneSim';
 import DemoVideoButton from '../../components/DemoVideoButton';
-import usePhone from '../../hooks/usePhone';
+import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
 
-// The drawing's size, and how many canvas pixels each of its units gets, so that it stays sharp on every screen
+// The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 600;
 const HEIGHT = 500;
-const SHARP = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
+const SHARP = window.matchMedia(PHONE_QUERY).matches ? Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))) : 1;
 
 const ElectrostaticEquilibrium = () => {
   const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
@@ -698,7 +698,7 @@ const ElectrostaticEquilibrium = () => {
           </div>
         </div>
 
-        <LandscapeNotice />
+        <SimNotice />
 
         <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Canvas */}
