@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import DemoVideoButton from '../../components/DemoVideoButton';
 
 const TOTAL_BLOCKS = 28;
 const BLOCK_WEIGHT = 3;
@@ -1067,7 +1068,7 @@ export default function ConservationOfEnergy() {
         </div>
         <div style={{ textAlign: 'center' }}>
           <h1 style={{ fontSize: '20px', fontWeight: 'bold', color: '#e5e7eb', marginBottom: '8px' }}>Feynman's Conservation of Energy</h1>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
             <button
               onClick={() => {
                 setMode('plot');
@@ -1123,6 +1124,21 @@ export default function ConservationOfEnergy() {
             >
               Game
             </button>
+            <DemoVideoButton
+              simId="feynman-conservation"
+              className=""
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 16px',
+                fontSize: '14px',
+                fontWeight: 'bold',
+                backgroundColor: '#6b7280',
+                color: 'white',
+                borderRadius: '6px'
+              }}
+            />
           </div>
         </div>
         <div style={{ flex: 1 }}></div>
@@ -1133,7 +1149,7 @@ export default function ConservationOfEnergy() {
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#111827', gap: '32px', padding: '40px' }}>
           <h1 style={{ fontSize: '48px', fontWeight: 'bold', color: '#e5e7eb', textAlign: 'center' }}>Feynman's Conservation of Energy</h1>
 
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px' }}>
             <button
               onClick={() => setMode('plot')}
               style={{
@@ -1186,6 +1202,21 @@ export default function ConservationOfEnergy() {
             >
               Game
             </button>
+            <DemoVideoButton
+              simId="feynman-conservation"
+              className=""
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '16px 32px',
+                fontSize: '18px',
+                fontWeight: 'bold',
+                backgroundColor: '#6b7280',
+                color: 'white',
+                borderRadius: '8px'
+              }}
+            />
           </div>
 
           <p style={{ fontSize: '18px', color: '#9ca3af', textAlign: 'center', maxWidth: '600px', lineHeight: '1.6' }}>
