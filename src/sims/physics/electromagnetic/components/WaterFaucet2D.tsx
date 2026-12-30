@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { dragScale } from '../lib/dragScale';
 
 interface WaterFaucet2DProps {
   position: { x: number; y: number };
@@ -37,7 +38,7 @@ export function WaterFaucet2D({ position, rpm, onRPMChange }: WaterFaucet2DProps
 
       const deltaX = e.clientX - dragStartX.current;
       // Convert screen pixels to SVG units (scale factor)
-      const scaleFactor = 0.3;
+      const scaleFactor = faucetRef.current ? dragScale(faucetRef.current, 0.3) : 0.3;
       const newHandleX = Math.max(0, Math.min(100, initialHandleX.current + deltaX * scaleFactor));
 
       // Convert handle position back to RPM

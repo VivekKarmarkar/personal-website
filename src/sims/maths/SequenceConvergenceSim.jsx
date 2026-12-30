@@ -93,6 +93,16 @@ const calculateNThreshold = (sequenceData, epsilon) => {
 // Sequence Visualizer Component
 const SequenceVisualizer = ({ sequenceData, epsilon, nThreshold, selectedPoint, onCanvasClick }) => {
   const canvasRef = useRef(null);
+  const [canvasSize, setCanvasSize] = useState('');
+
+  // Draw again when the plot changes size, as when a phone is turned
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      setCanvasSize(`${entry.contentRect.width}x${entry.contentRect.height}`);
+    });
+    observer.observe(canvasRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -359,7 +369,7 @@ const SequenceVisualizer = ({ sequenceData, epsilon, nThreshold, selectedPoint, 
       ctx.fill();
     }
 
-  }, [sequenceData, epsilon, nThreshold, selectedPoint]);
+  }, [sequenceData, epsilon, nThreshold, selectedPoint, canvasSize]);
 
   return (
     <canvas
@@ -571,7 +581,7 @@ export default function SequenceConvergenceSim() {
         <p className="text-slate-400 text-sm mb-2">
           Interactive exploration of the ε-N definition:
         </p>
-        <p className="font-mono text-2xl font-bold text-rose-500 mb-6">
+        <p className="seq-formula font-mono text-2xl font-bold text-rose-500 mb-6">
           ∀ε &gt; 0, ∃N ∈ ℕ such that n ≥ N ⟹ |xₙ − L| &lt; ε
         </p>
 
@@ -632,11 +642,11 @@ export default function SequenceConvergenceSim() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="seq-body flex flex-col gap-6">
         {/* Main Canvas + Legend Row */}
-        <div className="flex flex-col lg:flex-row gap-6">
+        <div className="seq-row flex flex-col lg:flex-row gap-6">
           {/* Main Canvas */}
-          <div className="flex-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4" style={{ boxShadow: '0 0 20px rgba(16, 185, 129, 0.3)' }}>
+          <div className="seq-canvas flex-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4" style={{ boxShadow: '0 0 20px rgba(16, 185, 129, 0.3)' }}>
           {/* Convergent Progress Bar */}
           {(!challengeMode || challengeResult) && (
           <div className="mb-4">
@@ -655,7 +665,7 @@ export default function SequenceConvergenceSim() {
           </div>
           )}
 
-          <div className="h-[500px]">
+          <div className="seq-plot h-[500px]">
             <SequenceVisualizer
               sequenceData={sequenceData}
               epsilon={activeEpsilon}
@@ -706,7 +716,7 @@ export default function SequenceConvergenceSim() {
           </div>
 
           {/* Right Column - Legend + Challenge Mode */}
-          <div className="lg:w-72 flex flex-col gap-6">
+          <div className="seq-side lg:w-72 flex flex-col gap-6">
             {/* Legend */}
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
               <h3 className="font-semibold text-lg mb-4 text-slate-300">
@@ -842,7 +852,7 @@ export default function SequenceConvergenceSim() {
         </div>
 
         {/* Controls Panel */}
-        <div className="space-y-6">
+        <div className="seq-controls space-y-6">
           {/* Epsilon Control - locked when in challenge mode */}
           <div className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 transition-all duration-300 ${
             challengeMode ? 'opacity-40 pointer-events-none' : ''

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import { simulations } from '../../data/simulations'
+import '../../styles/phone-sims.css'
 import { simDemos } from '../../data/simDemos'
 
 export default function SimDemo() {
@@ -35,7 +36,7 @@ export default function SimDemo() {
       </div>
 
       <article className="w-full py-8 px-4">
-        <div className="max-w-3xl mx-auto prose-medium">
+        <div className="demo-page max-w-3xl mx-auto prose-medium">
           <section className="mb-8">
             <h1>{sim.title}: Demo Video</h1>
             <p className="text-dark-muted text-lg mt-2">

@@ -460,7 +460,7 @@ const ProjectileMotion = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4">
+        <div className="side-by-side grid grid-cols-1 gap-4">
           <div className="bg-slate-800 rounded-xl p-3 shadow-xl">
             <canvas
               ref={canvasRef}

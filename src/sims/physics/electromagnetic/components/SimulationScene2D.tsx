@@ -1,3 +1,4 @@
+import usePhone from '../../../../hooks/usePhone';
 import { WoodenWheel2D } from './WoodenWheel2D';
 import { CircularCoil2D } from './CircularCoil2D';
 import { MagneticFieldLines2D } from './MagneticFieldLines2D';
@@ -17,13 +18,15 @@ interface SimulationScene2DProps {
 
 export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdateState }: SimulationScene2DProps) {
   const viewBox = { width: 800, height: 600 };
+  const isPhone = usePhone();
 
   return (
     <div className="w-full h-full bg-black flex items-center justify-center">
       <svg
         width="100%"
         height="100%"
-        viewBox={`${-viewBox.width / 2} ${-viewBox.height / 2} ${viewBox.width} ${viewBox.height}`}
+        // On a phone, only the part with something in it, so that it is larger
+        viewBox={isPhone ? '-315 -290 590 430' : `${-viewBox.width / 2} ${-viewBox.height / 2} ${viewBox.width} ${viewBox.height}`}
         className="border border-gray-700 rounded-lg"
       >
         {/* Magnetic field lines (render first, behind everything) */}

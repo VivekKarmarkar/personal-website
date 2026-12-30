@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
+import PhoneSim, { LandscapeNotice } from '../../components/PhoneSim'
 import SequenceConvergenceSim from '../../sims/maths/SequenceConvergenceSim'
 
 export default function SequenceConvergence() {
@@ -24,7 +25,8 @@ export default function SequenceConvergence() {
           </div>
 
           {/* Fullscreen Notice - only shows in split-screen mode */}
-          <p className="text-amber-400 font-bold text-sm mb-4 tracking-wide lg:hidden">
+          <LandscapeNotice />
+          <p className="fullscreen-notice text-amber-400 font-bold text-sm mb-4 tracking-wide lg:hidden">
             USE FULLSCREEN MODE FOR BEST EXPERIENCE
           </p>
 
@@ -34,7 +36,9 @@ export default function SequenceConvergence() {
           </h1>
 
           {/* Simulation */}
-          <SequenceConvergenceSim />
+          <PhoneSim name="sequence">
+            <SequenceConvergenceSim />
+          </PhoneSim>
 
         </div>
       </article>

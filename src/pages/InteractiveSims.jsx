@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import '../styles/phone-sims.css'
 import { simulations, subjects } from '../data/simulations'
 
 function SimCard({ sim }) {
   return (
     <Link
       to={sim.url}
-      className="block bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-neutral-600 transition-all hover:scale-[1.02]"
+      className="sim-dark block bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-neutral-600 transition-all hover:scale-[1.02]"
     >
       <div className="aspect-video bg-neutral-800 overflow-hidden">
         <img
@@ -86,7 +87,7 @@ export default function InteractiveSims() {
             </p>
           </section>
 
-          <div className="flex gap-8">
+          <div className="sims-list flex gap-8">
             {/* Sidebar filters */}
             <aside className="w-48 flex-shrink-0">
               <h2 className="font-semibold mb-4 text-sm uppercase tracking-wider text-dark-muted">
