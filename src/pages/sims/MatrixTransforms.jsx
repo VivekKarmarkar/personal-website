@@ -9,12 +9,12 @@ const grabView = (touch) => touch.target.tagName === 'CANVAS' ? { x: touch.clien
 
 export default function MatrixTransforms() {
   return (
-    <Layout>
+    <Layout className="sim-layout">
       <article className="w-full py-8 px-4">
-        <div className="max-w-screen-xl mx-auto">
+        <div className="sim-flow max-w-screen-xl mx-auto">
 
           {/* Back button */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+          <div className="sim-back flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
             <Link
               to="/interactive-sims"
               className="inline-flex items-center gap-2 text-dark-muted hover:text-white transition-colors"

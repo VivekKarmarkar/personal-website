@@ -6,12 +6,12 @@ import SequenceConvergenceSim from '../../sims/maths/SequenceConvergenceSim'
 
 export default function SequenceConvergence() {
   return (
-    <Layout>
+    <Layout className="sim-layout">
       <article className="w-full py-8 px-4">
-        <div className="max-w-screen-xl mx-auto">
+        <div className="sim-flow max-w-screen-xl mx-auto">
 
           {/* Back button */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+          <div className="sim-back flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
             <Link
               to="/interactive-sims"
               className="inline-flex items-center gap-2 text-dark-muted hover:text-white transition-colors"
@@ -31,7 +31,7 @@ export default function SequenceConvergence() {
           </p>
 
           {/* Title */}
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 bg-clip-text text-transparent">
+          <h1 className="sim-about text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 bg-clip-text text-transparent">
             Sequence Convergence Visualizer
           </h1>
 

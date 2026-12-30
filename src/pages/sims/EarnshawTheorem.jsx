@@ -9,8 +9,8 @@ const grabCharge = (touch) => {
   if (!charge) return null
   const rect = touch.target.getBoundingClientRect()
   const [cx, cy] = charge.split(',').map(Number)
-  const x = rect.left + cx * rect.width / touch.target.width
-  const y = rect.top + cy * rect.height / touch.target.height
+  const x = rect.left + cx * rect.width
+  const y = rect.top + cy * rect.height
   return Math.hypot(touch.clientX - x, touch.clientY - y) < REACH ? { x, y } : null
 }
 

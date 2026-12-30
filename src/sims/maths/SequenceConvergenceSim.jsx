@@ -575,9 +575,9 @@ export default function SequenceConvergenceSim() {
   const totalTerms = sequenceData.terms.length;
 
   return (
-    <div className="w-full text-white">
+    <div className="seq w-full text-white">
       {/* Header */}
-      <div className="mb-6">
+      <div className="seq-head mb-6">
         <p className="text-slate-400 text-sm mb-2">
           Interactive exploration of the ε-N definition:
         </p>
@@ -586,7 +586,7 @@ export default function SequenceConvergenceSim() {
         </p>
 
         {/* Philosophy Box */}
-        <div className="rounded-xl p-5 bg-gradient-to-r from-cyan-500/10 via-violet-500/10 to-emerald-500/10 border border-cyan-400/20 backdrop-blur-sm">
+        <div className="seq-philosophy rounded-xl p-5 bg-gradient-to-r from-cyan-500/10 via-violet-500/10 to-emerald-500/10 border border-cyan-400/20 backdrop-blur-sm">
           <div className="flex items-start gap-3">
             <span className="text-2xl">💡</span>
             <div>
@@ -607,7 +607,7 @@ export default function SequenceConvergenceSim() {
         </div>
 
         {/* Sequence Selector - Horizontal */}
-        <div className="mt-6">
+        <div className="seq-choose mt-6">
           <h3 className="font-semibold text-lg mb-2 text-cyan-400">
             Choose a Sequence
           </h3>

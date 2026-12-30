@@ -6,11 +6,11 @@ import NeuralNetLegoSim from '../../sims/ml/NeuralNetLegoSim'
 
 export default function NeuralNetLego() {
   return (
-    <Layout>
+    <Layout className="sim-layout">
       <div className="min-h-screen bg-dark-bg py-8 px-4">
-        <div className="max-w-7xl mx-auto">
+        <div className="sim-flow max-w-7xl mx-auto">
           {/* Back link */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+          <div className="sim-back flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
             <Link
               to="/interactive-sims"
               className="inline-flex items-center gap-2 text-dark-muted hover:text-white text-sm transition-colors"
@@ -22,7 +22,7 @@ export default function NeuralNetLego() {
           </div>
 
           {/* Header */}
-          <div className="mb-6">
+          <div className="sim-about mb-6">
             <h1 className="text-3xl font-bold text-white mb-2">Neural Net Lego</h1>
             <p className="text-dark-muted text-lg">
               Build neural network architectures visually and watch the code auto-generate
@@ -30,7 +30,7 @@ export default function NeuralNetLego() {
           </div>
 
           {/* Philosophy note */}
-          <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 mb-6">
+          <div className="sim-about bg-accent/10 border border-accent/30 rounded-xl p-4 mb-6">
             <p className="text-accent text-sm">
               <strong>Philosophy:</strong> AI models are getting better at writing code — the valuable skill is now
               <em> understanding</em> the architecture-to-code mapping. Build your network like Lego blocks and
@@ -51,7 +51,7 @@ export default function NeuralNetLego() {
           </div>
 
           {/* Instructions */}
-          <div className="sim-dark mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="sim-about sim-dark mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-neutral-900 rounded-xl p-4">
               <h3 className="text-white font-semibold mb-2 text-sm">Adding Layers</h3>
               <p className="text-dark-muted text-xs">
