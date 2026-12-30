@@ -12,7 +12,7 @@ export const meta = {
   ],
 }
 
-const LIVE_URL = 'https://vivekkarmarkar.vercel.app'
+const LIVE_URL = 'https://vivekkarmarkar.tech'
 
 // args: {
 //   date: 'YYYY-MM-DD',                     // stamped into case notes (scripts cannot call Date)
