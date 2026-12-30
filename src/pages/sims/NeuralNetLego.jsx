@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
-import PhoneSim, { PhoneBetaNotice } from '../../components/PhoneSim'
+import PhoneSim, { SimNotice } from '../../components/PhoneSim'
 import NeuralNetLegoSim from '../../sims/ml/NeuralNetLegoSim'
 
 export default function NeuralNetLego() {
@@ -38,7 +38,7 @@ export default function NeuralNetLego() {
             </p>
           </div>
 
-          <PhoneBetaNotice />
+          <SimNotice />
 
           {/* Simulation - breaks out of container for full width */}
           <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">

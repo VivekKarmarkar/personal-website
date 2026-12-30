@@ -990,7 +990,7 @@ export default function ConservationOfEnergy() {
   }, [blocks, playgroundStarted, gameStarted]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', backgroundColor: '#111827', fontFamily: 'system-ui, sans-serif' }}>
+    <div className={(mode === 'game' && gameStarted) || (mode === 'playground' && playgroundStarted) ? 'feynman-rooms' : undefined} style={{ display: 'flex', flexDirection: 'column', height: '100vh', backgroundColor: '#111827', fontFamily: 'system-ui, sans-serif' }}>
       {/* Fullscreen notice - only shows on smaller screens */}
       <style>{`
         @media (min-width: 1024px) {

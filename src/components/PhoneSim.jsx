@@ -3,15 +3,22 @@ import ResolutionNotice from './ResolutionNotice'
 import useTouchDrag from '../hooks/useTouchDrag'
 import '../styles/phone-sims.css'
 
-// The landscape message of the other pages. The simulations have their own fullscreen message for laptops.
+// The landscape message of the other pages, on the list of simulations.
 export function LandscapeNotice() {
   return <div className="landscape-notice"><ResolutionNotice /></div>
 }
 
-// Shown on phones, in both directions, on the simulations whose phone version isn't ready.
-// To take it back, use LandscapeNotice in its place.
-export function PhoneBetaNotice() {
-  return <div className="phone-beta-notice">Phone version is <strong>under development</strong></div>
+// On every simulation, one of these or none. A phone gets it in both directions, however good its layout is:
+// the laptop in full screen is the version that is checked, against the demo films. A split screen gets the other.
+export function SimNotice() {
+  return (
+    <>
+      <div className="phone-notice">
+        Phone mode is <strong>still in development</strong>. For the best experience, use a laptop in full screen mode.
+      </div>
+      <div className="split-notice">USE FULLSCREEN MODE FOR BEST EXPERIENCE</div>
+    </>
+  )
 }
 
 // Around a simulation: its phone layout (styles/phone-sims.css, by name), finger dragging, and

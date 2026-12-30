@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import usePhone from '../../hooks/usePhone';
+import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
 
-// The drawing's size, and how many canvas pixels each of its units gets, so that it stays sharp on every screen
+// The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 800;
 const HEIGHT = 500;
-const SHARP = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
+const SHARP = window.matchMedia(PHONE_QUERY).matches ? Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))) : 1;
 
 const ProjectileMotion = () => {
   const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
@@ -443,7 +443,7 @@ const ProjectileMotion = () => {
   
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">
-      <div className="canvas-sim max-w-screen-xl mx-auto">
+      <div className="canvas-sim max-w-5xl mx-auto">
         <div className="sim-title text-center mb-4">
           <h1 className="text-2xl font-bold text-white mb-1">🎯 Projectile Motion</h1>
           <p className="text-amber-300 italic text-sm mb-3">
@@ -468,8 +468,8 @@ const ProjectileMotion = () => {
           </div>
         </div>
 
-        <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="sim-canvas lg:col-span-2 bg-slate-800 rounded-xl p-3 shadow-xl">
+        <div className="side-by-side grid grid-cols-1 gap-4">
+          <div className="sim-canvas bg-slate-800 rounded-xl p-3 shadow-xl">
             <canvas
               ref={canvasRef}
               width={WIDTH * SHARP}
