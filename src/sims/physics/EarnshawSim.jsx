@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { SimNotice } from '../../components/PhoneSim';
+import { PhoneNotice, SplitNotice } from '../../components/PhoneSim';
 import DemoVideoButton from '../../components/DemoVideoButton';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
 
@@ -670,6 +670,7 @@ const ElectrostaticEquilibrium = () => {
             simId="earnshaw-theorem"
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-gray-300 hover:text-white text-sm transition-colors"
           />
+          <PhoneNotice />
         </div>
 
         {/* Title */}
@@ -698,7 +699,7 @@ const ElectrostaticEquilibrium = () => {
           </div>
         </div>
 
-        <SimNotice />
+        <SplitNotice />
 
         <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Canvas */}

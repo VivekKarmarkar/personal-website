@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
-import PhoneSim, { SimNotice } from '../../components/PhoneSim'
+import PhoneSim, { PhoneNotice, SplitNotice } from '../../components/PhoneSim'
 import ElectromagneticGeneratorSim from '../../sims/physics/electromagnetic/ElectromagneticGeneratorSim'
 
 export default function ElectromagneticGenerator() {
@@ -19,6 +19,7 @@ export default function ElectromagneticGenerator() {
               Back to Simulations
             </Link>
             <DemoVideoButton simId="electromagnetic-generator" />
+            <PhoneNotice />
           </div>
 
           {/* Header */}
@@ -37,7 +38,7 @@ export default function ElectromagneticGenerator() {
             </p>
           </div>
 
-          <SimNotice />
+          <SplitNotice />
 
           {/* Simulation - breaks out of container for full width */}
           <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">

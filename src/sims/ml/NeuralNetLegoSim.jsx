@@ -3,6 +3,7 @@ import Prism from 'prismjs'
 import 'prismjs/components/prism-python'
 import 'prismjs/components/prism-julia'
 import usePhone from '../../hooks/usePhone'
+import LegoPhone from './LegoPhone'
 import '../../styles/phone-sims.css'
 
 // Activation function definitions
@@ -34,6 +35,9 @@ const generateWeights = (fromCount, toCount) => {
   }
   return weights
 }
+
+// On a phone, the weights that were there stay, so that a tap changes only what it is about
+const keepWeights = (old, fresh) => fresh.map((from, l) => from.map((row, i) => row.map((weight, j) => old[l]?.[i]?.[j] ?? weight)))
 
 // Forward pass to compute activations
 const computeActivations = (inputValue, layers, allWeights) => {
@@ -346,8 +350,8 @@ export default function NeuralNetLegoSim({
     for (let i = 0; i < sizes.length - 1; i++) {
       newWeights.push(generateWeights(sizes[i], sizes[i + 1]))
     }
-    setAllWeights(newWeights)
-  }, [layers, inputSize])
+    setAllWeights(old => (isPhone ? keepWeights(old, newWeights) : newWeights))
+  }, [layers, inputSize]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Compute activations
   const activations = useMemo(() => {
@@ -361,6 +365,10 @@ export default function NeuralNetLegoSim({
     selectedFramework === 'julia' ? Prism.languages.julia : Prism.languages.python,
     selectedFramework === 'julia' ? 'julia' : 'python'
   )
+
+  const generate = useCallback(
+    (someLayers, optimized) => CODE_GENERATORS[selectedFramework](someLayers, inputSize, optimized),
+    [selectedFramework, inputSize])
 
   const canOptimize = layers.length > 1 && allSameActivation(layers)
 
@@ -529,11 +537,6 @@ export default function NeuralNetLegoSim({
 
   const layerPositions = getLayerPositions()
 
-  // On a phone the whole network is scaled to its panel, from the input to the output values or the + button
-  const phoneLeft = startX - 42
-  const phoneRight = startX + Math.max(layers.length, 3) * layerSpacing + 110
-  const phoneViewBox = `${phoneLeft} 0 ${phoneRight - phoneLeft} ${canvasHeight}`
-
   // Get weight line thickness (0.5 to 4 based on absolute weight)
   const getLineWidth = (weight) => {
     return 0.5 + Math.abs(weight) * 7
@@ -548,6 +551,22 @@ export default function NeuralNetLegoSim({
   const getNeuronOpacity = (value) => {
     if (value <= 0) return 0
     return Math.min(0.8, value * 0.8) // Scale positive values to 0-0.8 opacity
+  }
+
+  if (isPhone) {
+    return (
+      <LegoPhone
+        layers={layers} weights={allWeights} activations={activations} values={ACTIVATIONS}
+        inputValue={inputValue} setInputValue={setInputValue}
+        generate={generate} framework={selectedFramework} setFramework={setSelectedFramework}
+        frameworks={FRAMEWORK_LABELS} locked={!!lockedFramework || !showFrameworkDropdown}
+        codeMode={codeMode} setCodeMode={setCodeMode} canOptimize={canOptimize}
+        addLayer={addLayer} removeLayer={removeLayer} deleteConfirm={deleteConfirm} resetConfirm={handleBackgroundClick}
+        addNeuron={addNeuron} removeNeuron={removeNeuron} cycleActivation={cycleActivation}
+        clearAll={clearAll} loadExample={loadExample} randomizeWeights={randomizeWeights}
+        copyCode={copyCode} copied={copied} maxNeurons={MAX_NEURONS} maxHidden={MAX_HIDDEN_LAYERS}
+      />
+    )
   }
 
   return (
@@ -629,7 +648,7 @@ export default function NeuralNetLegoSim({
             className="lego-net flex-1 relative bg-[#0a0a0a]"
             onClick={handleBackgroundClick}
           >
-            <svg {...(isPhone ? { viewBox: phoneViewBox } : { width: canvasWidth, height: canvasHeight })} className="min-w-full">
+            <svg width={canvasWidth} height={canvasHeight} className="min-w-full">
               {/* Draw connections with weight-based thickness */}
               {layerPositions.slice(0, -1).map((fromLayer, layerIdx) => {
                 const toLayer = layerPositions[layerIdx + 1]
@@ -784,21 +803,6 @@ export default function NeuralNetLegoSim({
                         stroke="#444"
                         strokeWidth="1.5"
                       />
-                      {/* Larger places to tap on a phone */}
-                      {isPhone && [removeNeuron, addNeuron].map((change, side) => (
-                        <rect
-                          key={side}
-                          x={pos.x - 48 + side * 60}
-                          y={neuronControlsY - 10}
-                          width={36}
-                          height={46}
-                          fill="transparent"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            change(layerIdx)
-                          }}
-                        />
-                      ))}
                       {/* Minus */}
                       <text
                         x={pos.x - 20}
