@@ -130,6 +130,9 @@ function Calculator({ house, change, count, now, places, solved, isOld, onClose,
       const fits = Object.keys(RESULTS).find(key => key !== target && Math.abs(value - (key === 'total' ? TOTAL : count(key))) < 0.01
         && (key === 'total' ? new Set(used.map(m => m.kind)).size > 2 : used.some(m => m.kind === key && m.unit !== 'blocks')))
       if (fits) return setWrong(`This fits ${RESULTS[fits].join(' ')}. Tap it below and save it there.`)
+      const without = (id) => !typed && !formula.some(item => item.id === id) && used.some(m => m.kind === target && m.unit !== 'blocks')
+      if (target === 'toybox' && without('empty')) return setWrong('The box itself has a weight too, also without blocks.')
+      if (target === 'tub' && without('base')) return setWrong('There is water in the tub also without blocks.')
       const several = target === 'toybox' && used.find(m => m.kind === 'pad' && m.was > 1 && Math.abs(value * m.was - count('toybox')) < 0.01)
       if (several) return setWrong(`You divided by the weight of ${several.was} blocks. What does one weigh?`)
       const heights = target === 'tub' ? used.filter(m => m.kind === 'tub' && m.unit === 'in').map(m => m.was) : []
@@ -244,7 +247,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       : kind === 'toybox' && !measurements.some(m => m.kind === 'pad') ? ' What does one block weigh?'
       : kind !== 'tub' ? ''
       : count('tub') < TUB_HOLDS ? ' How far does one more block raise it?'
-      : game ? ' The tub is full: Reset, and measure before you add blocks.' : ' How far does it fall when you take one out?'
+      : game ? ' The tub is full: Reset, and measure before you add blocks.' : ' How far does it fall when Dennis takes one out?'
     setMessage(`💾 ${name}: ${withUnit(value, unit)}, saved for the calculator.${next}`)
   }
   const put = (id, at, where = {}) => change(h => ({ ...h, blocks: h.blocks.map(b => (b.id === id ? { ...b, at, ...where } : b)) }))
