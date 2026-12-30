@@ -5,10 +5,10 @@ import './EarnshawPhone.css'
 // the arrows on the ring would all have to point in (cyan), and there are always some that point out (red).
 // The charge, its ring, Release and those words are on the screen together.
 export default function EarnshawPhone({
-  canvas, animating, toggle, center, magnitude, isAtCenter, landed, surface, setSurface, lines, setLines, vectors, setVectors,
+  canvas, fell, animating, toggle, center, magnitude, isAtCenter, landed, surface, setSurface, lines, setLines, vectors, setVectors,
   radius, setRadius, data,
 }) {
-  const state = landed ? 'It fell onto a fixed charge'
+  const state = landed ? (fell ? 'It fell onto a fixed charge' : 'On a fixed charge')
     : animating ? (isAtCenter ? 'A tiny push…' : '… and it runs away')
     : isAtCenter ? '⚠️ At center (unstable!)' : magnitude < 0.05 ? 'Hardly any force here. Release it!' : 'Off-center: a force pulls on it'
   const panel = (

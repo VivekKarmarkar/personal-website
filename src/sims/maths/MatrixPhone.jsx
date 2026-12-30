@@ -42,7 +42,10 @@ export default function MatrixPhone({
             </>
           )}
           {mode === 'uniform' && (
-            <Slide label="Scale" show={uniformScale.toFixed(1)} color="#22d3ee" min="0.1" max="3" step="0.1" value={uniformScale} onChange={setUniformScale} />
+            <>
+              <p>The same number on all three axes: the ball stays a ball.</p>
+              <Slide label="Scale" show={uniformScale.toFixed(1)} color="#22d3ee" min="0.1" max="3" step="0.1" value={uniformScale} onChange={setUniformScale} />
+            </>
           )}
           {mode === 'nonuniform' && AXES.map(([key, name, color], i) => (
             <Slide key={key} label={name} show={scales[i][0].toFixed(1)} color={color} min="0.1" max="3" step="0.1" value={scales[i][0]} onChange={scales[i][1]} />

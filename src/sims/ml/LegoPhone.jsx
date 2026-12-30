@@ -123,12 +123,12 @@ function Network({ layers, weights, values, activations, selected, onSelect, onC
                       <text x={x} y={y + 3.5} className="lp-name" fill={color} fontSize="10">y{layer.neuronCount > 1 ? n + 1 : ''}</text>
                     )}
                     {isOutput && (
-                      <text x={x + radius + 5} y={y + 4} className="lp-value" fontSize={step < 14 ? 9 : 12}>{(outputs[n] || 0).toFixed(2)}</text>
+                      <text x={x + radius + 5} y={y + 4} className="lp-value" fontSize={step < 14 ? 9 : 12}>{(Math.abs(outputs[n] || 0) < 0.005 ? 0 : outputs[n]).toFixed(2)}</text>
                     )}
                   </g>
                 ))}
                 <text x={x} y={15} className="lp-label" fontWeight={selected === i ? 700 : 500} fill={selected === i ? '#fff' : undefined}>
-                  {isOutput ? 'Output' : `Hidden ${i + 1}`}
+                  {isOutput ? 'Output' : gap < 52 ? `H${i + 1}` : `Hidden ${i + 1}`}
                 </text>
                 <text x={x} y={height - 9} className="lp-count" fill={selected === i ? '#fff' : '#a3a3a3'}>{layer.neuronCount}</text>
                 {/* The whole column selects its layer */}

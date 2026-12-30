@@ -4,6 +4,7 @@ import { PhoneNotice, SplitNotice } from '../../components/PhoneSim';
 import Layout from '../../components/Layout';
 import DemoVideoButton from '../../components/DemoVideoButton';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import nextFrame from '../../hooks/nextFrame';
 import EarnshawPhone from './EarnshawPhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
@@ -203,7 +204,7 @@ const ElectrostaticEquilibrium = () => {
         posRef.current = { x: newX, y: newY };
         setTestChargePos({ x: newX, y: newY });
         
-        animationRef.current = requestAnimationFrame(animate);
+        nextFrame(animationRef, animate, isPhone);
       } else {
         // Hit boundary or charge
         animatingRef.current = false;
@@ -213,11 +214,11 @@ const ElectrostaticEquilibrium = () => {
       const angle = Math.random() * 2 * Math.PI;
       posRef.current = { x: pos.x + Math.cos(angle), y: pos.y + Math.sin(angle) };
       setTestChargePos(posRef.current);
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     } else {
       // Field too weak (at equilibrium point) - add tiny perturbation
       posRef.current = { x: pos.x + (Math.random() - 0.5) * 2, y: pos.y + (Math.random() - 0.5) * 2 };
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     }
   };
 
@@ -236,7 +237,7 @@ const ElectrostaticEquilibrium = () => {
       posRef.current = { ...testChargePos };
       animatingRef.current = true;
       setAnimating(true);
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     }
   };
 
@@ -590,9 +591,11 @@ const ElectrostaticEquilibrium = () => {
       // Label
       ctx.fillStyle = 'yellow';
       ctx.font = `${isPhone ? 16 : 12}px Arial`;
-      if (isPhone) {
+      if (isPhone && trailPoints.length > 0) {
+        // While it runs there is no steady place for a label
+      } else if (isPhone) {
         // Beyond the arrows, on the side that has room
-        const right = (trailPoints.length ? trailPoints[0].x : testChargePos.x) < triangleCenter.x + 1.5;
+        const right = testChargePos.x < triangleCenter.x + 1.5;
         ctx.textAlign = right ? 'left' : 'right';
         const x = testChargePos.x + (right ? 1 : -1) * (gaussianRadius + 40);
         ctx.strokeStyle = '#1a1a2e';
@@ -715,10 +718,10 @@ const ElectrostaticEquilibrium = () => {
                 ref={canvasRef}
                 data-charge={`${(testChargePos.x - shown.x) / shown.width},${(testChargePos.y - shown.y) / (shown.width * HEIGHT / WIDTH)}`}
                 width={WIDTH * SHARP} height={HEIGHT * SHARP}
-                onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}
+                onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp}
               />
             )}
-            animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter} landed={landed}
+            fell={landed && trailPoints.length > 0} animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter} landed={landed}
             surface={showGaussianSurface} setSurface={setShowGaussianSurface} lines={showFieldLines} setLines={setShowFieldLines}
             vectors={showFieldVectors} setVectors={setShowFieldVectors} radius={gaussianRadius} setRadius={setGaussianRadius}
             data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}

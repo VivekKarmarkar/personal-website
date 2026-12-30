@@ -31,7 +31,7 @@ export function EmfTrace({ emf, isPlaying }: { emf: number; isPlaying: boolean }
     <g>
       <rect {...BOX} rx={6} fill="#0b1220" stroke="#334155" strokeWidth={1.5} />
       <line x1={BOX.x} x2={BOX.x + BOX.width} y1={middle} y2={middle} stroke="#334155" strokeWidth={1.5} />
-      <polyline points={points.join(' ')} fill="none" stroke="#fde047" strokeWidth={3} strokeLinejoin="round" />
+      <polyline points={points.join(' ')} fill="none" stroke="#fde047" strokeWidth={3} opacity={isPlaying ? 1 : 0.35} strokeLinejoin="round" />
       <text x={BOX.x + BOX.width / 2} y={BOX.y + BOX.height + 19} textAnchor="middle" fontSize={18} fill="#cbd5e1">EMF ±{range === 3.2 ? 3 : range} V</text>
     </g>
   );

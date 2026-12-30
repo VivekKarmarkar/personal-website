@@ -6,15 +6,16 @@
 /* The same height for every transform, so that the ball does not jump when another is chosen */
 .mx-work { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; align-items: center; align-content: center; gap: 0 0.625rem; min-height: 8rem; }
 .mx-sliders { display: grid; gap: 0.125rem; --value: 2.375rem; --label: auto; color: #cbd5e1; }
+.mx-sliders p { align-self: center; color: #cbd5e1; }
 .mx-matrix {
   display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 0.375rem; padding: 0.25rem 0.375rem; line-height: 1.75rem; text-align: right;
   font: 0.875rem/1.75rem ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: #64748b;
   border-inline: 2px solid #94a3b8; border-radius: 0.5rem; background: #0f172a;
 }
-/* An angle needs the whole width: 360 steps under one finger */
+/* One slider gets the whole width: an angle has 360 steps under one finger */
 @media (orientation: portrait), (min-width: 761px) {
-  .mx-work.rotation .mx-sliders { display: contents; }
-  .mx-work.rotation .ph-slide { grid-column: 1 / -1; order: 1; }
+  :is(.rotation, .uniform) > .mx-sliders { display: contents; }
+  :is(.rotation, .uniform) > .mx-sliders > .ph-slide { grid-column: 1 / -1; order: 1; }
 }
 @media (orientation: landscape) and (max-width: 760px) {
   .mx-work { grid-template-columns: 100%; gap: 0.25rem; }

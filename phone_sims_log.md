@@ -75,3 +75,32 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
 - **Feynman:** blocks could not be taken out of the toy box; the wrong block came out; blocks lay on top of each other.
   The best lesson was missed: when a block had moved after counting, a right formula was called wrong. Now such a
   measurement is marked "old" and the game says to measure again. Typing 28 no longer wins.
+
+### Round 2: Projectile held up, Sequence but for one thing; the other five not yet
+- **Matrix:** the names of the axes were cut off on tall phones. The camera stepped back as the ball grew, so the ball
+  seemed to stop growing: now it stands still while a slider moves. The angle has the whole width, and holds on at
+  every 45°, where the numbers are easiest to read.
+- **Projectile:** a flight stopped in the air no longer replaces the path to compare with. The constants name the 5%
+  that the ground takes.
+- **Generator:** the electrons hardly moved, or jumped: the drawing multiplies the current by the clock. On the phone
+  they now go to and fro as the alternating current does. Real arrowheads, fainter where the field is weaker, and a
+  needle that can be read. Small values are in mV and µW instead of 0.00.
+- **Earnshaw:** between two charges is another point without a field, and there a released charge could hover under the
+  words "it runs away". Now it follows the field everywhere, and gets a tiny push wherever there is none.
+- **Sequence:** 0.100 < 0.100 was called true, a rounding error. In the challenge a guess is written with "?", and after
+  the check with ✓ or "✗ false".
+- **Lego:** a tap on a layer shows that layer's lines again after a change, and an extra tap after deleting no longer
+  loads the example over the player's network.
+- **Feynman:** blocks lie on a grid and don't cover each other, also after turning. A right count of only some places
+  now says how many blocks are missing and asks where you have not looked.
+
+### Round 3: Matrix, Projectile, Generator, Lego and Sequence held up; Earnshaw and Feynman not yet
+- **Earnshaw:** after a tap on the picture, the next drag lost the charge. The browser reported that the mouse had left,
+  and there is no mouse. A charge that was put onto a fixed one was said to have fallen.
+- **Feynman:** the open toy box could hardly be closed: the browser moves a touch to the nearest button, and that was a
+  block. Now Close has its own place. The ruler hid a counted block, so the floor is now above it. A thing can be
+  dropped with the finger or with its middle over the place.
+- **Sequence:** "144 terms from N on" was false: there are infinitely many. Now "From N on, all 144 shown are inside."
+- **Matrix:** dots at the back are dimmer, so that front and back can be told apart; the names of the axes stay in sight.
+- **Projectile:** when the ball only rolls, the next launch can be made.
+- **All that move step by step:** at most 60 steps a second, so a phone with a faster screen doesn't play them faster.

@@ -102,7 +102,7 @@ export default function MatrixTransformsSim() {
     const createAxis = (color, rotation) => {
       const geo = new THREE.CylinderGeometry(axisRadius, axisRadius, axisLength, 8)
       geo.translate(0, axisLength / 2, 0) // Move so it starts at origin
-      const mat = new THREE.MeshBasicMaterial({ color })
+      const mat = new THREE.MeshBasicMaterial({ color, fog: false })
       const mesh = new THREE.Mesh(geo, mat)
       mesh.rotation.set(...rotation)
       return mesh
@@ -121,10 +121,11 @@ export default function MatrixTransformsSim() {
       ctx.fillText(text, 32, 32)
 
       const texture = new THREE.CanvasTexture(canvas)
-      const spriteMat = new THREE.SpriteMaterial({ map: texture })
+      const spriteMat = new THREE.SpriteMaterial({ map: texture, fog: false, depthTest: !isPhone })
       const sprite = new THREE.Sprite(spriteMat)
       sprite.position.set(...position)
       sprite.scale.set(0.4, 0.4, 1)
+      if (isPhone) sprite.renderOrder = 1
       return sprite
     }
 
@@ -198,6 +199,8 @@ export default function MatrixTransformsSim() {
       const { aspect } = camera
       const half = 0.55 * Math.min(1, aspect)
       radius = scales ? 3 * Math.sqrt(1 + 1 / half ** 2) : Math.max(4.7, 1.35 + 3.05 / aspect)
+      // Dots at the back are dimmer, so that front and back can be told apart
+      scene.fog = scales ? new THREE.Fog(0x1a1a2e, radius - 1.5, radius + 6) : new THREE.Fog(0x1a1a2e, radius - 0.6, radius + 1.8)
       updateCamera()
     }
     stepBack.current = (isScale) => { scales = isScale; stand() }

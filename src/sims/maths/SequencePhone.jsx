@@ -147,8 +147,8 @@ export default function SequencePhone({
         </p>
       ) : (
         <p>
-          <span>{challenge ? 'Slide along the plot' : beyond ? 'N is beyond the plot:' : <><b className="in">{caught}</b> terms from N on</>}</span>
-          <span>{challenge ? 'to try N, step with ‹ ›' : beyond ? 'further, but it exists' : 'Touch one to check it'}</span>
+          <span>{challenge ? 'Slide along the plot' : beyond ? 'N is beyond the plot:' : <>From N on, all <b className="in">{caught}</b> shown</>}</span>
+          <span>{challenge ? 'to try N, step with ‹ ›' : beyond ? 'further, but it exists' : 'are inside. Touch one!'}</span>
         </p>
       )}
       <button onClick={() => step(1)} aria-label="Next term">›</button>

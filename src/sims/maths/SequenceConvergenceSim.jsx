@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import usePhone from '../../hooks/usePhone';
+import nextFrame from '../../hooks/nextFrame';
 import SequencePhone from './SequencePhone';
 
 // Types
@@ -429,9 +430,9 @@ export default function SequenceConvergenceSim() {
           }
           return newVal;
         });
-        animationRef.current = requestAnimationFrame(animate);
+        nextFrame(animationRef, animate, isPhone);
       };
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     } else {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);

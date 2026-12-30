@@ -78,10 +78,9 @@ const written = (value) => (Number.isInteger(value) ? String(value) : value.toFi
 const RESULTS_AND_ROOMS = ['living', 'bath', 'toybox', 'tub']
 const RESULTS = { toybox: ['🧸', 'Toybox'], tub: ['🛁', 'Bathtub'], total: ['🎯', 'Total'] }
 
-function Calculator({ house, change, count, isOld, onClose, say }) {
+function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong, aim }) {
   const { formula, measurements, target } = house
   const [own, setOwn] = useState(null)
-  const [wrong, setWrong] = useState('')
   const value = evaluate(formula)
   const add = (item) => { setWrong(''); change(h => ({ ...h, formula: [...h.formula, item] })) }
   const text = formula.map(item => item.op || written(item.value)).join(' ')
@@ -101,7 +100,7 @@ function Calculator({ house, change, count, isOld, onClose, say }) {
       measurements: right ? [{ id: Date.now(), name: `${name} #${number}`, value, unit: 'blocks', kind: target, was: count(target) }, ...h.measurements] : h.measurements,
     }))
     if (!right) return setWrong(old ? `“${old.name}” is old: a block has moved since.`
-      : missing ? `${plural(TOTAL - value)} missing. Where have you not looked?` : 'Not right yet. Try another formula.')
+      : missing ? `${plural(TOTAL - value)} missing. What is not in your sum yet?` : 'Not right yet. Try another formula.')
     say(target === 'total'
       ? `🎉 ${text} = 28. Move a block and count again: it stays 28.`
       : `✅ ${name}: ${written(value)}. You counted them without looking.`)
@@ -132,7 +131,7 @@ function Calculator({ house, change, count, isOld, onClose, say }) {
           <button className="ph-stop" aria-label="Delete the last" disabled={!formula.length} onClick={() => change(h => ({ ...h, formula: h.formula.slice(0, -1) }))}>⌫</button>
           <button className="ph-stop" aria-label="Delete all" disabled={!formula.length} onClick={() => { setWrong(''); change(h => ({ ...h, formula: [] })) }}>C</button>
         </div>
-        <Tabs label="Calculate for" value={target} onChange={(key) => { change(h => ({ ...h, target: key, formula: wrong ? [] : h.formula })); setWrong('') }} options={Object.entries(RESULTS).map(([key, [icon, name]]) => [key, `${icon} ${name}`, '#c4b5fd'])} />
+        <Tabs label="Calculate for" value={target} onChange={aim} options={Object.entries(RESULTS).map(([key, [icon, name]]) => [key, `${icon} ${name}`, '#c4b5fd'])} />
         <div className="ph-row">
           <button className="ph-go" disabled={value === null} onClick={save}>💾 Save as {RESULTS[target][1]}</button>
           <button className="ph-fit" onClick={onClose}>Close</button>
@@ -169,8 +168,10 @@ function Calculator({ house, change, count, isOld, onClose, say }) {
 export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   const floorRef = useRef(null)
   const stageRef = useRef(null)
+  const pressed = useRef(null)
   const [drag, setDrag] = useState(null)
   const [calculating, setCalculating] = useState(false)
+  const [wrong, setWrong] = useState('') // what the calculator says about the last sum
   const [message, setMessage] = useState(house.doors.living || house.doors.bath
     ? 'Everything is as you left it.'
     : game ? 'Dennis has hidden his 28 blocks. Open a door and look around.' : 'You are Dennis. Open the door and hide some blocks.')
@@ -207,14 +208,15 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
 
   const blockSize = () => parseFloat(getComputedStyle(stageRef.current).getPropertyValue('--block')) * 16
 
-  // Which part of the room is under the finger
-  const under = (x, y) => [...stageRef.current.querySelectorAll('[data-drop]')].find(el => {
+  // Which parts of the room are at one of the points: the middle of what was dragged, or the finger that dragged it
+  const under = (...points) => [...stageRef.current.querySelectorAll('[data-drop]')].filter(el => {
     const r = el.getBoundingClientRect()
-    return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6
-  })?.dataset.drop
+    return points.some(([x, y]) => x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6)
+  }).map(el => el.dataset.drop)
 
-  const dropBlock = (id, x, y) => {
-    const target = under(x, y)
+  const dropBlock = (id, middle, finger) => {
+    const [x, y] = middle
+    const target = under(middle)[0] ?? under(finger)[0]
     if (target === 'toybox') {
       if (house.boxOpen) { put(id, 'toybox'); return setMessage('In the toy box. Close it and nobody can see it.') }
       return setMessage(game ? 'The toy box is locked. You can only weigh it.' : 'The toy box is closed. Tap it to open it.')
@@ -250,14 +252,15 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       y: Math.max(0, Math.min(1, (y - floor.top - size / 2) / (floor.height - size))),
     })
   }
-  const dropBox = (x, y) => {
-    const onScale = under(x, y) === 'pad' && !onPad
-    if (under(x, y) === 'pad' && onPad) return setMessage('There is a block on the scale. Take it off first.')
+  const dropBox = (middle, finger) => {
+    const over = under(middle, finger).includes('pad')
+    const onScale = over && !onPad
+    if (over && onPad) return setMessage('There is a block on the scale. Take it off first.')
     if (onScale !== house.boxOnScale) change(h => ({ ...h, boxOnScale: onScale }))
     if (onScale) setMessage('The box and what is in it. Tap 💾 to keep the weight.')
   }
-  const dropRuler = (x, y) => {
-    const inTub = under(x, y) === 'tub'
+  const dropRuler = (middle, finger) => {
+    const inTub = under(middle, finger).includes('tub')
     change(h => ({ ...h, ruler: inTub }))
     if (inTub) setMessage('The height of the water. Tap 💾 to keep it.')
   }
@@ -276,7 +279,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     },
     onPointerUp: (e) => {
       if (!drag) return // it went down on something else, such as a block in the open box
-      if (drag?.moved) onDrop(e.clientX + drag.cx, e.clientY + drag.cy)
+      if (drag?.moved) onDrop([e.clientX + drag.cx, e.clientY + drag.cy], [e.clientX, e.clientY])
       else onTap?.()
       setDrag(null)
     },
@@ -286,12 +289,20 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   })
 
   const block = (b) => {
-    const { style, ...hands } = grab('block', (x, y) => dropBlock(b.id, x, y), undefined, b.id)
+    const { style, ...hands } = grab('block', (middle, finger) => dropBlock(b.id, middle, finger), undefined, b.id)
     const at = b.at === 'pad' ? {} : { left: `calc(${b.x} * (100% - var(--block)))`, top: `calc(${b.y} * (100% - var(--block)))` }
     return <div key={b.id} className="fh-block" aria-label={`Block ${b.id + 1}`} {...hands} style={{ ...at, ...style }}>{b.id + 1}</div>
   }
   const small = (from) => blocks.filter(b => b.at === from).map(b => (
-    <button key={b.id} className="fh-small" aria-label="Take the block out" onClick={(e) => { e.stopPropagation(); takeOut(from, b.id) }}>{b.id + 1}</button>
+    <button key={b.id} className="fh-small" aria-label="Take the block out"
+      onPointerDown={() => { pressed.current = b.id }}
+      onClick={(e) => {
+        e.stopPropagation()
+        // Not for a touch that began on something else, such as the box that it opened
+        if (e.detail === 0 || pressed.current === b.id) takeOut(from, b.id)
+        pressed.current = null
+      }}
+    >{b.id + 1}</button>
   ))
   const openDoor = () => {
     change(h => ({ ...h, doors: { ...h.doors, [room]: true } }))
@@ -308,9 +319,13 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     ['tub', '🛁', results.tub?.value ?? null, count('tub'), 'Bathtub'],
     ['total', '🎯', results.total?.value ?? null, TOTAL, 'Total'],
   ]
-  const calculate = (target) => { change(h => ({ ...h, target })); setCalculating(true) }
+  // Another target starts afresh after a wrong sum
+  const aim = (target) => { change(h => ({ ...h, target, formula: wrong ? [] : h.formula })); setWrong('') }
+  const calculate = (target) => { if (target !== house.target) aim(target); setCalculating(true) }
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
+
+  const packed = room === 'bath' && count('bath') > 8
 
   // When a floor is seen for the first time, or has another shape because the phone was turned, its blocks are laid out
   useLayoutEffect(() => {
@@ -332,7 +347,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     layOut()
     window.addEventListener('resize', layOut)
     return () => window.removeEventListener('resize', layOut)
-  }, [room, open]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room, open, packed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Blocks in a hiding place are as large as they can be with all of them in sight
   useLayoutEffect(() => {
@@ -349,7 +364,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   }
 
   return (
-    <div className={`ph ph-feynman fh ${!game && room === 'living' ? 'many' : ''}`} ref={stageRef}>
+    <div className={`ph ph-feynman fh ${!game && room === 'living' ? 'many' : ''} ${packed ? 'packed' : ''}`} ref={stageRef}>
       <div className="fh-account">
         {account.map(([key, icon, value, truth, label]) => (
           <button
@@ -423,14 +438,14 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
           <div
             data-drop="toybox" className={`fh-box ${house.boxOpen ? 'open' : ''} ${house.boxOnScale ? 'weighed' : ''}`}
             {...grab('box', dropBox, () => {
-              if (game) return setMessage('The toy box is locked. Drag it to the scale to weigh it.')
+              if (game) return setMessage(house.boxOnScale ? 'Tap 💾 to keep the weight.' : 'The toy box is locked. Drag it to the scale to weigh it.')
               return change(h => ({ ...h, boxOpen: !h.boxOpen }))
             })}
           >
             {house.boxOpen
               ? <div className="fh-inside fh-fit" onPointerDown={(e) => e.target !== e.currentTarget && e.stopPropagation()}>{small('toybox')}</div>
               : <em>📦</em>}
-            <span>Toy Box {house.boxOpen ? '🔓' : '🔒'}</span>
+            {house.boxOpen ? <button className="fh-close">🔒 Close</button> : <span>Toy Box 🔒</span>}
           </div>
         )}
       </div>
@@ -449,7 +464,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
         <button className="ph-fit" onClick={onBack}>{game ? 'Rules' : 'Guide'}</button>
       </div>
 
-      {calculating && <Calculator house={house} change={change} count={count} isOld={isOld} say={setMessage} onClose={() => setCalculating(false)} />}
+      {calculating && <Calculator house={house} change={change} count={count} isOld={isOld} say={setMessage} wrong={wrong} setWrong={setWrong} aim={aim} onClose={() => setCalculating(false)} />}
     </div>
   )
 }

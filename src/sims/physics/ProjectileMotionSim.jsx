@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import nextFrame from '../../hooks/nextFrame';
 import ProjectilePhone from './ProjectilePhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
@@ -52,6 +53,8 @@ const ProjectileMotion = () => {
   const dt = 1/60; // seconds per frame
   const dragCoeff = 0.3; // 1/s (linear drag coefficient)
   
+  const rolledRef = useRef(0); // steps on the ground without a bounce
+
   // Keep refs in sync
   useEffect(() => {
     dampingRef.current = damping;
@@ -76,7 +79,7 @@ const ProjectileMotion = () => {
   // Physics simulation (all in real units)
   const simulate = () => {
     if (!launchedRef.current) {
-      animationRef.current = requestAnimationFrame(simulate);
+      nextFrame(animationRef, simulate, isPhone);
       return;
     }
     
@@ -118,6 +121,16 @@ const ProjectileMotion = () => {
       }
     }
     
+    // On a phone the flight is over when it has only rolled for a second, as the wind can push it on for ever
+    if (isPhone) {
+      rolledRef.current = phys.y === 0 && vy === 0 ? rolledRef.current + 1 : 0;
+      if (rolledRef.current > 60) {
+        vx = 0;
+        launchedRef.current = false;
+        setLaunched(false);
+      }
+    }
+
     // Wall collisions (in physics units)
     const leftWall = -launchX / SCALE; // ~-2.5m
     const rightWall = (800 - launchX) / SCALE; // ~37.5m
@@ -151,7 +164,7 @@ const ProjectileMotion = () => {
     setVelocity({ vx, vy });
     setTrail([...trailRef.current]);
     
-    animationRef.current = requestAnimationFrame(simulate);
+    nextFrame(animationRef, simulate, isPhone);
   };
   
   const keepTrail = () => {
@@ -161,6 +174,7 @@ const ProjectileMotion = () => {
 
   // Launch projectile
   const launch = () => {
+    rolledRef.current = 0;
     keepTrail();
     const angleRad = (launchAngle * Math.PI) / 180;
     const vx = launchSpeed * Math.cos(angleRad); // m/s
@@ -248,7 +262,7 @@ const ProjectileMotion = () => {
   
   // Start simulation loop
   useEffect(() => {
-    animationRef.current = requestAnimationFrame(simulate);
+    nextFrame(animationRef, simulate, isPhone);
     return () => {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
       if (dataCollectionRef.current) clearTimeout(dataCollectionRef.current);
