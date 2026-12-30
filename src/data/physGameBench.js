@@ -2,7 +2,7 @@ import { simulations } from './simulations'
 import { simDemos } from './simDemos'
 
 // The games of PhysGameBench, by website, in the order of the page.
-// `story` is Vivek's own, condensed from his dictation; `played` is what Claude did.
+// `story` is Vivek's own, condensed from his dictation and his Medium articles; `played` is what Claude did.
 
 // A simulation of this website. Its video comes from simDemos.js, so a youtubeId added there shows up here too.
 function ownGame(id, text) {
@@ -40,7 +40,7 @@ export const gameSites = [
         played: 'explored it. It made the magnet stronger, gave the coil more and larger loops, spun the wheel faster, and then shut the water off to show the bulb going dark.',
       }),
       ownGame('sequence-convergence', {
-        story: 'A sequence converges when, however small a tolerance you choose, all its terms from some point N onward stay that close to the limit. In Challenge Mode you get a tolerance and have to find the smallest N that works.',
+        story: 'A sequence converges when, however small a tolerance you choose, all its terms from some point N onward stay that close to the limit. I got stuck on this definition in my first math course as a freshman. I went home for fall break, and my dad and I sat at the kitchen table and talked about what convergence should mean. Something clicked, and back in my dorm I fired up Python and simulated it. Years later, that code became an app in Cove AI, then a Claude Artifact, and then this game. In Challenge Mode, you get a tolerance and have to find the smallest N that works.',
         played: 'won Challenge Mode. It saw that term 46 was still outside the tolerance, answered N = 47, and that was right.',
       }),
     ],
