@@ -18,10 +18,13 @@ function BenchmarkCard({ bench }) {
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-semibold leading-snug">{bench.title}</span>
         <span className="mt-1 block text-sm leading-relaxed text-dark-muted">{bench.description}</span>
-        {/* Phones: model on its own line, capability and space together below, however long the words are.
-            The row may run under the chevron so that it fits. Wider screens: all three in one row. */}
+        {/* Phones: model (and platform, if there is one) on its own line, capability and space together below, however long the words are.
+            The row may run under the chevron so that it fits. Wider screens: all in one row. */}
         <span className="-mr-9 mt-2 flex flex-col items-start gap-2 text-xs sm:mr-0 sm:flex-row">
-          <Tag bench={bench} kind="model" />
+          <span className="flex flex-wrap gap-2">
+            <Tag bench={bench} kind="model" />
+            {bench.platform && <Tag bench={bench} kind="platform" />}
+          </span>
           <span className="flex flex-wrap gap-2 max-[349px]:flex-col max-[349px]:items-start">
             <Tag bench={bench} kind="capability" />
             <Tag bench={bench} kind="space" />
