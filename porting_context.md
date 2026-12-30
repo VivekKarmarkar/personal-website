@@ -240,3 +240,10 @@ Source: Vivek's voice dictation, lightly cleaned up. Vivek wanted it high level 
 **Steps chart colors (Vivek):** one blue that gets darker from below average to above average to above 40,000, then a different, darker color above 50,000.
 
 **Steps chart on a phone (Vivek, 2026-12-28):** the bars "are not easily clickable" in portrait, because each is only about 9px wide. The whole chart now picks the day under the finger, also while sliding, and two 44px-high buttons step a day at a time. Do the same for any chart with thin marks.
+
+### PhysGameBench — 2026-12-29 — fourth benchmark page, written for the site
+Source: Vivek's dictation in the project "Fresh Comprehensive Cloud Env Test", and what the threads that played the games reported. There is no standalone page or article. Page: `src/pages/benchmarks/PhysGameBench.jsx`; the games are data in `src/data/physGameBench.js`, grouped by website, each with Vivek's story, what Claude did, and the video right under them.
+**Videos:** those of this site's own simulations come from `simDemos.js`, so one `youtubeId` there fills both the demo page and this page. Without an id, a "Video coming soon" picture keeps the video's place.
+**Wins:** only the games that can be won say so (Feynman, Sequence Convergence, Magnetism Mini Golf, Crack the Circuit, Balancing Act). The others say what Claude explored.
+**"Cove" in Vivek's dictation** is Cove AI (cove.ai), where his 2025 prototypes were made; his Medium articles name it.
+**Fourth tag (Vivek):** he asked for "maybe 4 tags", consistent with the other cards. A card can now have a `platform` next to its `model`, in the same orange. "Claude Code Projects" was too wide to share the model's row at 360px, "Claude Code Cloud" fits.

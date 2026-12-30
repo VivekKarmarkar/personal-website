@@ -47,6 +47,7 @@ import Benchmarks from './pages/Benchmarks'
 import AudioBench from './pages/benchmarks/AudioBench'
 import SongBench from './pages/benchmarks/SongBench'
 import SoundBench from './pages/benchmarks/SoundBench'
+import PhysGameBench from './pages/benchmarks/PhysGameBench'
 import ClaudeCodeProjects from './pages/writing/ClaudeCodeProjects'
 import DreamArchitecture from './pages/writing/DreamArchitecture'
 
@@ -102,6 +103,7 @@ function App() {
         <Route path="/benchmarks/audio-bench" element={<AudioBench />} />
         <Route path="/benchmarks/song-bench" element={<SongBench />} />
         <Route path="/benchmarks/sound-bench" element={<SoundBench />} />
+        <Route path="/benchmarks/phys-game-bench" element={<PhysGameBench />} />
         <Route path="/writing/claude-code-projects-getting-started" element={<ClaudeCodeProjects />} />
         <Route path="/writing/the-dream-architecture" element={<DreamArchitecture />} />
       </Routes>

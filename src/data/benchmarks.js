@@ -1,6 +1,19 @@
 // One entry per mini benchmark, newest first. Each becomes a card on /benchmarks.
 export const benchmarks = [
   {
+    id: 'phys-game-bench',
+    title: 'PhysGameBench',
+    description: 'Can Opus 5.6 play physics games on its own cloud computer, and film how it did it? Eleven games, three websites.',
+    model: 'Opus 5.6',
+    platform: 'Claude Code Cloud',
+    capability: 'Agentic AI',
+    space: 'DevRel',
+    url: '/benchmarks/phys-game-bench',
+    color: '#c9b8ff',
+    // A game controller
+    icon: { viewBox: '0 0 38 38', path: 'M12 9h14q8 0 9 9l1 7q0 5-4 5-3 0-5-4l-1-2H12l-1 2q-2 4-5 4-4 0-4-5l1-7q1-9 9-9M10 16.5h6M13 13.5v6M26 16.5h.1' },
+  },
+  {
     id: 'sound-bench',
     title: 'SoundBench',
     description: 'Can OpenAI Sound generate realistic multilingual train announcements? Three trains, three languages.',
