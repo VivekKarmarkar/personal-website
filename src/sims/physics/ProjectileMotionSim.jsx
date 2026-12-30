@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
+import usePhone from '../../hooks/usePhone';
+
+// The drawing's size, and how many canvas pixels each of its units gets, so that it stays sharp on every screen
+const WIDTH = 800;
+const HEIGHT = 500;
+const SHARP = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
 
 const ProjectileMotion = () => {
+  const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
   const canvasRef = useRef(null);
   
   // Physics scale: 1 meter = 20 pixels
@@ -243,8 +250,9 @@ const ProjectileMotion = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = WIDTH;
+    const height = HEIGHT;
+    ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -291,10 +299,10 @@ const ProjectileMotion = () => {
       ctx.fill();
       
       // Wind label
-      ctx.font = '14px monospace';
+      ctx.font = `${isPhone ? 26 : 14}px monospace`;
       ctx.fillStyle = '#38bdf8';
       ctx.textAlign = 'center';
-      ctx.fillText(`Wind: ${wind > 0 ? '→' : '←'} ${Math.abs(wind).toFixed(1)} m/s²`, windArrowX, windArrowY + 25);
+      ctx.fillText(`Wind: ${wind > 0 ? '→' : '←'} ${Math.abs(wind).toFixed(1)} m/s²`, windArrowX, windArrowY + (isPhone ? 36 : 25));
     }
     
     // Ground
@@ -335,9 +343,9 @@ const ProjectileMotion = () => {
     ctx.lineTo(launchX + SCALE * 5, groundY + 45);
     ctx.stroke();
     ctx.fillStyle = '#64748b';
-    ctx.font = '12px monospace';
+    ctx.font = `${isPhone ? 22 : 12}px monospace`;
     ctx.textAlign = 'center';
-    ctx.fillText('5 m', launchX + SCALE * 2.5, groundY + 58);
+    ctx.fillText('5 m', launchX + SCALE * 2.5, groundY + (isPhone ? 66 : 58));
     
     // Launch indicator (when not launched)
     if (!launched) {
@@ -428,15 +436,15 @@ const ProjectileMotion = () => {
       ctx.fill();
     }
     
-  }, [position, trail, launched, launchAngle, launchSpeed, velocity, wind]);
+  }, [position, trail, launched, launchAngle, launchSpeed, velocity, wind, isPhone]);
   
   // Get physics values for display
   const phys = toPhysics(position.x, position.y);
   
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-4">
+      <div className="canvas-sim max-w-screen-xl mx-auto">
+        <div className="sim-title text-center mb-4">
           <h1 className="text-2xl font-bold text-white mb-1">🎯 Projectile Motion</h1>
           <p className="text-amber-300 italic text-sm mb-3">
             Bouncing (e=0.5) • Optional damping • Wind
@@ -460,17 +468,17 @@ const ProjectileMotion = () => {
           </div>
         </div>
 
-        <div className="side-by-side grid grid-cols-1 gap-4">
-          <div className="bg-slate-800 rounded-xl p-3 shadow-xl">
+        <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="sim-canvas lg:col-span-2 bg-slate-800 rounded-xl p-3 shadow-xl">
             <canvas
               ref={canvasRef}
-              width={800}
-              height={500}
+              width={WIDTH * SHARP}
+              height={HEIGHT * SHARP}
               className="rounded-lg w-full"
             />
           </div>
 
-          <div className="space-y-3">
+          <div className="sim-panels space-y-3">
             {/* Current State */}
             <div className="bg-slate-800 rounded-xl p-3">
               <h3 className="text-white font-semibold mb-2 text-sm">Current State</h3>
@@ -495,7 +503,7 @@ const ProjectileMotion = () => {
             </div>
 
             {/* Launch Parameters */}
-            <div className="bg-slate-800 rounded-xl p-3">
+            <div className="sim-first bg-slate-800 rounded-xl p-3">
               <h3 className="text-white font-semibold mb-2 text-sm">Launch</h3>
               <div className="space-y-3">
                 <div>
@@ -530,7 +538,7 @@ const ProjectileMotion = () => {
             </div>
 
             {/* Physics Toggles */}
-            <div className="bg-slate-800 rounded-xl p-3">
+            <div className="sim-first bg-slate-800 rounded-xl p-3">
               <h3 className="text-white font-semibold mb-2 text-sm">Physics</h3>
               <div className="space-y-3">
                 <label className="flex items-center gap-3 cursor-pointer">

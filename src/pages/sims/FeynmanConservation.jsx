@@ -9,12 +9,12 @@ export default function FeynmanConservation() {
   const isPhone = usePhone()
 
   return (
-    <Layout>
+    <Layout className="sim-layout">
       <div className="min-h-screen bg-dark-bg py-4 px-4">
         {/* Back link */}
         <Link
           to="/interactive-sims"
-          className="inline-flex items-center gap-2 text-dark-muted hover:text-white text-sm mb-4 transition-colors"
+          className="sim-back inline-flex items-center gap-2 text-dark-muted hover:text-white text-sm mb-4 transition-colors"
         >
           <span>←</span>
           Back to Simulations

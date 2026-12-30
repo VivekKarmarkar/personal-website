@@ -2,8 +2,15 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { LandscapeNotice } from '../../components/PhoneSim';
 import DemoVideoButton from '../../components/DemoVideoButton';
+import usePhone from '../../hooks/usePhone';
+
+// The drawing's size, and how many canvas pixels each of its units gets, so that it stays sharp on every screen
+const WIDTH = 600;
+const HEIGHT = 500;
+const SHARP = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
 
 const ElectrostaticEquilibrium = () => {
+  const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
   const canvasRef = useRef(null);
   const [testChargePos, setTestChargePos] = useState({ x: 300, y: 250 });
   const [isDragging, setIsDragging] = useState(false);
@@ -292,8 +299,9 @@ const ElectrostaticEquilibrium = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = WIDTH;
+    const height = HEIGHT;
+    ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
     
     // Clear
     ctx.fillStyle = '#1a1a2e';
@@ -559,9 +567,9 @@ const ElectrostaticEquilibrium = () => {
       
       // Label
       ctx.fillStyle = 'yellow';
-      ctx.font = '12px Arial';
+      ctx.font = `${isPhone ? 20 : 12}px Arial`;
       ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
-      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + 5);
+      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + (isPhone ? 13 : 5));
     }
     
     // Draw test charge (positive)
@@ -596,16 +604,16 @@ const ElectrostaticEquilibrium = () => {
     
     // Point P₀ label
     ctx.fillStyle = 'white';
-    ctx.font = '14px Arial';
-    ctx.fillText('P₀', testChargePos.x + 15, testChargePos.y - 15);
+    ctx.font = `${isPhone ? 20 : 14}px Arial`;
+    ctx.fillText('P₀', testChargePos.x + (isPhone ? -38 : 15), testChargePos.y - 15);
     
-  }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints]);
+  }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints, isPhone]);
 
   // Mouse handlers
   const handleMouseDown = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (canvasRef.current.width / rect.width);
-    const y = (e.clientY - rect.top) * (canvasRef.current.height / rect.height);
+    const x = (e.clientX - rect.left) * (WIDTH / rect.width);
+    const y = (e.clientY - rect.top) * (HEIGHT / rect.height);
     
     const dist = Math.sqrt((x - testChargePos.x) ** 2 + (y - testChargePos.y) ** 2);
     if (dist < 25) {
@@ -621,8 +629,8 @@ const ElectrostaticEquilibrium = () => {
   const handleMouseMove = (e) => {
     if (!isDragging) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = Math.max(50, Math.min(550, (e.clientX - rect.left) * (canvasRef.current.width / rect.width)));
-    const y = Math.max(50, Math.min(450, (e.clientY - rect.top) * (canvasRef.current.height / rect.height)));
+    const x = Math.max(50, Math.min(550, (e.clientX - rect.left) * (WIDTH / rect.width)));
+    const y = Math.max(50, Math.min(450, (e.clientY - rect.top) * (HEIGHT / rect.height)));
     setTestChargePos({ x, y });
     posRef.current = { x, y };
   };
@@ -649,9 +657,9 @@ const ElectrostaticEquilibrium = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">
-      <div className="max-w-screen-xl mx-auto">
+      <div className="canvas-sim max-w-screen-xl mx-auto">
         {/* Back Button */}
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className="sim-back mb-4 flex flex-wrap items-center gap-3">
           <Link
             to="/interactive-sims"
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-gray-300 hover:text-white text-sm transition-colors"
@@ -665,7 +673,7 @@ const ElectrostaticEquilibrium = () => {
         </div>
 
         {/* Title */}
-        <div className="text-center mb-4">
+        <div className="sim-title text-center mb-4">
           <h1 className="text-2xl font-bold text-white mb-1">
             ⚡ Equilibrium in an Electrostatic Field
           </h1>
@@ -692,14 +700,14 @@ const ElectrostaticEquilibrium = () => {
 
         <LandscapeNotice />
 
-        <div className="side-by-side grid grid-cols-1 2xl:grid-cols-3 gap-4">
+        <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Canvas */}
-          <div className="2xl:col-span-2 bg-slate-800 rounded-xl p-3 shadow-xl">
+          <div className="sim-canvas lg:col-span-2 bg-slate-800 rounded-xl p-3 shadow-xl">
             <canvas
               ref={canvasRef}
-              data-charge={`${testChargePos.x},${testChargePos.y}`}
-              width={600}
-              height={500}
+              data-charge={`${testChargePos.x / WIDTH},${testChargePos.y / HEIGHT}`}
+              width={WIDTH * SHARP}
+              height={HEIGHT * SHARP}
               className="rounded-lg cursor-pointer w-full"
               onMouseDown={handleMouseDown}
               onMouseMove={handleMouseMove}
@@ -712,7 +720,7 @@ const ElectrostaticEquilibrium = () => {
           </div>
 
           {/* Controls & Info */}
-          <div className="space-y-3">
+          <div className="sim-panels space-y-3">
             {/* Field at test charge */}
             <div className="bg-slate-800 rounded-xl p-3">
               <h3 className="text-white font-semibold mb-2 text-sm">Field at P₀</h3>
@@ -755,7 +763,7 @@ const ElectrostaticEquilibrium = () => {
             </div>
 
             {/* Controls */}
-            <div className="bg-slate-800 rounded-xl p-3">
+            <div className="sim-first bg-slate-800 rounded-xl p-3">
               <h3 className="text-white font-semibold mb-2 text-sm">Controls</h3>
               <div className="space-y-2">
                 <label className="flex items-center gap-2 text-gray-300 text-xs">

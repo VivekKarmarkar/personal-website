@@ -211,10 +211,11 @@ export default function MatrixTransformsSim() {
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
     }
-    window.addEventListener('resize', onResize)
+    const observer = new ResizeObserver(onResize)
+    observer.observe(container)
 
     return () => {
-      window.removeEventListener('resize', onResize)
+      observer.disconnect()
       renderer.domElement.removeEventListener('mousedown', onDown)
       renderer.domElement.removeEventListener('mouseup', onUp)
       renderer.domElement.removeEventListener('mouseleave', onUp)

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
-import '../styles/phone-sims.css'
+import { LandscapeNotice } from '../components/PhoneSim'
 import { simulations, subjects } from '../data/simulations'
 
 function SimCard({ sim }) {
@@ -56,6 +56,8 @@ export default function InteractiveSims() {
     <Layout>
       <article className="w-full py-16 px-4">
         <div className="max-w-5xl mx-auto">
+
+          <LandscapeNotice />
 
           {/* Train Badges */}
           <div className="flex items-center gap-4 mb-8">
