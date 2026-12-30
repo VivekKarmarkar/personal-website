@@ -95,13 +95,16 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
     const missing = target === 'total' && value < TOTAL && used.length > 0
       && used.every(m => RESULTS_AND_ROOMS.includes(m.kind) && !isOld(m)) && new Set(used.map(m => m.kind)).size === used.length
       && Math.abs(value - used.reduce((sum, m) => sum + m.value, 0)) < 0.01
+    // The right number for the moment of a measurement, but a block has moved since: the thinking was right
+    const before = !right && target !== 'total' && used.find(m => m.kind === target && isOld(m) && Math.abs(value - m.was) < 0.01)
     const name = RESULTS[target][1]
     const number = measurements.filter(m => m.name.startsWith(`${name} #`)).length + 1
     change(h => ({
-      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: count(target), missing } },
+      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: before ? before.was : count(target), missing } },
       measurements: right ? [{ id: Date.now(), name: `${name} #${number}`, value, unit: 'blocks', kind: target, was: count(target) }, ...h.measurements] : h.measurements,
     }))
-    if (!right) return setWrong(old ? `“${old.name}” is old: a block has moved since.`
+    if (!right) return setWrong(before ? `${written(value)} was right before a block moved. How many are there now?`
+      : old ? `“${old.name}” is old: a block has moved since.`
       : missing ? `${plural(TOTAL - value)} missing. What is not in your sum yet?` : 'Not right yet. Try another formula.')
     say(target === 'total'
       ? `🎉 ${text} = 28. Move a block and count again: it stays 28.`
@@ -151,7 +154,7 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
             <select value={own.unit} onChange={(e) => setOwn({ ...own, unit: e.target.value })} aria-label="Unit">
               {['blocks', 'oz', 'in'].map(unit => <option key={unit}>{unit}</option>)}
             </select>
-            <button className="ph-go">Add</button>
+            <button className="ph-go" disabled={Number.isNaN(parseFloat(own.value))}>Add</button>
           </form>
         ) : (
           <div className="ph-row">
@@ -196,7 +199,9 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     change(h => ({ ...h, measurements: [{ id: Date.now(), name, value, unit, kind, was: now(kind) }, ...h.measurements] }))
     const next = !first ? ''
       : kind === 'toybox' && !measurements.some(m => m.kind === 'pad') ? ' What does one block weigh?'
-      : kind === 'tub' ? ' How far does one more block raise it?' : ''
+      : kind !== 'tub' ? ''
+      : count('tub') < TUB_HOLDS ? ' How far does one more block raise it?'
+      : game ? ' The tub is full: Reset, and measure before you add blocks.' : ' How far does it fall when you take one out?'
     setMessage(`💾 ${name}: ${withUnit(value, unit)}, saved for the calculator.${next}`)
   }
   const put = (id, at, where = {}) => change(h => ({ ...h, blocks: h.blocks.map(b => (b.id === id ? { ...b, at, ...where } : b)) }))
@@ -238,7 +243,11 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       return setMessage('Tap 💾 on the scale to keep the weight.')
     }
     if (target === 'tub') {
-      if (count('tub') >= TUB_HOLDS) return setMessage('The tub is full to the rim.')
+      if (count('tub') >= TUB_HOLDS) {
+        // Without two levels, what one block adds can't be found any more
+        const stuck = game && new Set(measurements.filter(m => m.kind === 'tub').map(m => m.value)).size < 2
+        return setMessage(`The tub is full to the rim.${stuck ? ' Reset, and measure before you add blocks.' : ''}`)
+      }
       put(id, 'tub')
       return setMessage('Splash! It is gone in the dirty water, but the water rose.')
     }
@@ -374,7 +383,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   const uncover = (key, at, words) => {
     change(h => ({ ...h, [key]: !h[key] }))
     if (house[key]) setMessage(key === 'rugFolded' ? 'The rug lies on the floor again.' : 'The window is closed again.')
-    else setMessage(count(at) ? `${plural(count(at))} ${words}! Tap them to bring them in, so that they are counted.` : 'Nothing here.')
+    else setMessage(count(at) ? `${plural(count(at))} ${words}! ${count(at) === 1 ? 'Tap it to bring it in, so that it is' : 'Tap them to bring them in, so that they are'} counted.` : 'Nothing here.')
   }
 
   return (

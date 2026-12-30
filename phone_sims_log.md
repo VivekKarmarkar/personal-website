@@ -110,3 +110,9 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
   to find what one block adds. Now the old one is only blamed when nothing newer is in the sum. A message about the box,
   the window, the rug or the ruler changes when the thing does. While blocks lie in the open, only the title of the
   garden or the rug covers them again.
+
+### Round 5: Feynman, two messages
+- A learner who measures, adds one block, measures again and finds how many there *were* had thought well, and was told
+  "Not right yet". Now: "8 was right before a block moved. How many are there now?"
+- In a full tub one more block could not be tried, but the hint asked for it. Now it says what does help.
+- Both were fixed and played again, without another judge.
