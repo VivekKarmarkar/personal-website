@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import DemoVideoButton from '../../components/DemoVideoButton';
 
 const ElectrostaticEquilibrium = () => {
   const canvasRef = useRef(null);
@@ -649,13 +650,17 @@ const ElectrostaticEquilibrium = () => {
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">
       <div className="max-w-screen-xl mx-auto">
         {/* Back Button */}
-        <div className="mb-4">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
           <Link
             to="/interactive-sims"
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-gray-300 hover:text-white text-sm transition-colors"
           >
             ← Back to Sims
           </Link>
+          <DemoVideoButton
+            simId="earnshaw-theorem"
+            className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-gray-300 hover:text-white text-sm transition-colors"
+          />
         </div>
 
         {/* Title */}

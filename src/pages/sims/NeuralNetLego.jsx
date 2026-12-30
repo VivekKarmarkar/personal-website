@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
+import DemoVideoButton from '../../components/DemoVideoButton'
 import NeuralNetLegoSim from '../../sims/ml/NeuralNetLegoSim'
 
 export default function NeuralNetLego() {
@@ -8,13 +9,16 @@ export default function NeuralNetLego() {
       <div className="min-h-screen bg-dark-bg py-8 px-4">
         <div className="max-w-7xl mx-auto">
           {/* Back link */}
-          <Link
-            to="/interactive-sims"
-            className="inline-flex items-center gap-2 text-dark-muted hover:text-white text-sm mb-6 transition-colors"
-          >
-            <span>←</span>
-            Back to Simulations
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+            <Link
+              to="/interactive-sims"
+              className="inline-flex items-center gap-2 text-dark-muted hover:text-white text-sm transition-colors"
+            >
+              <span>←</span>
+              Back to Simulations
+            </Link>
+            <DemoVideoButton simId="neural-net-lego" />
+          </div>
 
           {/* Header */}
           <div className="mb-6">
