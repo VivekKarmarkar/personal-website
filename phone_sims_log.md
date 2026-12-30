@@ -116,3 +116,19 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
   "Not right yet". Now: "8 was right before a block moved. How many are there now?"
 - In a full tub one more block could not be tried, but the hint asked for it. Now it says what does help.
 - Both were fixed and played again, without another judge.
+
+### Round 6: Feynman, four judges, one after the other
+- The calculator looked only at the number, so nonsense could win: 12 blocks + 16 oz = 28, or the 8 inches of water
+  saved as the 8 blocks in the tub. Now it carries ounces and inches along (weight ÷ weight is a number of blocks, a
+  weight isn't), and a right number has to come from the place it is about. For the total every place with blocks
+  has to be in the sum. Numbers that the player typed count as the player's own responsibility.
+- After a block has moved, the total shows "28?" until it is counted again. An earlier total or an old count is no
+  proof of 28. An earlier total does help to find the toy box or the tub: 28 minus all the others is a sound way.
+- The next judge found two things. A typed 22 beside the 6 blocks in sight still made 28: now a total with a typed number
+  needs both doors open, the box weighed and the water measured. And a full tub said "Reset" where one more reading
+  is enough: now it asks to save the height and how many blocks were added.
+- A third judge: the calculator stayed on the last place, so a right sum for the tub was called wrong for the toy box, and
+  took its ✅ away. Now it opens for what is not found yet, says "This fits 🛁 Bathtub" and keeps the sum, and a wrong
+  sum doesn't replace a right answer. Dividing by the weight of two blocks gets its own hint.
+- A fourth judge: 12 + 2 + (31 − 16) ÷ 3 + 4 is as good a count of the places so far as 12 + 2 + 5 + 4, and now gets the
+  same answer, "5 blocks missing". Two water levels with several blocks between them get their own hint.
