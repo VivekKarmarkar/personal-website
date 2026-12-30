@@ -247,3 +247,6 @@ Source: Vivek's dictation in the project "Fresh Comprehensive Cloud Env Test", a
 **Wins:** only the games that can be won say so (Feynman, Sequence Convergence, Magnetism Mini Golf, Crack the Circuit, Balancing Act). The others say what Claude explored.
 **"Cove" in Vivek's dictation** is Cove AI (cove.ai), where his 2025 prototypes were made; his Medium articles name it.
 **Fourth tag (Vivek):** he asked for "maybe 4 tags", consistent with the other cards. A card can now have a `platform` next to its `model`, in the same orange. "Claude Code Projects" was too wide to share the model's row at 360px, "Claude Code Cloud" fits.
+
+**PhysGameBench follow-up (Vivek, 2026-12-29):** from 19 voice comments on the live page. Each video now sits right under its game's title, above the text. Vivek rewrote parts of the introduction and of the Feynman, Matrix Transforms, Neural Net Lego, Colliding Projectile and Earnshaw stories, and wants no detail on Feynman beyond "Claude won the game."
+**Opus 4.5:** the Claude Code versions of this site's simulations name it, because the commit that added them (January 28, 2026) credits Claude Opus 4.5.

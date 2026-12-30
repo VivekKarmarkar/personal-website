@@ -6,7 +6,7 @@ import { gameSites } from '../../data/physGameBench'
 
 // As wide as the page allows, but never taller than the screen. Until a video has a youtubeId, its place is kept.
 function GameVideo({ game }) {
-  const frame = 'relative mx-auto mt-4 w-full overflow-hidden rounded-xl border border-neutral-800 bg-black'
+  const frame = 'relative mx-auto mt-2 w-full overflow-hidden rounded-xl border border-neutral-800 bg-black'
   const size = {
     aspectRatio: `${game.width} / ${game.height}`,
     maxWidth: `calc(82dvh * ${game.width / game.height})`,
@@ -56,9 +56,9 @@ function Game({ game }) {
         <h3 className="text-xl font-semibold leading-snug tracking-tight">{game.title}</h3>
         <PlayLink game={game} />
       </div>
-      <p className="mt-1">{game.story}</p>
-      <p className="mt-3"><strong className="font-semibold">Claude</strong> {game.played}</p>
       <GameVideo game={game} />
+      <p className="mt-4">{game.story}</p>
+      <p className="mt-3"><strong className="font-semibold">Claude</strong> {game.played}</p>
     </section>
   )
 }
@@ -76,10 +76,10 @@ export default function PhysGameBench() {
           {/* Vivek's write-up, condensed from his dictation */}
           <div className="mt-4 space-y-3">
             <p>
-              Can Opus 5.6, in Claude Code Projects on its own cloud computer, go to three websites with playable physics games and actually play them? And can it then show me how it played: record its screen, make the music with ElevenLabs, edit the video, upload it to YouTube, write a web page and put it in the right place on my website?
+              Can Opus 5.6, in Claude Code Projects on its own cloud computer, go to three websites with playable physics games and actually play them? And can it then show me how it played: record its screen, make the music with the ElevenLabs MCP, combine the two into a video, edit that video, upload it to YouTube, write a web page and put it in the right place on my website?
             </p>
             <p>
-              That tests a lot of things at once. Can the cloud computer reach all these websites? Does Claude have the computer use to play the games, and the intelligence to play them easily and explain them clearly? And does the custom harness I’ve set up in the cloud, with its skills, MCPs and API keys, work for it?
+              That tests a lot of things at once. Can the cloud computer reach all these websites? Does Claude have the computer use capabilities to play the games, and the intelligence to play them easily and explain them clearly? And does the custom harness I’ve set up in the cloud, with its skills, MCPs and API keys, work for it?
             </p>
             <p>
               A year ago, there was a lot of headache with the setup. There was no nice cloud computer for Claude, so I had to set up a virtual machine, which cost me money and time, and there was trouble talking to it. Making the videos was clunky too. On top of that, I had incidents with Opus 4.6 cheating and having trouble with computer use, and it wasn’t able to play all these games. So the bottleneck was intelligence, computer use, setup, and amalgamating all of those.
