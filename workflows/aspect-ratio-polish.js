@@ -16,7 +16,7 @@ export const meta = {
 // }
 const ROOT = '/home/vivekkarmarkar/Python Files/personal-website'
 const CONTEXT = `${ROOT}/porting_context.md`
-const LIVE = 'https://vivekkarmarkar.vercel.app'
+const LIVE = 'https://vivekkarmarkar.tech'
 
 const PLAN = (typeof args === 'string') ? JSON.parse(args) : (args || {})
 const ROUTES = (PLAN.routes && PLAN.routes.length) ? PLAN.routes : ['/', '/agentic-algorithm-discovery', '/claude-code-lm']
