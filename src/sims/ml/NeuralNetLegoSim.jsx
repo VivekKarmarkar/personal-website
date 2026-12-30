@@ -86,13 +86,15 @@ const generateJaxCode = (layers, inputSize, optimized) => {
     const activation = layers[0]?.activation || 'relu'
     const activationFunc = ACTIVATIONS[activation].jax || 'lambda x: x'
 
-    return `import jax
+    return `from collections.abc import Callable
+
+import jax
 import jax.numpy as jnp
 import equinox as eqx
 
 class MLP(eqx.Module):
     layers: list
-    activation: callable
+    activation: Callable
 
     def __init__(self, layer_sizes, key):
         keys = jax.random.split(key, len(layer_sizes) - 1)
@@ -221,7 +223,7 @@ const generateTensorFlowCode = (layers, inputSize, optimized) => {
     return `import tensorflow as tf
 from tensorflow import keras
 
-def create_mlp(layer_sizes, activation=${actStr}):
+def create_mlp(layer_sizes, activation=${actStr || 'None'}):
     model = keras.Sequential([keras.layers.Input(shape=(layer_sizes[0],))])
     for i, size in enumerate(layer_sizes[1:]):
         act = activation if i < len(layer_sizes) - 2 else None
@@ -232,12 +234,11 @@ def create_mlp(layer_sizes, activation=${actStr}):
 layer_sizes = ${JSON.stringify(sizes)}
 model = create_mlp(layer_sizes)`
   } else {
-    let layerDefs = []
+    let layerDefs = [`    keras.layers.Input(shape=(${sizes[0]},)),`]
     for (let i = 0; i < layers.length; i++) {
       const actStr = i < layers.length - 1 ? ACTIVATIONS[layers[i].activation].tf : null
       const actPart = actStr ? `, activation=${actStr}` : ''
-      const inputPart = i === 0 ? `, input_shape=(${sizes[0]},)` : ''
-      layerDefs.push(`    keras.layers.Dense(${sizes[i+1]}${actPart}${inputPart}),`)
+      layerDefs.push(`    keras.layers.Dense(${sizes[i+1]}${actPart}),`)
     }
 
     return `import tensorflow as tf
