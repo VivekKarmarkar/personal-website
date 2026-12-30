@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import DemoVideoButton from '../../components/DemoVideoButton';
+import usePhone from '../../hooks/usePhone';
+import FeynmanHouse, { newHouse } from './FeynmanHouse';
 
 const TOTAL_BLOCKS = 28;
 const BLOCK_WEIGHT = 3;
@@ -8,6 +10,8 @@ const BATHTUB_BASE_LEVEL = 6;
 const BLOCK_LEVEL_INCREASE = 0.25;
 
 export default function ConservationOfEnergy() {
+  const isPhone = usePhone();
+  const [phoneHouses, setPhoneHouses] = useState(() => (isPhone ? { game: newHouse(true), playground: newHouse(false) } : {})); // a phone has its own rooms
   const [mode, setMode] = useState('home'); // 'home', 'plot', 'playground' or 'game'
   const [playgroundStarted, setPlaygroundStarted] = useState(false);
   const [gameStarted, setGameStarted] = useState(false);
@@ -988,6 +992,17 @@ export default function ConservationOfEnergy() {
     const counts = getVisibleBlocksByRoom();
     setRoomBlockCounts(counts);
   }, [blocks, playgroundStarted, gameStarted]);
+
+  if (isPhone && ((mode === 'game' && gameStarted) || (mode === 'playground' && playgroundStarted))) {
+    const game = mode === 'game';
+    return (
+      <FeynmanHouse
+        key={mode} game={game} house={phoneHouses[mode] ?? newHouse(game)}
+        setHouse={(next) => setPhoneHouses(all => ({ ...all, [mode]: typeof next === 'function' ? next(all[mode] ?? newHouse(game)) : next }))}
+        onBack={() => (game ? setGameStarted(false) : setPlaygroundStarted(false))}
+      />
+    );
+  }
 
   return (
     <div className={(mode === 'game' && gameStarted) || (mode === 'playground' && playgroundStarted) ? 'feynman-rooms' : undefined} style={{ display: 'flex', flexDirection: 'column', height: '100vh', backgroundColor: '#111827', fontFamily: 'system-ui, sans-serif' }}>
