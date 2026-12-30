@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
+import PhoneSim, { LandscapeNotice } from '../../components/PhoneSim'
 import ElectromagneticGeneratorSim from '../../sims/physics/electromagnetic/ElectromagneticGeneratorSim'
 
 export default function ElectromagneticGenerator() {
@@ -36,13 +37,17 @@ export default function ElectromagneticGenerator() {
             </p>
           </div>
 
+          <LandscapeNotice />
+
           {/* Simulation - breaks out of container for full width */}
           <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
-            <ElectromagneticGeneratorSim height="750px" />
+            <PhoneSim name="generator">
+              <ElectromagneticGeneratorSim height="750px" />
+            </PhoneSim>
           </div>
 
           {/* Instructions */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="sim-dark mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-neutral-900 rounded-xl p-4">
               <h3 className="text-white font-semibold mb-2 text-sm">Water Faucet Control</h3>
               <p className="text-dark-muted text-xs">
@@ -67,7 +72,7 @@ export default function ElectromagneticGenerator() {
           </div>
 
           {/* Key Concepts */}
-          <div className="mt-6 bg-neutral-900 rounded-xl p-6">
+          <div className="sim-dark mt-6 bg-neutral-900 rounded-xl p-6">
             <h3 className="text-white font-semibold mb-4">Key Concepts</h3>
             <ul className="space-y-2 text-dark-muted text-sm">
               <li>• <strong className="text-white">Magnetic Field Lines:</strong> Show the direction and relative strength of the magnetic field from the bar magnet</li>

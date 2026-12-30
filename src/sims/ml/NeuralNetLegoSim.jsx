@@ -2,6 +2,8 @@ import { useState, useCallback, useEffect, useMemo } from 'react'
 import Prism from 'prismjs'
 import 'prismjs/components/prism-python'
 import 'prismjs/components/prism-julia'
+import usePhone from '../../hooks/usePhone'
+import '../../styles/phone-sims.css'
 
 // Activation function definitions
 const ACTIVATIONS = {
@@ -332,6 +334,7 @@ export default function NeuralNetLegoSim({
   const [deleteConfirm, setDeleteConfirm] = useState(null) // layerIdx waiting for confirmation
   const [showOutputValues, setShowOutputValues] = useState(false)
   const dividerPosition = 50 // Fixed at 50%
+  const isPhone = usePhone()
 
   // Generate/regenerate weights when layers change
   const [allWeights, setAllWeights] = useState([])
@@ -525,6 +528,11 @@ export default function NeuralNetLegoSim({
 
   const layerPositions = getLayerPositions()
 
+  // On a phone the whole network is scaled to its panel, from the input to the output values or the + button
+  const phoneLeft = startX - 42
+  const phoneRight = startX + Math.max(layers.length, 3) * layerSpacing + 110
+  const phoneViewBox = `${phoneLeft} 0 ${phoneRight - phoneLeft} ${canvasHeight}`
+
   // Get weight line thickness (0.5 to 4 based on absolute weight)
   const getLineWidth = (weight) => {
     return 0.5 + Math.abs(weight) * 7
@@ -543,19 +551,19 @@ export default function NeuralNetLegoSim({
 
   return (
     <div
-      className="bg-neutral-950 border border-neutral-800 rounded-xl overflow-hidden flex flex-col"
+      className="bg-neutral-950 border border-neutral-800 rounded-xl overflow-hidden flex flex-col lego sim-dark"
       style={{ height }}
     >
       {/* Full screen warning */}
-      <div className="bg-yellow-900/30 border-b border-yellow-700/50 px-4 py-1.5 text-center">
+      <div className="fullscreen-notice bg-yellow-900/30 border-b border-yellow-700/50 px-4 py-1.5 text-center">
         <span className="text-yellow-400 text-xs font-semibold tracking-wide">
           ⚠ USE ONLY IN FULL SCREEN MODE
         </span>
       </div>
-      <div className="flex flex-1 min-h-0">
+      <div className="lego-body flex flex-1 min-h-0">
         {/* Left: Building Area */}
         <div
-          className="flex flex-col border-r border-neutral-800 min-w-0"
+          className="lego-build flex flex-col border-r border-neutral-800 min-w-0"
           style={{ width: `${dividerPosition}%` }}
         >
           {/* Header */}
@@ -617,10 +625,10 @@ export default function NeuralNetLegoSim({
 
           {/* Network visualization */}
           <div
-            className="flex-1 relative bg-[#0a0a0a]"
+            className="lego-net flex-1 relative bg-[#0a0a0a]"
             onClick={handleBackgroundClick}
           >
-            <svg width={canvasWidth} height={canvasHeight} className="min-w-full">
+            <svg {...(isPhone ? { viewBox: phoneViewBox } : { width: canvasWidth, height: canvasHeight })} className="min-w-full">
               {/* Draw connections with weight-based thickness */}
               {layerPositions.slice(0, -1).map((fromLayer, layerIdx) => {
                 const toLayer = layerPositions[layerIdx + 1]
@@ -775,6 +783,21 @@ export default function NeuralNetLegoSim({
                         stroke="#444"
                         strokeWidth="1.5"
                       />
+                      {/* Larger places to tap on a phone */}
+                      {isPhone && [removeNeuron, addNeuron].map((change, side) => (
+                        <rect
+                          key={side}
+                          x={pos.x - 48 + side * 60}
+                          y={neuronControlsY - 10}
+                          width={36}
+                          height={46}
+                          fill="transparent"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            change(layerIdx)
+                          }}
+                        />
+                      ))}
                       {/* Minus */}
                       <text
                         x={pos.x - 20}
@@ -959,7 +982,7 @@ export default function NeuralNetLegoSim({
 
           {/* Legend */}
           <div className="px-4 py-2 border-t border-neutral-800 bg-[#0d1117]">
-            <div className="flex items-center justify-between text-xs">
+            <div className="lego-legend flex items-center justify-between text-xs">
               <div className="flex items-center gap-4">
                 <span className="text-dark-muted">Weights:</span>
                 <span className="flex items-center gap-1">
@@ -984,7 +1007,7 @@ export default function NeuralNetLegoSim({
 
         {/* Right: Code Panel */}
         <div
-          className="flex flex-col bg-[#0d1117]"
+          className="lego-code flex flex-col bg-[#0d1117]"
           style={{ width: `${100 - dividerPosition}%` }}
         >
           {/* Header */}

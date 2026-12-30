@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { LandscapeNotice } from '../../components/PhoneSim';
 import DemoVideoButton from '../../components/DemoVideoButton';
 
 const ElectrostaticEquilibrium = () => {
@@ -689,11 +690,14 @@ const ElectrostaticEquilibrium = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 2xl:grid-cols-3 gap-4">
+        <LandscapeNotice />
+
+        <div className="side-by-side grid grid-cols-1 2xl:grid-cols-3 gap-4">
           {/* Canvas */}
           <div className="2xl:col-span-2 bg-slate-800 rounded-xl p-3 shadow-xl">
             <canvas
               ref={canvasRef}
+              data-charge={`${testChargePos.x},${testChargePos.y}`}
               width={600}
               height={500}
               className="rounded-lg cursor-pointer w-full"

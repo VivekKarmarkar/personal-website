@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
+import PhoneSim, { LandscapeNotice } from '../../components/PhoneSim'
 import NeuralNetLegoSim from '../../sims/ml/NeuralNetLegoSim'
 
 export default function NeuralNetLego() {
@@ -37,16 +38,20 @@ export default function NeuralNetLego() {
             </p>
           </div>
 
+          <LandscapeNotice />
+
           {/* Simulation - breaks out of container for full width */}
           <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
-            <NeuralNetLegoSim
-              showFrameworkDropdown={true}
-              height="800px"
-            />
+            <PhoneSim name="lego">
+              <NeuralNetLegoSim
+                showFrameworkDropdown={true}
+                height="800px"
+              />
+            </PhoneSim>
           </div>
 
           {/* Instructions */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="sim-dark mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-neutral-900 rounded-xl p-4">
               <h3 className="text-white font-semibold mb-2 text-sm">Adding Layers</h3>
               <p className="text-dark-muted text-xs">

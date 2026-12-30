@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
+import FeynmanPhone from '../../components/FeynmanPhone'
+import { LandscapeNotice } from '../../components/PhoneSim'
+import usePhone from '../../hooks/usePhone'
 import FeynmanConservationSim from '../../sims/physics/FeynmanConservationSim'
 
 export default function FeynmanConservation() {
+  const isPhone = usePhone()
+
   return (
     <Layout>
       <div className="min-h-screen bg-dark-bg py-4 px-4">
@@ -15,9 +20,11 @@ export default function FeynmanConservation() {
           Back to Simulations
         </Link>
 
+        <LandscapeNotice />
+
         {/* Simulation - full width */}
         <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
-          <FeynmanConservationSim />
+          {isPhone ? <FeynmanPhone /> : <FeynmanConservationSim />}
         </div>
       </div>
     </Layout>

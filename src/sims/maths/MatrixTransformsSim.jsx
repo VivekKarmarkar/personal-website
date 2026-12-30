@@ -280,9 +280,9 @@ export default function MatrixTransformsSim() {
   }
 
   return (
-    <div className="h-[600px] w-full relative rounded-xl overflow-hidden">
+    <div className="matrix-stage h-[600px] w-full relative rounded-xl overflow-hidden">
       {/* Three.js container */}
-      <div ref={containerRef} className="absolute inset-0" />
+      <div ref={containerRef} className="matrix-view absolute inset-0" />
 
       {/* Toggle button */}
       <button
@@ -294,7 +294,7 @@ export default function MatrixTransformsSim() {
 
       {/* Control panel */}
       {showPanel && (
-        <div className="absolute top-4 left-4 z-10 w-60 bg-white rounded-lg shadow-xl text-sm">
+        <div className="matrix-panel absolute top-4 left-4 z-10 w-60 bg-white rounded-lg shadow-xl text-sm">
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-3 py-2 rounded-t-lg">
             <h2 className="font-bold text-white">Matrix Transform</h2>
           </div>

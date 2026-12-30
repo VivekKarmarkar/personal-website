@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
+import PhoneSim, { LandscapeNotice } from '../../components/PhoneSim'
 import MatrixTransformsSim from '../../sims/maths/MatrixTransformsSim'
+
+// The whole view turns, wherever the finger is
+const grabView = (touch) => touch.target.tagName === 'CANVAS' ? { x: touch.clientX, y: touch.clientY } : null
 
 export default function MatrixTransforms() {
   return (
@@ -24,7 +28,10 @@ export default function MatrixTransforms() {
           </div>
 
           {/* Simulation */}
-          <MatrixTransformsSim />
+          <LandscapeNotice />
+          <PhoneSim name="matrix" grabPoint={grabView}>
+            <MatrixTransformsSim />
+          </PhoneSim>
 
         </div>
       </article>

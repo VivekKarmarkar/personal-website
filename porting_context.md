@@ -250,3 +250,9 @@ Source: Vivek's dictation in the project "Fresh Comprehensive Cloud Env Test", a
 
 **PhysGameBench follow-up (Vivek, 2026-12-29):** from 19 voice comments on the live page. Each video now sits right under its game's title, above the text. Vivek rewrote parts of the introduction and of the Feynman, Matrix Transforms, Neural Net Lego, Colliding Projectile and Earnshaw stories, and wants no detail on Feynman beyond "Claude won the game."
 **Opus 4.5:** the Claude Code versions of this site's simulations name it, because the commit that added them (January 28, 2026) credits Claude Opus 4.5.
+
+### Interactive simulations on a phone — 2026-12-29
+Vivek found the simulations broken on his phone and remembered them working. The history has no phone layout for them: `src/sims` was the same from the first commit (January 28, 2026) until the demo buttons of PR 27. The landscape notice and the scaled playgrounds were on other pages (RCP, VM Claude, the Claude Code pages).
+**Where it is:** `src/styles/phone-sims.css`, all under `(pointer: coarse) and (max-width: 1023px)`, the same condition as `src/hooks/usePhone.js`, so laptops keep their layout. `PhoneSim` goes around a simulation and gives it finger dragging (`useTouchDrag`) and its dark colors in the light theme. `LandscapeNotice` is the site's `ResolutionNotice` without the laptop part.
+**Feynman:** the rooms are measured in pixels, so `FeynmanPhone` shows them in a frame of laptop size, scaled down (route `/sims/feynman-conservation/stage`). `useTouchHover` makes a tap show what a mouse shows by hovering.
+**A new simulation:** wrap it in `PhoneSim`, add `LandscapeNotice` above it, and check both directions. Anything dragged with mouse events doesn't move under a finger without it.

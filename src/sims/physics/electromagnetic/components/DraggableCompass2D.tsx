@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Compass2D } from './Compass2D';
+import { dragScale } from '../lib/dragScale';
 import { MagneticDipole2D } from '../lib/dipoleField';
 
 interface DraggableCompass2DProps {
@@ -19,6 +20,7 @@ export function DraggableCompass2D({ dipole, visible, size, initialPosition }: D
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsDragging(true);
+    const scale = dragScale(e.currentTarget as SVGGElement, 0.8); // sensitivity
 
     dragRef.current = {
       startX: position.x,
@@ -34,8 +36,8 @@ export function DraggableCompass2D({ dipole, visible, size, initialPosition }: D
       const deltaY = e.clientY - dragRef.current.startMouseY;
 
       setPosition({
-        x: dragRef.current.startX + deltaX * 0.8, // Scale factor for sensitivity
-        y: dragRef.current.startY + deltaY * 0.8,
+        x: dragRef.current.startX + deltaX * scale,
+        y: dragRef.current.startY + deltaY * scale,
       });
     };
 
