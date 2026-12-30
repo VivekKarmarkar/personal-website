@@ -1,0 +1,16 @@
+.ph-generator { background: #000; --value: 3.75rem; --label: 4.875rem; }
+.ph-generator .ph-view > div, .ph-generator svg { width: 100%; height: 100%; border: 0; }
+.ph-generator .draggable-compass { touch-action: none; }
+.ph-generator .faucet-reach { display: block; touch-action: none; }
+/* The faucet's own words are too small to read here; its slider below has them */
+.ph-generator .faucet-reach ~ text, .ph-generator g:has(> g > .faucet-reach) > text { display: none; }
+.gn-values { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; line-height: 1.25; font-size: 0.6875rem; color: #94a3b8; }
+.gn-values b { display: block; font-size: 1rem; color: #fde047; }
+.gn-loops { flex: 1.4 !important; display: flex; align-items: center; justify-content: space-between; }
+.ph .gn-loops button { width: 2.75rem; padding: 0; font-size: 1.25rem; line-height: 1; }
+
+@media (orientation: landscape) {
+  .ph-generator { --split: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .ph-generator .ph-slide { height: 1.875rem; }
+  .ph-generator .ph-panel button { min-height: 2.125rem; }
+}

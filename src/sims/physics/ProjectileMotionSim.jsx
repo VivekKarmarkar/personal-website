@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import nextFrame from '../../hooks/nextFrame';
+import ProjectilePhone from './ProjectilePhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 800;
@@ -20,6 +22,7 @@ const ProjectileMotion = () => {
   const [position, setPosition] = useState({ x: launchX, y: groundY });
   const [velocity, setVelocity] = useState({ vx: 0, vy: 0 });
   const [trail, setTrail] = useState([]);
+  const [lastTrail, setLastTrail] = useState([]); // shown on phones, to compare two launches
   
   // Controls
   const [launchAngle, setLaunchAngle] = useState(45);
@@ -50,6 +53,8 @@ const ProjectileMotion = () => {
   const dt = 1/60; // seconds per frame
   const dragCoeff = 0.3; // 1/s (linear drag coefficient)
   
+  const rolledRef = useRef(0); // steps on the ground without a bounce
+
   // Keep refs in sync
   useEffect(() => {
     dampingRef.current = damping;
@@ -74,7 +79,7 @@ const ProjectileMotion = () => {
   // Physics simulation (all in real units)
   const simulate = () => {
     if (!launchedRef.current) {
-      animationRef.current = requestAnimationFrame(simulate);
+      nextFrame(animationRef, simulate, isPhone);
       return;
     }
     
@@ -116,6 +121,16 @@ const ProjectileMotion = () => {
       }
     }
     
+    // On a phone the flight is over when it has only rolled for a second, as the wind can push it on for ever
+    if (isPhone) {
+      rolledRef.current = phys.y === 0 && vy === 0 ? rolledRef.current + 1 : 0;
+      if (rolledRef.current > 60) {
+        vx = 0;
+        launchedRef.current = false;
+        setLaunched(false);
+      }
+    }
+
     // Wall collisions (in physics units)
     const leftWall = -launchX / SCALE; // ~-2.5m
     const rightWall = (800 - launchX) / SCALE; // ~37.5m
@@ -149,11 +164,18 @@ const ProjectileMotion = () => {
     setVelocity({ vx, vy });
     setTrail([...trailRef.current]);
     
-    animationRef.current = requestAnimationFrame(simulate);
+    nextFrame(animationRef, simulate, isPhone);
   };
   
+  const keepTrail = () => {
+    // A flight that was stopped in the air is no comparison
+    if (trailRef.current.some((p, i) => i > 0 && p.y >= groundY)) setLastTrail(trailRef.current);
+  };
+
   // Launch projectile
   const launch = () => {
+    rolledRef.current = 0;
+    keepTrail();
     const angleRad = (launchAngle * Math.PI) / 180;
     const vx = launchSpeed * Math.cos(angleRad); // m/s
     const vy = launchSpeed * Math.sin(angleRad); // m/s (positive = up)
@@ -173,6 +195,7 @@ const ProjectileMotion = () => {
   
   // Reset
   const reset = () => {
+    keepTrail();
     launchedRef.current = false;
     setLaunched(false);
     posRef.current = { x: launchX, y: groundY };
@@ -239,7 +262,7 @@ const ProjectileMotion = () => {
   
   // Start simulation loop
   useEffect(() => {
-    animationRef.current = requestAnimationFrame(simulate);
+    nextFrame(animationRef, simulate, isPhone);
     return () => {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
       if (dataCollectionRef.current) clearTimeout(dataCollectionRef.current);
@@ -253,6 +276,7 @@ const ProjectileMotion = () => {
     const width = WIDTH;
     const height = HEIGHT;
     ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
+    const big = isPhone ? 2 : 1; // lines and arrowheads, which the smaller drawing would make too thin
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -350,10 +374,10 @@ const ProjectileMotion = () => {
     // Launch indicator (when not launched)
     if (!launched) {
       const angleRad = (launchAngle * Math.PI) / 180;
-      const indicatorLength = launchSpeed * 4;
+      const indicatorLength = launchSpeed * 4 * big;
       ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 2 * big;
+      ctx.setLineDash([5 * big, 5 * big]);
       ctx.beginPath();
       ctx.moveTo(launchX, groundY);
       ctx.lineTo(
@@ -369,16 +393,39 @@ const ProjectileMotion = () => {
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.moveTo(endX, endY);
-      ctx.lineTo(endX - 10 * Math.cos(angleRad - 0.3), endY + 10 * Math.sin(angleRad - 0.3));
-      ctx.lineTo(endX - 10 * Math.cos(angleRad + 0.3), endY + 10 * Math.sin(angleRad + 0.3));
+      ctx.lineTo(endX - 10 * big * Math.cos(angleRad - 0.3), endY + 10 * big * Math.sin(angleRad - 0.3));
+      ctx.lineTo(endX - 10 * big * Math.cos(angleRad + 0.3), endY + 10 * big * Math.sin(angleRad + 0.3));
       ctx.closePath();
       ctx.fill();
     }
     
+    if (isPhone) {
+      // The walls and the ceiling, which the ball bounces off
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(width, 0);
+      ctx.lineTo(width, groundY);
+      ctx.stroke();
+
+      if (lastTrail.length > 1) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([4, 12]);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        lastTrail.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
     // Trail
     if (trail.length > 1) {
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3 * big;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -404,10 +451,10 @@ const ProjectileMotion = () => {
     // Projectile ball
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
-    ctx.arc(position.x, position.y, 10, 0, Math.PI * 2);
+    ctx.arc(position.x, position.y, 10 * (isPhone ? 1.3 : 1), 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2 * big;
     ctx.stroke();
     
     // Velocity vector
@@ -418,7 +465,7 @@ const ProjectileMotion = () => {
       const vyCanvas = -velocity.vy * arrowScale; // flip for canvas coords
       
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2 * big;
       ctx.beginPath();
       ctx.moveTo(position.x, position.y);
       ctx.lineTo(position.x + vxCanvas, position.y + vyCanvas);
@@ -430,16 +477,28 @@ const ProjectileMotion = () => {
       ctx.fillStyle = '#ef4444';
       ctx.beginPath();
       ctx.moveTo(endX, endY);
-      ctx.lineTo(endX - 8 * Math.cos(vAngle - 0.4), endY - 8 * Math.sin(vAngle - 0.4));
-      ctx.lineTo(endX - 8 * Math.cos(vAngle + 0.4), endY - 8 * Math.sin(vAngle + 0.4));
+      ctx.lineTo(endX - 8 * big * Math.cos(vAngle - 0.4), endY - 8 * big * Math.sin(vAngle - 0.4));
+      ctx.lineTo(endX - 8 * big * Math.cos(vAngle + 0.4), endY - 8 * big * Math.sin(vAngle + 0.4));
       ctx.closePath();
       ctx.fill();
     }
     
-  }, [position, trail, launched, launchAngle, launchSpeed, velocity, wind, isPhone]);
+  }, [position, trail, lastTrail, launched, launchAngle, launchSpeed, velocity, wind, isPhone]);
   
   // Get physics values for display
   const phys = toPhysics(position.x, position.y);
+
+  if (isPhone) {
+    return (
+      <ProjectilePhone
+        canvas={<canvas ref={canvasRef} width={WIDTH * SHARP} height={HEIGHT * SHARP} />}
+        launched={launched} launch={launch} reset={reset}
+        angle={launchAngle} setAngle={setLaunchAngle} speed={launchSpeed} setSpeed={setLaunchSpeed}
+        wind={wind} setWind={setWind} damping={damping} setDamping={setDamping} phys={phys} velocity={velocity} compare={lastTrail.length > 1}
+        data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}
+      />
+    );
+  }
   
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">

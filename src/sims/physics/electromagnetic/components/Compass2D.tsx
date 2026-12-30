@@ -6,9 +6,10 @@ interface Compass2DProps {
   dipole: MagneticDipole2D;
   visible: boolean;
   size: number;
+  bold?: boolean; // a needle that can be read on a small screen
 }
 
-export function Compass2D({ position, dipole, visible, size }: Compass2DProps) {
+export function Compass2D({ position, dipole, visible, size, bold }: Compass2DProps) {
   if (!visible) return null;
 
   // Calculate magnetic field at compass position
@@ -30,7 +31,13 @@ export function Compass2D({ position, dipole, visible, size }: Compass2DProps) {
         strokeWidth={3}
       />
 
-      {/* Compass needle */}
+      {bold ? (
+        <g transform={`rotate(${(needleAngle * 180) / Math.PI})`}>
+          <path d={`M 0 ${-size * 0.32} L ${size * 0.88} 0 L 0 ${size * 0.32} Z`} fill="#dc2626" />
+          <path d={`M 0 ${-size * 0.32} L ${-size * 0.88} 0 L 0 ${size * 0.32} Z`} fill="#475569" />
+        </g>
+      ) : (
+      /* Compass needle */
       <g transform={`rotate(${(needleAngle * 180) / Math.PI})`}>
         {/* Needle body (thin line connecting both ends) */}
         <line
@@ -55,6 +62,7 @@ export function Compass2D({ position, dipole, visible, size }: Compass2DProps) {
           fill="hsl(0, 0%, 20%)"
         />
       </g>
+      )}
 
       {/* Center pin */}
       <circle cx={0} cy={0} r={size * 0.1} fill="hsl(0, 0%, 30%)" />

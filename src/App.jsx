@@ -17,7 +17,6 @@ import NeuralNetLego from './pages/sims/NeuralNetLego'
 import ElectromagneticGenerator from './pages/sims/ElectromagneticGenerator'
 import SequenceConvergence from './pages/sims/SequenceConvergence'
 import FeynmanConservation from './pages/sims/FeynmanConservation'
-import FeynmanStage from './pages/sims/FeynmanStage'
 import SimDemo from './pages/sims/SimDemo'
 import Wonyp from './pages/Wonyp'
 import DancerClaude from './pages/DancerClaude'
@@ -74,7 +73,6 @@ function App() {
         <Route path="/sims/electromagnetic-generator" element={<ElectromagneticGenerator />} />
         <Route path="/sims/sequence-convergence" element={<SequenceConvergence />} />
         <Route path="/sims/feynman-conservation" element={<FeynmanConservation />} />
-        <Route path="/sims/feynman-conservation/stage" element={<FeynmanStage />} />
         <Route path="/sims/:simId/demo" element={<SimDemo />} />
         <Route path="/wonyp" element={<Wonyp />} />
         <Route path="/dancer-claude" element={<DancerClaude />} />

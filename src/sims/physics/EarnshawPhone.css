@@ -1,0 +1,15 @@
+.ph-earnshaw { --ratio: .8333; --least: 13.75rem; --value: 2rem; --split: auto minmax(0, 1fr); }
+.ph .ew-main { flex: 1.7; }
+.ph-earnshaw canvas { touch-action: none; }
+.ew-state { display: flex; justify-content: space-between; gap: 0.5rem; white-space: nowrap; }
+.ew-state .at { color: #fde047; font-weight: 700; }
+.ew-why { line-height: 1.35; color: #cbd5e1; }
+.ph .in { color: #4ecdc4; }
+.ph .out { color: #ff6b6b; }
+.ph .try { color: #fde047; }
+.ph .why { color: #93c5fd; }
+
+@media (orientation: landscape) {
+  /* The drawing is 600 by 500 */
+  .ph-earnshaw .ph-view { width: min(55vw, (max(13.75rem, var(--stage)) - 2px) * 1.2); }
+}

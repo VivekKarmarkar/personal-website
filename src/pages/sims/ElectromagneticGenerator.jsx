@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import usePhone from '../../hooks/usePhone'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
-import PhoneSim, { SimNotice } from '../../components/PhoneSim'
+import PhoneSim, { PhoneNotice, SplitNotice } from '../../components/PhoneSim'
 import ElectromagneticGeneratorSim from '../../sims/physics/electromagnetic/ElectromagneticGeneratorSim'
 
 export default function ElectromagneticGenerator() {
+  const isPhone = usePhone() // there the bulb covers the whole range of the power, so it isn't proportional
   return (
     <Layout className="sim-layout">
       <div className="min-h-screen bg-dark-bg py-8 px-4">
@@ -19,6 +21,7 @@ export default function ElectromagneticGenerator() {
               Back to Simulations
             </Link>
             <DemoVideoButton simId="electromagnetic-generator" />
+            <PhoneNotice />
           </div>
 
           {/* Header */}
@@ -37,10 +40,10 @@ export default function ElectromagneticGenerator() {
             </p>
           </div>
 
-          <SimNotice />
+          <SplitNotice />
 
           {/* Simulation - breaks out of container for full width */}
-          <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
+          <div className="sim-wide w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
             <PhoneSim name="generator">
               <ElectromagneticGeneratorSim height="750px" />
             </PhoneSim>
@@ -78,7 +81,7 @@ export default function ElectromagneticGenerator() {
               <li>• <strong className="text-white">Magnetic Field Lines:</strong> Show the direction and relative strength of the magnetic field from the bar magnet</li>
               <li>• <strong className="text-white">Induced EMF:</strong> Varies sinusoidally as the magnet rotates, reaching maximum when flux change is greatest</li>
               <li>• <strong className="text-white">Electron Flow:</strong> Visualizes the induced current flowing through the coil windings</li>
-              <li>• <strong className="text-white">Light Bulb Brightness:</strong> Proportional to the power being generated (P = I²R)</li>
+              <li>• <strong className="text-white">Light Bulb Brightness:</strong>{` ${isPhone ? 'Grows with' : 'Proportional to'} the power being generated (P = I²R)`}</li>
             </ul>
           </div>
         </div>

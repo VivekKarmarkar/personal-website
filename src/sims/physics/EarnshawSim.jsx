@@ -1,16 +1,25 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { SimNotice } from '../../components/PhoneSim';
+import { PhoneNotice, SplitNotice } from '../../components/PhoneSim';
+import Layout from '../../components/Layout';
 import DemoVideoButton from '../../components/DemoVideoButton';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import nextFrame from '../../hooks/nextFrame';
+import EarnshawPhone from './EarnshawPhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 600;
 const HEIGHT = 500;
 const SHARP = window.matchMedia(PHONE_QUERY).matches ? Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))) : 1;
 
+// What the canvas shows: all of the drawing, or on a phone the part around the charges, larger
+const FULL = { x: 0, y: 0, width: WIDTH };
+const CLOSE = { x: 90, y: 45, width: 420 };
+
 const ElectrostaticEquilibrium = () => {
   const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
+  const shown = isPhone ? CLOSE : FULL;
+  const zoom = WIDTH / shown.width;
   const canvasRef = useRef(null);
   const [testChargePos, setTestChargePos] = useState({ x: 300, y: 250 });
   const [isDragging, setIsDragging] = useState(false);
@@ -162,6 +171,10 @@ const ElectrostaticEquilibrium = () => {
     return snapshot;
   };
 
+  // Release on a phone: the charge follows the field, slowly where it is weak. Where there is none, it gets a tiny push
+  // in any direction, so that it can't rest at the center, nor at the three other points without a field.
+  const pull = (magnitude) => Math.min(3, 14 * magnitude);
+
   // Animation loop using refs to avoid stale closure issues
   const animate = () => {
     if (!animatingRef.current) return;
@@ -169,9 +182,9 @@ const ElectrostaticEquilibrium = () => {
     const pos = posRef.current;
     const { Ex, Ey, magnitude } = calculateField(pos.x, pos.y);
     
-    if (magnitude > 0.1) {
+    if (isPhone ? pull(magnitude) > 0.05 : magnitude > 0.1) {
       // Positive charge moves IN DIRECTION of field (attracted to negative charges)
-      const speed = 3;
+      const speed = isPhone ? pull(magnitude) : 3;
       const newX = pos.x + (Ex / magnitude) * speed;
       const newY = pos.y + (Ey / magnitude) * speed;
       
@@ -191,16 +204,21 @@ const ElectrostaticEquilibrium = () => {
         posRef.current = { x: newX, y: newY };
         setTestChargePos({ x: newX, y: newY });
         
-        animationRef.current = requestAnimationFrame(animate);
+        nextFrame(animationRef, animate, isPhone);
       } else {
         // Hit boundary or charge
         animatingRef.current = false;
         setAnimating(false);
       }
+    } else if (isPhone) {
+      const angle = Math.random() * 2 * Math.PI;
+      posRef.current = { x: pos.x + Math.cos(angle), y: pos.y + Math.sin(angle) };
+      setTestChargePos(posRef.current);
+      nextFrame(animationRef, animate, isPhone);
     } else {
       // Field too weak (at equilibrium point) - add tiny perturbation
       posRef.current = { x: pos.x + (Math.random() - 0.5) * 2, y: pos.y + (Math.random() - 0.5) * 2 };
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     }
   };
 
@@ -219,7 +237,7 @@ const ElectrostaticEquilibrium = () => {
       posRef.current = { ...testChargePos };
       animatingRef.current = true;
       setAnimating(true);
-      animationRef.current = requestAnimationFrame(animate);
+      nextFrame(animationRef, animate, isPhone);
     }
   };
 
@@ -301,12 +319,16 @@ const ElectrostaticEquilibrium = () => {
     const ctx = canvas.getContext('2d');
     const width = WIDTH;
     const height = HEIGHT;
-    ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
+    ctx.setTransform(SHARP * zoom, 0, 0, SHARP * zoom, -shown.x * SHARP * zoom, -shown.y * SHARP * zoom);
     
     // Clear
     ctx.fillStyle = '#1a1a2e';
     ctx.fillRect(0, 0, width, height);
     
+    // On a phone, the ring's own arrows are the ones to read, so the others leave room for them
+    const hidden = (p) => isPhone && showGaussianSurface &&
+      Math.hypot(p.x - testChargePos.x, p.y - testChargePos.y) < gaussianRadius + 38;
+
     // Draw field lines with arrows showing direction and magnitude
     if (showFieldLines || showFieldVectors) {
       negativeCharges.forEach(charge => {
@@ -349,6 +371,7 @@ const ElectrostaticEquilibrium = () => {
             const arrowInterval = 10; // Every 10th point
             for (let j = 5; j < linePoints.length - 2; j += arrowInterval) {
               const p = linePoints[j];
+              if (hidden(p)) continue;
               const { Ex, Ey, magnitude } = p;
               
               // Arrow points TOWARD the negative charge (direction of E field)
@@ -421,7 +444,7 @@ const ElectrostaticEquilibrium = () => {
           negativeCharges.forEach(c => {
             if (Math.sqrt((point.x - c.x) ** 2 + (point.y - c.y) ** 2) < 40) tooClose = true;
           });
-          if (tooClose) return;
+          if (tooClose || hidden(point)) return;
           
           const { Ex, Ey, magnitude } = calculateField(point.x, point.y);
           if (magnitude < 0.1) return;
@@ -509,7 +532,7 @@ const ElectrostaticEquilibrium = () => {
       ctx.setLineDash([]);
       
       // Draw flux arrows on the Gaussian surface showing E·n component
-      const numVectors = 24;
+      const numVectors = isPhone ? 12 : 24;
       for (let i = 0; i < numVectors; i++) {
         const angle = (i / numVectors) * 2 * Math.PI;
         const px = testChargePos.x + gaussianRadius * Math.cos(angle);
@@ -524,15 +547,15 @@ const ElectrostaticEquilibrium = () => {
         // E·n is the flux density - positive = outward, negative = inward
         const EdotN = Ex * nx + Ey * ny;
         
-        if (Math.abs(EdotN) > 0.1) {
+        if (Math.abs(EdotN) > (isPhone ? 0.01 : 0.1)) {
           // Arrow length proportional to |E·n|
-          const arrowLen = Math.min(25, Math.abs(EdotN) * 3);
+          const arrowLen = isPhone ? Math.min(EdotN > 0 ? 34 : gaussianRadius - 10, 10 + 14 * Math.sqrt(Math.abs(EdotN))) : Math.min(25, Math.abs(EdotN) * 3);
           
           // Color: red for outward (positive flux), cyan for inward (negative flux)
           const isOutward = EdotN > 0;
           ctx.strokeStyle = isOutward ? '#ff6b6b' : '#4ecdc4';
           ctx.fillStyle = isOutward ? '#ff6b6b' : '#4ecdc4';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = isPhone ? 3 : 2;
           
           // Arrow points along normal direction (outward or inward based on flux sign)
           const arrowDir = isOutward ? 1 : -1;
@@ -548,7 +571,7 @@ const ElectrostaticEquilibrium = () => {
           ctx.stroke();
           
           // Draw arrowhead
-          const headSize = 5;
+          const headSize = isPhone ? 9 : 5;
           const headAngle = Math.atan2(endY - startY, endX - startX);
           ctx.beginPath();
           ctx.moveTo(endX, endY);
@@ -567,9 +590,26 @@ const ElectrostaticEquilibrium = () => {
       
       // Label
       ctx.fillStyle = 'yellow';
-      ctx.font = `${isPhone ? 20 : 12}px Arial`;
-      ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
-      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + (isPhone ? 13 : 5));
+      ctx.font = `${isPhone ? 16 : 12}px Arial`;
+      if (isPhone && trailPoints.length > 0) {
+        // While it runs there is no steady place for a label
+      } else if (isPhone) {
+        // Beyond the arrows, on the side that has room
+        const right = testChargePos.x < triangleCenter.x + 1.5;
+        ctx.textAlign = right ? 'left' : 'right';
+        const x = testChargePos.x + (right ? 1 : -1) * (gaussianRadius + 40);
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 5;
+        ctx.lineJoin = 'round';
+        [['Gaussian', -4], ['Surface', 14]].forEach(([word, down]) => {
+          ctx.strokeText(word, x, testChargePos.y + down);
+          ctx.fillText(word, x, testChargePos.y + down);
+        });
+        ctx.textAlign = 'left';
+      } else {
+        ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
+        ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + 5);
+      }
     }
     
     // Draw test charge (positive)
@@ -604,16 +644,22 @@ const ElectrostaticEquilibrium = () => {
     
     // Point P₀ label
     ctx.fillStyle = 'white';
-    ctx.font = `${isPhone ? 20 : 14}px Arial`;
-    ctx.fillText('P₀', testChargePos.x + (isPhone ? -38 : 15), testChargePos.y - 15);
+    ctx.font = `${isPhone ? 16 : 14}px Arial`;
+    if (isPhone) {
+      ctx.strokeStyle = '#1a1a2e';
+      ctx.lineWidth = 5;
+      ctx.lineJoin = 'round';
+      ctx.strokeText('P₀', testChargePos.x + 12, testChargePos.y - 12);
+    }
+    ctx.fillText('P₀', testChargePos.x + (isPhone ? 12 : 15), testChargePos.y - (isPhone ? 12 : 15));
     
   }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints, isPhone]);
 
   // Mouse handlers
   const handleMouseDown = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (WIDTH / rect.width);
-    const y = (e.clientY - rect.top) * (HEIGHT / rect.height);
+    const x = shown.x + (e.clientX - rect.left) * (shown.width / rect.width);
+    const y = shown.y + (e.clientY - rect.top) * (shown.width / rect.width);
     
     const dist = Math.sqrt((x - testChargePos.x) ** 2 + (y - testChargePos.y) ** 2);
     if (dist < 25) {
@@ -629,8 +675,8 @@ const ElectrostaticEquilibrium = () => {
   const handleMouseMove = (e) => {
     if (!isDragging) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = Math.max(50, Math.min(550, (e.clientX - rect.left) * (WIDTH / rect.width)));
-    const y = Math.max(50, Math.min(450, (e.clientY - rect.top) * (HEIGHT / rect.height)));
+    const x = Math.max(isPhone ? 115 : 50, Math.min(isPhone ? 485 : 550, shown.x + (e.clientX - rect.left) * (shown.width / rect.width)));
+    const y = Math.max(isPhone ? 70 : 50, Math.min(isPhone ? 370 : 450, shown.y + (e.clientY - rect.top) * (shown.width / rect.width)));
     setTestChargePos({ x, y });
     posRef.current = { x, y };
   };
@@ -655,6 +701,37 @@ const ElectrostaticEquilibrium = () => {
     (testChargePos.y - triangleCenter.y) ** 2
   ) < 15;
 
+  const landed = !animating && negativeCharges.some((c) => Math.hypot(testChargePos.x - c.x, testChargePos.y - c.y) < 24);
+
+  if (isPhone) {
+    return (
+      <Layout className="sim-layout">
+        <article>
+          <div className="sim-back">
+            <Link to="/interactive-sims" className="inline-flex items-center text-dark-muted">← Back to Simulations</Link>
+            <DemoVideoButton simId="earnshaw-theorem" />
+            <PhoneNotice />
+          </div>
+          <EarnshawPhone
+            canvas={(
+              <canvas
+                ref={canvasRef}
+                data-charge={`${(testChargePos.x - shown.x) / shown.width},${(testChargePos.y - shown.y) / (shown.width * HEIGHT / WIDTH)}`}
+                width={WIDTH * SHARP} height={HEIGHT * SHARP}
+                onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp}
+              />
+            )}
+            fell={landed && trailPoints.length > 0} animating={animating} toggle={toggleAnimation} center={moveToCenter}
+            magnitude={negativeCharges.some((c) => Math.hypot(testChargePos.x - c.x, testChargePos.y - c.y) <= 6) ? null : magnitude} isAtCenter={isAtCenter} landed={landed}
+            surface={showGaussianSurface} setSurface={setShowGaussianSurface} lines={showFieldLines} setLines={setShowFieldLines}
+            vectors={showFieldVectors} setVectors={setShowFieldVectors} radius={gaussianRadius} setRadius={setGaussianRadius}
+            data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}
+          />
+        </article>
+      </Layout>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">
       <div className="canvas-sim max-w-screen-xl mx-auto">
@@ -670,6 +747,7 @@ const ElectrostaticEquilibrium = () => {
             simId="earnshaw-theorem"
             className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-gray-300 hover:text-white text-sm transition-colors"
           />
+          <PhoneNotice />
         </div>
 
         {/* Title */}
@@ -698,7 +776,7 @@ const ElectrostaticEquilibrium = () => {
           </div>
         </div>
 
-        <SimNotice />
+        <SplitNotice />
 
         <div className="side-by-side grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Canvas */}

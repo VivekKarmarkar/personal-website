@@ -7,9 +7,10 @@ interface MagneticFieldLines2DProps {
   viewBox: { width: number; height: number };
   density: number;
   strength: number; // 0-1 range for controlling opacity/brightness
+  clear?: boolean; // for a small screen: real arrowheads, and fainter where the field is weaker
 }
 
-export function MagneticFieldLines2D({ dipole, visible, viewBox, density, strength }: MagneticFieldLines2DProps) {
+export function MagneticFieldLines2D({ dipole, visible, viewBox, density, strength, clear }: MagneticFieldLines2DProps) {
   if (!visible || strength === 0) return null;
 
   const arrows: JSX.Element[] = [];
@@ -42,6 +43,18 @@ export function MagneticFieldLines2D({ dipole, visible, viewBox, density, streng
 
       // Bright red color for visibility
       const color = 'red';
+
+      if (clear) {
+        const share = Math.max(0, 1 - Math.log(distanceFromDipole / 50) / Math.log(9)); // 1 at the magnet, 0 far away
+        const angle = (Math.atan2(fieldDirection.y, fieldDirection.x) * 180) / Math.PI;
+        arrows.push(
+          <path
+            key={`arrow-${x}-${y}`} transform={`translate(${x}, ${y}) rotate(${angle})`}
+            d="M -12 -1.5 H 3 V -7 L 14 0 L 3 7 V 1.5 H -12 Z" fill="#ff5a5a" opacity={strength * (0.25 + 0.75 * share)}
+          />
+        );
+        continue;
+      }
 
       arrows.push(
         <g key={`arrow-${x}-${y}`}>

@@ -23,82 +23,45 @@
 .phone-notice, .split-notice { display: none; }
 
 /* Everything up to "Laptops" is for phones only. usePhone.js has the same condition.
-   The rule: the simulation is on the first screen, with its controls beside it or right below it. */
+   The simulations' own phone versions are in their *Phone files; here is what is around them. */
 @media (pointer: coarse) and (max-width: 1023px) {
   .fullscreen-notice { display: none !important; }
   .landscape-notice .rn-rotate { margin-bottom: 0.75rem; padding: 0.5rem; }
   .landscape-notice strong { white-space: nowrap; }
-  .phone-notice {
-    display: block; margin-bottom: 0.75rem; padding: 0.375rem 0.5rem; border-radius: 0.5rem;
-    font-size: 0.875rem; line-height: 1.25rem; text-align: center;
-    background-color: #f9731620; color: #f97316; border: 1px solid #f9731640;
-  }
-  .sim-title h1 { font-size: 1.25rem; }
 
-  /* The site's header takes one line. "Explore my work" is left out: "Back to Simulations" is at the top */
-  .sim-layout { display: flex; flex-direction: column; }
-  .sim-layout > header { padding: 0.5rem 1rem; }
-  .sim-layout > header a { gap: 0.625rem; }
+  /* The first screen is the bar and the simulation. The bar has the site's logo, the way back, Demo Video, the
+     theme button and the message; "Explore my work" is left out. --stage is the height left for the simulation. */
+  .sim-layout { position: relative; --stage: calc(100vh - 6.25rem); --stage: calc(100svh - 6.25rem); }
+  .sim-layout > header { position: absolute; top: 0.375rem; left: 0.5rem; width: auto; padding: 0; z-index: 1; }
   .sim-layout > header a > div:first-child { width: 2rem; height: 2rem; }
   .sim-layout > header a > div:first-child span { font-size: 0.8125rem; }
-  .sim-layout > header h1 { font-size: 1.125rem; }
-  .sim-layout > header p { display: none; }
-  .sim-layout > section { display: none; }
-  .sim-layout > button { position: absolute; top: 0.375rem; right: 0.75rem; width: 2.25rem; height: 2.25rem; font-size: 1rem; }
-  .sim-layout > article, .sim-layout > div { min-height: 0; padding-block: 0.25rem 1rem; }
+  .sim-layout > header a > div:last-child, .sim-layout > section { display: none; }
+  .sim-layout > button { position: absolute; top: 0.375rem; right: 0.5rem; width: 2rem; height: 2rem; font-size: 0.875rem; }
+  .sim-layout > article, .sim-layout > div { min-height: 0; padding: 0 0.5rem 1rem; }
+  .sim-back { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0 0.375rem; min-height: 2.75rem; margin: 0; padding: 0 2.5rem; }
+  .sim-back > a { font-size: 0.75rem; gap: 0.25rem; white-space: nowrap; min-height: 2.5rem; margin: 0; padding-block: 0; }
+  .sim-back > a:nth-child(2) { min-height: 2rem; padding-inline: 0.5rem; }
+  .phone-notice {
+    display: block; grid-column: 1 / -1; margin: 0 -2.5rem 0.5rem; padding: 0.25rem 0.5rem; border-radius: 0.5rem;
+    font-size: 0.75rem; line-height: 1.125rem; text-align: center; color: #f97316; background: #f9731620; border: 1px solid #f9731640;
+  }
 
   /* What is written about the simulation comes after it */
   .sim-flow { display: flex; flex-direction: column; }
+  .sim-wide { width: 100%; margin-left: 0; }
   .sim-flow > .sim-about { order: 2; margin: 1rem 0 0; }
   .sim-flow > h1.sim-about, .sim-flow > .sim-about h1 { font-size: 1.5rem; }
-  .sim-back { margin-bottom: 0.75rem; min-height: 2rem; column-gap: 0.75rem; }
 
-  /* A finger needs more room than a mouse */
-  [class*="phone-sim-"] input[type="range"] {
-    box-sizing: content-box; padding-block: 0.75rem !important; margin-block: -0.5rem; background-clip: content-box !important;
-  }
-  .canvas-sim label { font-size: 0.875rem; }
-  .canvas-sim input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
-  .sim-panels { display: flex; flex-direction: column; gap: 0.75rem; }
-  .sim-panels > * { margin: 0; }
-  .sim-panels > .sim-first { order: -1; }
-  .phone-sim-projectile > div, .phone-sim-earnshaw > div { min-height: 0; padding: 0.75rem; }
-  .phone-sim-projectile > div { border-radius: 0.75rem; }
-  .sim-canvas { padding: 0.375rem; }
+  /* Feynman's text pages. The rooms are in FeynmanHouse. */
+  .feynman-page > div:not(.ph) { height: auto !important; border-radius: 0.75rem; }
+  .feynman-page > div:not(.ph) > div:not(.fullscreen-notice) { padding: 1rem 0.75rem !important; }
+  .feynman-page h1 { font-size: 1.25rem !important; line-height: 1.3; }
+  .feynman-page h2 { font-size: 1.75rem !important; }
 
   /* The demo video pages, in the text size of the benchmark pages */
   .demo-page.prose-medium { font-size: 17px; line-height: 1.7; }
   .demo-page.prose-medium h1 { font-size: 1.875rem; margin-bottom: 0.75rem; }
   .demo-page.prose-medium h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
-
-  /* Neural Net Lego: the drawing fits its panel (viewBox in the simulation), the code scrolls in its own */
-  .lego { height: auto !important; }
-  .lego-body { min-height: 0; }
-  .lego-net { flex: none; }
-  .lego-net svg { display: block; width: 100%; height: auto; }
-  .lego-legend, .lego-legend > div { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
-  .lego-build > :nth-child(2) { gap: 0.5rem; }
-  .lego-build > :nth-child(2) > :first-child { white-space: nowrap; }
-  .lego-build > :nth-child(2) > input { min-width: 4rem; }
-  .lego-build > :nth-child(2) > :last-child { padding-left: 0.5rem; }
-
-  /* Electromagnetic Generator */
-  .emg { height: auto !important; }
-  .emg-body { height: auto; }
-  .emg-info { display: none; }
-  .emg-hint { position: static; padding: 0.5rem 0.75rem; background: none; }
-  .emg-scene > div:first-child { height: auto; }
-  .emg-scene svg { height: auto; aspect-ratio: 590 / 430; }
-
-  /* Sequence Convergence: the plot, then what changes it, then the words */
-  .seq { display: flex; flex-direction: column; gap: 0.75rem; }
-  .seq-head, .seq-body, .seq-row { display: contents; }
-  .seq-head > * { order: 5; margin: 0; }
-  .seq-choose { order: 1; }
-  .seq-canvas { flex: none; padding: 0.75rem; }
-  .seq-controls { order: 2; }
-  .seq-side { order: 3; }
-  .seq-plot canvas { min-height: 0 !important; }
 }
 
 @media (pointer: coarse) and (max-width: 1023px) and (orientation: portrait) {
@@ -108,77 +71,16 @@
   .sims-list > aside > div { display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; margin: 0; }
   .sims-list > aside label { gap: 0.375rem; margin: 0; font-size: 0.875rem; line-height: 1.3; }
   .sims-list > aside input { flex: none; }
-
-  .lego-body { flex-direction: column; }
-  .lego-build, .lego-code { width: 100% !important; }
-  .lego-build { border-right: 0; }
-  .lego-code > .overflow-auto { max-height: 60vh; }
-
-  .emg-body { flex-direction: column-reverse; }
-  .emg-panel, .emg-panel > div { width: 100%; }
-
-  /* The panel stands below the sphere, not on it */
-  .matrix-stage { height: auto; overflow: visible; }
-  .matrix-view { position: relative; inset: auto; height: min(92vw, 55vh); border-radius: 0.75rem; overflow: hidden; }
-  .matrix-panel { position: static; width: 100%; margin-top: 0.75rem; }
-
-  .seq-plot { height: min(340px, 45vh); }
-  .seq-formula { font-size: 1.125rem; }
 }
 
-/* On its side a phone is very low. The picture is as high as the screen and stays there, and the rest scrolls
-   beside it. --screen is what is left below the header's line and the message, with the browser's own bar showing. */
+/* On its side a phone is very low: everything above the simulation takes one line */
 @media (pointer: coarse) and (max-width: 1023px) and (orientation: landscape) {
-  .sim-layout { --screen: calc(100vh - 5.75rem); --screen: calc(100svh - 5.75rem); position: relative; }
+  .sim-layout { --stage: calc(100vh - 3.25rem); --stage: calc(100svh - 3.25rem); }
 
-  /* Header, the way back, Demo Video and the theme button share one line */
-  .sim-layout > header { position: absolute; top: 0; left: 0; }
-  .sim-layout > header > div { max-width: none; }
-  .sim-back { justify-content: flex-end; margin: 0 3rem 0.5rem auto; }
-  .sim-layout > div > a.sim-back { display: flex; width: max-content; }
-
-  .canvas-sim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: start; }
-  .canvas-sim > .side-by-side { display: contents; }
-  .canvas-sim > * { grid-column: 2; }
-  .canvas-sim .sim-canvas { grid-area: 1 / 1 / span 5; position: sticky; top: 0.5rem; }
-  .canvas-sim > :last-child:not(.side-by-side) { grid-column: 1 / -1; }
-  .canvas-sim .phone-notice { margin: 0; }
-  .canvas-sim .sim-back { margin: 0; justify-content: flex-start; }
-  .sim-canvas canvas { width: auto; max-width: 54vw; max-height: calc(100vh - 2.5rem); max-height: calc(100svh - 2.5rem); }
-  .phone-sim-projectile .sim-canvas canvas { max-height: calc(var(--screen) - 2.25rem); }
-  .sim-canvas p { display: none; }
-  .sim-title { position: sticky; top: 0; z-index: 2; margin: 0; padding: 0.375rem 0; background: #0f172a; }
-  .sim-title h1 { font-size: 1rem; }
-  .sim-title p { display: none; }
-
-  .lego, .emg { overflow: visible; }
-
-  .lego-build { width: 58% !important; }
-  .lego-code { width: 42% !important; align-self: flex-start; position: sticky; top: 0.5rem; }
-  .lego-code > .overflow-auto { max-height: calc(100vh - 11rem); max-height: calc(100svh - 11rem); }
-  .lego-build { flex-flow: row wrap; align-content: flex-start; }
-  .lego-build > div { flex: 1 1 100%; }
-  .lego-build > :first-child { flex: 0 0 auto; padding: 0.5rem; }
-  .lego-build > :first-child > :first-child { display: none; }
-  .lego-build > :nth-child(2) { flex: 1 1 0; min-width: 17rem; padding-inline: 0.75rem; gap: 0.5rem; }
-  .lego-net svg { max-height: calc(100vh - 1rem); max-height: calc(100svh - 1rem); }
-
-  .emg-body { align-items: flex-start; }
-  .emg-panel { width: 38%; padding: 0.5rem; }
-  .emg-panel > div { width: 100%; }
-  .emg-scene { position: sticky; top: 0.5rem; }
-  .emg-scene svg { max-height: var(--screen); }
-
-  /* The panel stands beside the sphere, not on it */
-  .matrix-stage { display: flex; gap: 0.75rem; height: var(--screen); overflow: visible; }
-  .matrix-view { position: relative; inset: auto; order: 1; flex: 1; min-width: 0; border-radius: 0.75rem; overflow: hidden; }
-  .matrix-panel { position: static; flex: none; max-height: 100%; overflow-y: auto; }
-
-  .seq { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
-  .seq-canvas { grid-area: 1 / 1 / span 3; position: sticky; top: 0.5rem; }
-  .seq-choose, .seq-controls, .seq-side { grid-column: 2; }
-  .seq-head > :not(.seq-choose) { grid-column: 1 / -1; }
-  .seq-plot { height: calc(var(--screen) - 5rem); }
+  /* The message stands between the way back and Demo Video */
+  .sim-back { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .phone-notice { grid-area: 1 / 2; margin: 0; padding: 0.125rem 0.375rem; font-size: 0.6875rem; line-height: 0.9375rem; }
+  .sim-back > a:nth-of-type(2) { grid-area: 1 / 3; }
 }
 
 /* Laptops. In a full window the simulations look as in their demo films (project files, sim-demos), so nothing
@@ -220,9 +122,3 @@
 @media (pointer: fine) {
   .feynman-rooms { min-height: 900px; }
 }
-
-/* Feynman's blocks on a phone, inside the frame of FeynmanPhone. The text pages are as high as their text. */
-.feynman-stage .fullscreen-notice { display: none !important; }
-.feynman-stage:not(.playing) .phone-sim-feynman > div { height: auto !important; }
-.feynman-stage:not(.playing) .phone-sim-feynman > div > div { padding: 1.5rem 1rem !important; }
-.feynman-stage:not(.playing) h1 { font-size: 28px !important; line-height: 1.3; }

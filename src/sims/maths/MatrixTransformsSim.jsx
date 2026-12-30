@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import usePhone from '../../hooks/usePhone'
+import MatrixPhone from './MatrixPhone'
 
 // Generate unit sphere points
 function generateSphere(n = 2000) {
@@ -42,6 +44,9 @@ function transform(m, p) {
 }
 
 export default function MatrixTransformsSim() {
+  const isPhone = usePhone()
+  // The ball is red and blue by z, so turning it around z shows least. A phone starts with y.
+  const firstAxis = isPhone ? 'y' : 'z'
   const containerRef = useRef(null)
   const sceneRef = useRef(null)
   const rendererRef = useRef(null)
@@ -50,10 +55,11 @@ export default function MatrixTransformsSim() {
   const ghostRef = useRef(null)
   const originalPoints = useRef([])
   const frameId = useRef(null)
+  const stepBack = useRef(null)
 
   // State
   const [mode, setMode] = useState('identity')
-  const [axis, setAxis] = useState('z')
+  const [axis, setAxis] = useState(firstAxis)
   const [angle, setAngle] = useState(45)
   const [uniformScale, setUniformScale] = useState(1)
   const [scaleX, setScaleX] = useState(1)
@@ -96,7 +102,7 @@ export default function MatrixTransformsSim() {
     const createAxis = (color, rotation) => {
       const geo = new THREE.CylinderGeometry(axisRadius, axisRadius, axisLength, 8)
       geo.translate(0, axisLength / 2, 0) // Move so it starts at origin
-      const mat = new THREE.MeshBasicMaterial({ color })
+      const mat = new THREE.MeshBasicMaterial({ color, fog: false })
       const mesh = new THREE.Mesh(geo, mat)
       mesh.rotation.set(...rotation)
       return mesh
@@ -115,10 +121,11 @@ export default function MatrixTransformsSim() {
       ctx.fillText(text, 32, 32)
 
       const texture = new THREE.CanvasTexture(canvas)
-      const spriteMat = new THREE.SpriteMaterial({ map: texture })
+      const spriteMat = new THREE.SpriteMaterial({ map: texture, fog: false, depthTest: !isPhone })
       const sprite = new THREE.Sprite(spriteMat)
       sprite.position.set(...position)
       sprite.scale.set(0.4, 0.4, 1)
+      if (isPhone) sprite.renderOrder = 1
       return sprite
     }
 
@@ -158,6 +165,10 @@ export default function MatrixTransformsSim() {
       } else {
         colors[i*3] = 0.2; colors[i*3+1] = 0.2; colors[i*3+2] = 1
       }
+      // A phone adds a yellow patch, so that a turn around any axis can be followed
+      if (isPhone && (p.x + p.y + p.z) / Math.sqrt(3) > 0.9) {
+        colors[i*3] = 1; colors[i*3+1] = 0.9; colors[i*3+2] = 0.1
+      }
     })
 
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -172,7 +183,7 @@ export default function MatrixTransformsSim() {
     let dragging = false
     let prevX = 0, prevY = 0
     let theta = Math.PI / 4, phi = Math.PI / 3
-    const radius = 4
+    let radius = isPhone ? 4.7 : 4
 
     const updateCamera = () => {
       camera.position.x = radius * Math.sin(phi) * Math.cos(theta)
@@ -181,6 +192,18 @@ export default function MatrixTransformsSim() {
       camera.lookAt(0, 0, 0)
     }
     updateCamera()
+    // On a phone the camera stands where the axes' names fit, and for the scales where the largest ball fits.
+    // It doesn't move with the slider, so that a ball that grows is seen to grow.
+    let scales = false
+    const stand = () => {
+      const { aspect } = camera
+      const half = 0.55 * Math.min(1, aspect)
+      radius = scales ? 3 * Math.sqrt(1 + 1 / half ** 2) : Math.max(4.7, 1.35 + 3.05 / aspect)
+      // Dots at the back are dimmer, so that front and back can be told apart
+      scene.fog = scales ? new THREE.Fog(0x1a1a2e, radius - 1.5, radius + 6) : new THREE.Fog(0x1a1a2e, radius - 0.6, radius + 1.8)
+      updateCamera()
+    }
+    stepBack.current = (isScale) => { scales = isScale; stand() }
 
     const onDown = (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY }
     const onUp = () => { dragging = false }
@@ -209,6 +232,7 @@ export default function MatrixTransformsSim() {
       const w = container.clientWidth, h = container.clientHeight
       camera.aspect = w / h
       camera.updateProjectionMatrix()
+      if (isPhone) stand()
       renderer.setSize(w, h)
     }
     const observer = new ResizeObserver(onResize)
@@ -224,7 +248,7 @@ export default function MatrixTransformsSim() {
       container.removeChild(renderer.domElement)
       renderer.dispose()
     }
-  }, [])
+  }, [isPhone])
 
   // Update points when matrix changes
   useEffect(() => {
@@ -270,14 +294,25 @@ export default function MatrixTransformsSim() {
       default: m = identity()
     }
     setMatrix(m)
-  }, [mode, axis, angle, uniformScale, scaleX, scaleY, scaleZ])
+    if (isPhone) stepBack.current?.(mode === 'uniform' || mode === 'nonuniform')
+  }, [isPhone, mode, axis, angle, uniformScale, scaleX, scaleY, scaleZ])
 
   const reset = () => {
     setMode('identity')
-    setAxis('z')
+    setAxis(firstAxis)
     setAngle(45)
     setUniformScale(1)
     setScaleX(1); setScaleY(1); setScaleZ(1)
+  }
+
+  if (isPhone) {
+    return (
+      <MatrixPhone
+        viewRef={containerRef} matrix={matrix} mode={mode} setMode={setMode} axis={axis} setAxis={setAxis}
+        angle={angle} setAngle={setAngle} uniformScale={uniformScale} setUniformScale={setUniformScale}
+        scales={[[scaleX, setScaleX], [scaleY, setScaleY], [scaleZ, setScaleZ]]} reset={reset}
+      />
+    )
   }
 
   return (

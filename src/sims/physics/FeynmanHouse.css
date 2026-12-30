@@ -1,0 +1,150 @@
+.fh {
+  --block: 2.125rem;
+  position: relative; display: grid; height: max(28rem, var(--stage, 35rem)); overflow: hidden;
+  grid-template: "account" auto "doors" auto "room" minmax(0, 1fr) "message" auto "tools" auto / 100%;
+  gap: 0.375rem; padding: 0.375rem; background: #111827; border: 1px solid #374151; border-radius: 0.75rem;
+  user-select: none; -webkit-user-select: none;
+}
+.fh-account { grid-area: account; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; }
+.ph .fh-account button { display: grid; align-content: center; min-height: 2.75rem; padding: 0; line-height: 1.2; background: #1f2937; border: 1px solid #3b82f6; }
+.ph .fh-account button.found { border: 1px dashed #a78bfa; }
+.ph .fh-account button.won { border: 1px solid #22c55e; background: #14532d; }
+.fh-account small { font-size: 0.6875rem; font-weight: 500; color: #9ca3af; }
+.fh-account b { font: 700 1rem ui-monospace, Menlo, Consolas, monospace; }
+
+.fh-account small i, .fh-who i { font-style: normal; white-space: pre; }
+.fh-doors { grid-area: doors; }
+.fh-message { grid-area: message; min-height: 2.25rem; display: grid; align-content: center; text-align: center; font-size: 0.8125rem; line-height: 1.3; color: #fde68a; }
+.fh-tools { grid-area: tools; display: flex; gap: 0.375rem; }
+.fh-tools .ph-violet { flex: 1; }
+
+.fh-room { grid-area: room; position: relative; border-radius: 0.5rem; overflow: hidden; color: #1f2937; }
+.fh-room.living { background: #fef3c7 repeating-linear-gradient(90deg, #fde68a 0 1px, transparent 1px 30px); }
+.fh-room.bath { background: #e0f2fe repeating-linear-gradient(90deg, #bae6fd 0 1px, transparent 1px 30px); }
+.fh-room.closed { background: #1f2937 repeating-linear-gradient(90deg, #374151 0 1px, transparent 1px 30px); }
+.ph .fh-open { position: absolute; inset: 0; margin: auto; width: 12rem; height: 6rem; display: grid; place-content: center; gap: 0.5rem; font-size: 1rem; background: #92400e; }
+.fh-open span { font-size: 0.8125rem; font-weight: 500; color: #fde68a; }
+
+.fh-block {
+  position: absolute; width: var(--block); height: var(--block); display: grid; place-content: center; z-index: 2;
+  border-radius: 0.375rem; border: 2px solid #dc2626; background: #f87171; color: #fff; font-weight: 700; touch-action: none;
+  box-shadow: 0 1px 3px #0006;
+}
+/* A playground has up to 28 on this floor. The size stays, so that they never grow into each other */
+.fh.many, .fh.packed { --block: 1.4375rem; }
+.fh-block::after { content: ''; position: absolute; inset: -0.25rem; }
+[data-held] { filter: brightness(1.1) drop-shadow(0 6px 6px #0007); z-index: 20 !important; }
+.ph .fh-small { width: var(--small); height: var(--small); min-height: 0; padding: 0; border-radius: 0.25rem; border: 2px solid #dc2626; background: #f87171; font-size: min(0.75rem, calc(var(--small) * 0.55)); line-height: 1; }
+.fh-fit { flex: 1; width: 100%; min-height: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; --small: 1.5rem; }
+
+/* The furniture stands along the walls, and the floor between it belongs to the blocks */
+.fh-floor { position: absolute; }
+.living .fh-floor { left: 2%; right: 27%; top: 31%; bottom: 33%; }
+/* Above the ruler, also when that stands in the tub */
+.bath .fh-floor { left: 2%; right: 2%; top: 0.125rem; height: 3.125rem; }
+/* The floor lets a tap through to what is under it; only its blocks are taken */
+.fh-floor { pointer-events: none; }
+.fh-floor > * { pointer-events: auto; }
+
+.fh-box { position: absolute; left: 2%; top: 2%; width: 6.75rem; height: 28%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.5rem; border: 3px solid #451a03; background: #92400e; color: #fff; font-weight: 700; font-size: 0.8125rem; line-height: 1.2; touch-action: none; z-index: 3; }
+.fh-box em { font-style: normal; font-size: 1.625rem; line-height: 1.1; }
+.fh-inside { align-self: stretch; min-width: 0; }
+.fh-box.open { flex-direction: row; width: 57%; gap: 0.375rem; padding: 0.125rem; background: #d97706; }
+.ph .fh-close { align-self: stretch; min-height: 1.75rem; padding: 0 0.625rem; background: #451a03; touch-action: none; }
+.fh-box.weighed { left: auto; right: calc(1% + 0.125rem); top: auto; bottom: calc(2% + 2.5rem); width: 5.25rem; height: 4.5rem; flex-direction: column; }
+
+.fh-garden { position: absolute; right: 0; top: 0; width: 38%; height: 29%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 3px; border: solid #78716c; border-width: 0 0 4px 4px; background: #374151; color: #fff; font-weight: 600; font-size: 0.75rem; overflow: hidden; }
+.fh-garden.open { background: #15803d; border-color: #93c5fd; }
+.fh-garden > span { width: 100%; text-align: center; }
+
+.fh-rug { position: absolute; left: 2%; bottom: 2%; width: 41%; height: 28%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px; border-radius: 0.5rem; background: #1d4ed8; border: 3px double #93c5fd; color: #fff; font-weight: 600; font-size: 0.75rem; overflow: hidden; }
+.fh-rug > span { width: 100%; text-align: center; }
+.fh-garden.open > span, .fh-rug.folded > span { padding-block: 0.25rem; margin-top: -3px; }
+.fh-rug.folded { background: #fde68a; border: 2px dashed #1d4ed8; color: #1e3a8a; }
+.fh-bulges i { width: min(1rem, var(--small)); height: min(1rem, var(--small)); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #60a5fa, #1e40af); }
+
+.fh-scale { position: absolute; right: 1%; bottom: 2%; width: 5.5rem; display: grid; text-align: center; border: 2px solid #22c55e; border-radius: 0.5rem; background: #111827; color: #fff; font-size: 0.6875rem; overflow: hidden; }
+.fh-scale b, .fh-ruler b { font: 700 1.0625rem ui-monospace, Menlo, Consolas, monospace; color: #4ade80; }
+.fh-pad { position: relative; height: 4.75rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; background: #9ca3af; color: #374151; font-weight: 700; }
+.fh-pad .fh-block { position: static; width: 2.125rem; height: 2.125rem; }
+.ph .fh-scale button, .ph .fh-saveruler { min-height: 2.25rem; background: #16a34a; }
+.ph .fh-scale button { border-radius: 0; }
+.ph .fh-scale button:disabled, .ph .fh-saveruler:disabled { background: #4b5563; opacity: 1; color: #d1d5db; }
+
+.fh-way { position: absolute; left: 45%; right: calc(1% + 6rem); bottom: 2%; height: 28%; display: grid; place-content: center; text-align: center; border-radius: 0.5rem; background: #78350f; color: #fde68a; font-weight: 700; font-size: 0.75rem; line-height: 1.3; }
+
+.fh-tub { position: absolute; left: 3%; right: 31%; top: 5.5rem; bottom: 3rem; border: 5px solid #cbd5e1; border-top-width: 2px; border-radius: 0.25rem 0.25rem 1.5rem 1.5rem; background: #f8fafc; overflow: hidden; }
+.fh-water { position: absolute; inset: auto 0 0; background: #60a5fa; transition: height 0.4s; }
+.fh-tub > span { position: absolute; left: 0.5rem; bottom: 45%; font-weight: 700; color: #1e3a8a; }
+.ph .fh-who { position: absolute; left: 0.375rem; bottom: 0.375rem; min-height: 2rem; padding: 0 0.5rem; font-size: 0.75rem; background: #fff; color: #9d174d; }
+.fh-ruler { position: absolute; right: 2%; top: calc(5.5rem - 2.125rem); bottom: 3rem; width: 4rem; display: flex; flex-direction: column; text-align: center; font-size: 0.6875rem; border: 2px solid #ca8a04; border-radius: 0.375rem; background: #111827; color: #fff; touch-action: none; z-index: 4; }
+/* In the tub its marks stand on the bottom of the tub, so that the water ends at its height */
+.fh-ruler.in { right: calc(31% + 0.5rem); }
+.fh-ruler p { height: 2.125rem; line-height: 1; padding-top: 0.125rem; }
+.fh-ruler p b { display: block; }
+.fh-inches { flex: 1; position: relative; background: #fef9c3; }
+.fh-inches > div { position: absolute; inset: auto 0 0; background: #86efac; }
+.fh-inches i { position: absolute; right: 0; width: 0.75rem; height: 0; border-top: 1px solid #6b7280; }
+.fh-inches i.full { width: 1.5rem; border-top: 2px solid #111827; font: 700 0.6875rem/0 ui-monospace, monospace; color: #111827; text-indent: -2.5rem; }
+.ph .fh-saveruler { position: absolute; right: 2%; bottom: 0.375rem; width: 7.25rem; z-index: 5; }
+.bath .fh-way { left: 3%; right: calc(2% + 7.75rem); bottom: 0.375rem; height: 2.25rem; }
+
+.fh-calculator { position: absolute; inset: 3.375rem 0 0; z-index: 30; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.375rem; padding: 0.5rem; background: #1f2937; border-top: 3px solid #7c3aed; }
+.ph .fh-display .out { color: #fca5a5; font-family: inherit; }
+.fh-sum { display: grid; gap: 0.375rem; align-content: start; }
+.fh-display { padding: 0.25rem 0.5rem; border-radius: 0.5rem; background: #030712; min-height: 3.375rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.fh-display p { color: #d1d5db; min-height: 1.25rem; overflow-wrap: anywhere; }
+.fh-display > div { display: flex; align-items: center; gap: 0.5rem; min-height: 1.875rem; }
+.fh-display > div p { flex: 1; min-height: 0; font-size: 0.75rem; line-height: 1.2; }
+.fh-display b { white-space: nowrap; font-size: 1.25rem; line-height: 1.2; color: #4ade80; }
+.fh-signs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; }
+.ph .fh-signs button { padding: 0; font-size: 1.125rem; background: #6d28d9; }
+.ph .fh-signs .ph-stop { background: #dc2626; }
+.fh-log { overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; align-content: start; }
+.fh-log > p, .fh-log > small, .fh-log > form, .fh-log > .ph-row { grid-column: 1 / -1; }
+.fh-log > p { font-size: 0.75rem; color: #9ca3af; }
+.ph .fh-measure { display: grid; align-content: center; padding: 0.125rem 0.375rem; line-height: 1.25; font-size: 0.75rem; font-weight: 500; white-space: normal; background: #374151; }
+.fh-measure i, .fh-account b i { font: 600 0.6875rem system-ui, sans-serif; color: #fbbf24; }
+.fh-measure b { color: #4ade80; font-family: ui-monospace, monospace; }
+.fh-log form { display: flex; gap: 0.25rem; }
+.fh-log input, .fh-log form select { min-width: 0; width: 100%; height: 2.375rem; padding: 0 0.375rem; font-size: 16px; border-radius: 0.375rem; background: #030712; color: #fff; }
+.fh-log form input:nth-child(2) { width: 60%; }
+
+@media (orientation: portrait) and (min-height: 680px) { .fh { --block: 2.5rem; } .fh.many { --block: 2.125rem; } }
+
+@media (orientation: landscape) {
+  .fh {
+    --block: 2rem; height: max(14rem, var(--stage, 20rem)); padding: 0.25rem; gap: 0.25rem 0.375rem;
+    grid-template: "room account" auto "room doors" auto "room message" minmax(0, 1fr) "room tools" auto / minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+  .fh-account small { font-size: 0.625rem; }
+  .fh-account .found:last-child small { font-size: 0.5625rem; }
+  .fh-account b { font-size: 0.8125rem; letter-spacing: -0.04em; }
+  .fh-message { min-height: 0; }
+  .fh-tools { flex-wrap: wrap; }
+  .fh-tools .ph-violet { flex: 1 0 100%; }
+  .ph .fh-tools .ph-fit { flex: 1; min-height: 2.125rem; }
+  .living .fh-floor { left: 7.25rem; right: 6.25rem; top: 2%; bottom: 32%; }
+  .fh-box { width: 6.5rem; height: 32%; }
+  .fh-box.open { flex-direction: column; width: 6.5rem; }
+  .fh-box.weighed { width: 5.25rem; height: 4rem; bottom: calc(2% + 2.25rem); }
+  .fh-garden { width: 6rem; height: 37%; }
+  .fh-rug { width: 6.5rem; height: 58%; }
+  .fh-way { left: 7.25rem; right: 6.25rem; }
+  .fh-pad { height: 4rem; }
+  .fh-pad .fh-block { width: 1.875rem; height: 1.875rem; }
+  .fh-tub { left: 8.25rem; right: 4.5rem; top: 2.125rem; bottom: 0.5rem; }
+  .bath .fh-floor { left: 0.375rem; width: 7.5rem; right: auto; height: auto; bottom: 3.25rem; }
+  .fh-ruler { top: 0; bottom: 3rem; right: 0.375rem; width: 3.375rem; }
+  .fh-ruler.in { right: 5rem; bottom: 0.5rem; }
+  .ph .fh-saveruler { right: 0.25rem; width: 3.875rem; font-size: 0.75rem; padding: 0; }
+  .bath .fh-way { left: 0.375rem; right: auto; width: 7.5rem; bottom: 0.375rem; height: 2.5rem; }
+  .fh-sum { overflow-y: auto; }
+  .fh-calculator { inset: 0; grid-template: minmax(0, 1fr) / minmax(0, 1.3fr) minmax(0, 1fr); padding-bottom: 0.25rem; border-top: 0; border-left: 3px solid #7c3aed; }
+  .fh-display { min-height: 3rem; }
+  .fh-log { grid-template-columns: 1fr; }
+}
+
+@media (orientation: landscape) and (max-width: 760px) {
+  .fh-account small i, .fh-who i { display: none; }
+}

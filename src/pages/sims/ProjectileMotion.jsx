@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import DemoVideoButton from '../../components/DemoVideoButton'
-import PhoneSim, { SimNotice } from '../../components/PhoneSim'
+import PhoneSim, { PhoneNotice, SplitNotice } from '../../components/PhoneSim'
 import ProjectileMotionSim from '../../sims/physics/ProjectileMotionSim'
 
 export default function ProjectileMotion() {
@@ -22,10 +22,11 @@ export default function ProjectileMotion() {
               Back to Simulations
             </Link>
             <DemoVideoButton simId="projectile-motion" />
+            <PhoneNotice />
           </div>
 
           {/* Simulation */}
-          <SimNotice />
+          <SplitNotice />
           <PhoneSim name="projectile">
             <ProjectileMotionSim />
           </PhoneSim>
