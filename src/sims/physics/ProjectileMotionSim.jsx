@@ -21,6 +21,7 @@ const ProjectileMotion = () => {
   const [position, setPosition] = useState({ x: launchX, y: groundY });
   const [velocity, setVelocity] = useState({ vx: 0, vy: 0 });
   const [trail, setTrail] = useState([]);
+  const [lastTrail, setLastTrail] = useState([]); // shown on phones, to compare two launches
   
   // Controls
   const [launchAngle, setLaunchAngle] = useState(45);
@@ -153,8 +154,13 @@ const ProjectileMotion = () => {
     animationRef.current = requestAnimationFrame(simulate);
   };
   
+  const keepTrail = () => {
+    if (trailRef.current.length > 1) setLastTrail(trailRef.current);
+  };
+
   // Launch projectile
   const launch = () => {
+    keepTrail();
     const angleRad = (launchAngle * Math.PI) / 180;
     const vx = launchSpeed * Math.cos(angleRad); // m/s
     const vy = launchSpeed * Math.sin(angleRad); // m/s (positive = up)
@@ -174,6 +180,7 @@ const ProjectileMotion = () => {
   
   // Reset
   const reset = () => {
+    keepTrail();
     launchedRef.current = false;
     setLaunched(false);
     posRef.current = { x: launchX, y: groundY };
@@ -377,6 +384,29 @@ const ProjectileMotion = () => {
       ctx.fill();
     }
     
+    if (isPhone) {
+      // The walls and the ceiling, which the ball bounces off
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(width, 0);
+      ctx.lineTo(width, groundY);
+      ctx.stroke();
+
+      if (lastTrail.length > 1) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([4, 12]);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        lastTrail.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
     // Trail
     if (trail.length > 1) {
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
@@ -438,7 +468,7 @@ const ProjectileMotion = () => {
       ctx.fill();
     }
     
-  }, [position, trail, launched, launchAngle, launchSpeed, velocity, wind, isPhone]);
+  }, [position, trail, lastTrail, launched, launchAngle, launchSpeed, velocity, wind, isPhone]);
   
   // Get physics values for display
   const phys = toPhysics(position.x, position.y);
@@ -449,7 +479,7 @@ const ProjectileMotion = () => {
         canvas={<canvas ref={canvasRef} width={WIDTH * SHARP} height={HEIGHT * SHARP} />}
         launched={launched} launch={launch} reset={reset}
         angle={launchAngle} setAngle={setLaunchAngle} speed={launchSpeed} setSpeed={setLaunchSpeed}
-        wind={wind} setWind={setWind} damping={damping} setDamping={setDamping} phys={phys} velocity={velocity}
+        wind={wind} setWind={setWind} damping={damping} setDamping={setDamping} phys={phys} velocity={velocity} compare={lastTrail.length > 1}
         data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}
       />
     );

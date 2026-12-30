@@ -5,6 +5,7 @@ import { MagneticFieldLines2D } from './MagneticFieldLines2D';
 import { DraggableCompass2D } from './DraggableCompass2D';
 import { LightBulb2D } from './LightBulb2D';
 import { WaterFaucet2D } from './WaterFaucet2D';
+import { EmfTrace } from './EmfTrace';
 import { SimulationState } from '../hooks/useSimulationState';
 import { MagneticDipole2D } from '../lib/dipoleField';
 import { CircularCoil2D as CircularCoilType } from '../lib/flux';
@@ -15,6 +16,9 @@ interface SimulationScene2DProps {
   circularCoil: CircularCoilType;
   onUpdateState: (updates: Partial<SimulationState>) => void;
 }
+
+// On a phone the light keeps growing over the whole range of the power, from 0.01 mW to 1 W
+const phoneBrightness = (power: number) => Math.max(0, Math.min(1, (Math.log10(power + 1e-9) + 5) / 5));
 
 export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdateState }: SimulationScene2DProps) {
   const viewBox = { width: 800, height: 600 };
@@ -86,10 +90,13 @@ export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdat
         {/* Light bulb */}
         <LightBulb2D
           position={{ x: 70, y: -150 }}
-          brightness={state.lightBrightness}
+          brightness={isPhone ? phoneBrightness(state.power) : state.lightBrightness}
+          wide={isPhone}
           power={state.power}
           isPlaying={state.isPlaying}
         />
+
+        {isPhone && <EmfTrace emf={state.inducedEMF} isPlaying={state.isPlaying} />}
 
         {/* Draggable Compass */}
         <DraggableCompass2D

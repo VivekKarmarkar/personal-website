@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import usePhone from '../../../../hooks/usePhone';
 import { Compass2D } from './Compass2D';
 import { dragScale } from '../lib/dragScale';
 import { MagneticDipole2D } from '../lib/dipoleField';
@@ -12,6 +13,8 @@ interface DraggableCompass2DProps {
 
 export function DraggableCompass2D({ dipole, visible, size, initialPosition }: DraggableCompass2DProps) {
   const [position, setPosition] = useState(initialPosition);
+  const isPhone = usePhone();
+  const [moved, setMoved] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef<{ startX: number; startY: number; startMouseX: number; startMouseY: number } | null>(null);
 
@@ -35,10 +38,11 @@ export function DraggableCompass2D({ dipole, visible, size, initialPosition }: D
       const deltaX = e.clientX - dragRef.current.startMouseX;
       const deltaY = e.clientY - dragRef.current.startMouseY;
 
-      setPosition({
-        x: dragRef.current.startX + deltaX * scale,
-        y: dragRef.current.startY + deltaY * scale,
-      });
+      const x = dragRef.current.startX + deltaX * scale;
+      const y = dragRef.current.startY + deltaY * scale;
+      setMoved(true);
+      // On a phone it stays inside the picture, so that it can't be lost
+      setPosition(isPhone ? { x: Math.max(-286, Math.min(244, x)), y: Math.max(-232, Math.min(81, y)) } : { x, y });
     };
 
     const handleMouseUp = () => {
@@ -59,6 +63,9 @@ export function DraggableCompass2D({ dipole, visible, size, initialPosition }: D
       className="draggable-compass"
     >
       <Compass2D position={position} dipole={dipole} visible={true} size={size} />
+      {isPhone && !moved && (
+        <text x={position.x} y={position.y + size + 24} textAnchor="middle" fontSize={20} fill="#fca5a5">drag me</text>
+      )}
       {/* Invisible larger hit area for easier dragging */}
       <circle
         cx={position.x}

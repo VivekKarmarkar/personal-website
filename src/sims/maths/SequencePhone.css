@@ -1,6 +1,6 @@
 .ph-sequence .ph-view { flex-direction: column; background: #0a0a0f; }
 .sq-plot { flex: 1; width: 100%; min-height: 0; touch-action: pan-y; }
-.sq-definition { flex: none; width: 100%; padding: 0.375rem 0.25rem 0; text-align: center; font: 600 0.8125rem ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.sq-definition { flex: none; width: 100%; padding: 0.375rem 0.25rem 0; text-align: center; font: 600 min(0.8125rem, 3.35vw) ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ph-sequence i { font-style: normal; font-weight: 700; }
 .ph-sequence .e, .ph-sequence .in { color: #34d399; }
 .ph-sequence .n { color: #c4b5fd; }

@@ -25,16 +25,17 @@ const changedLines = (before, after) => {
 
 // The lines that speak of one layer: those that would be different if that layer were different.
 // Asking the generator itself keeps this true for every framework, whatever its code looks like.
-const linesOfLayer = (generate, layers, index, optimized) => {
+const linesOfLayer = (generate, layers, index, optimized, only) => {
   const lines = generate(layers, optimized).split('\n')
   const found = new Set()
-  const compare = (change) => {
-    const other = generate(layers.map((layer, i) => (i === index ? { ...layer, ...change } : layer)), optimized).split('\n')
+  const compare = (change, all) => {
+    const other = generate(layers.map((layer, i) => (i === index || (all && i < layers.length - 1) ? { ...layer, ...change } : layer)), optimized).split('\n')
     if (other.length === lines.length) lines.forEach((line, i) => { if (line !== other[i]) found.add(i) })
   }
-  compare({ neuronCount: 97 })
-  if (!optimized && index < layers.length - 1) {
-    compare({ activation: layers[index].activation === 'tanh' ? 'sigmoid' : 'tanh' })
+  if (only !== 'activation') compare({ neuronCount: 97 })
+  // The loop has one activation for all hidden layers, so it only belongs to a layer whose activation was tapped
+  if ((!optimized || only === 'activation') && index < layers.length - 1) {
+    compare({ activation: layers[index].activation === 'tanh' ? 'sigmoid' : 'tanh' }, optimized)
   }
   return found
 }
@@ -61,7 +62,7 @@ function Network({ layers, weights, values, activations, selected, onSelect, onC
   const right = layers.length ? 58 : 26
   const gap = columns > 1 ? Math.min(110, (width - left - right) / (columns - 1)) : 0
   const used = left + right + gap * (columns - 1)
-  const x0 = left + Math.max(0, (width - used) / 2)
+  const x0 = layers.length ? left + Math.max(0, (width - used) / 2) : width * 0.3
   const columnOf = (layerIdx) => (canAdd && layerIdx === layers.length - 1 ? layerIdx + 2 : layerIdx + 1)
   const xOf = (layerIdx) => x0 + gap * columnOf(layerIdx)
 
@@ -135,7 +136,7 @@ function Network({ layers, weights, values, activations, selected, onSelect, onC
                   onClick={(e) => { e.stopPropagation(); onSelect(selected === i ? null : i) }}
                 />
                 {!isOutput && (
-                  <g role="button" aria-label={`Change activation of hidden layer ${i + 1}`} onClick={(e) => { e.stopPropagation(); onCycle(i); onSelect(i) }}>
+                  <g role="button" aria-label={`Change activation of hidden layer ${i + 1}`} onClick={(e) => { e.stopPropagation(); onCycle(i) }}>
                     <rect x={x - gap / 2} y={19} width={gap} height={32} fill="transparent" />
                     <rect x={x - chip / 2} y={22} width={chip} height={22} rx={6} fill="#1a1a1a" stroke={color} strokeWidth="1.5" />
                     <text x={x} y={37} className="lp-name" fill={color} fontSize={chip < 56 ? 10.5 : 12}>{kind.label}</text>
@@ -147,10 +148,11 @@ function Network({ layers, weights, values, activations, selected, onSelect, onC
 
           {canAdd && (() => {
             const first = layers.length === 0
-            const x = first ? width / 2 : x0 + gap * layers.length
+            const x = first ? width * 0.62 : x0 + gap * layers.length
             const r = first ? 30 : 17
             return (
               <g role="button" aria-label="Add layer" onClick={(e) => { e.stopPropagation(); onAdd() }}>
+                {first && <path d={`M${x0 + 18} ${middle}H${x - r - 5}`} stroke="#6b7280" strokeWidth="1.5" strokeDasharray="5,4" />}
                 <rect x={x - Math.max(r, gap / 2)} y={first ? 0 : middle - 34} width={Math.max(r, gap / 2) * 2} height={first ? height : 68} fill="transparent" />
                 <rect x={x - r} y={middle - r} width={r * 2} height={r * 2} rx={first ? 10 : r} fill="#0a0a0a" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="5,3" />
                 <path d={`M${x - r * 0.4} ${middle}h${r * 0.8}M${x} ${middle - r * 0.4}v${r * 0.8}`} stroke="#e5e5e5" strokeWidth="2" />
@@ -164,28 +166,33 @@ function Network({ layers, weights, values, activations, selected, onSelect, onC
   )
 }
 
-function Code({ code, language, framework, layerLines, color, focus }) {
+function Code({ code, language, framework, optimized, layerLines, focusLines, focusActivation, color, focus, note }) {
   const ref = useRef(null)
   const lines = useMemo(
     () => Prism.highlight(code, Prism.languages[language], language).split('\n'), [code, language])
   const [flash, setFlash] = useState({ lines: new Set(), id: 0 })
-  const previous = useRef({ code, language, framework })
+  const previous = useRef({ code, framework, optimized })
 
   // Show the lines that the last tap changed, and bring them into view
   useLayoutEffect(() => {
     const old = previous.current
-    previous.current = { code, language, framework }
+    previous.current = { code, framework, optimized }
     if (old.code === code) return
     // A new framework, or the first layer, is all new: nothing to point at
-    const comparable = old.language === language && old.framework === framework && old.code.includes('\n') && code.includes('\n')
-    const changed = comparable ? changedLines(old.code.split('\n'), code.split('\n')) : new Set()
+    const comparable = old.framework === framework && old.code.includes('\n') && code.includes('\n')
+    const now = code.split('\n')
+    let changed = new Set()
+    if (comparable && old.optimized === optimized) changed = changedLines(old.code.split('\n'), now)
+    // The loop: its list of sizes is the picture. Back to one line for each layer: the layer that was tapped.
+    else if (comparable && optimized && !focusActivation) changed = new Set(now.flatMap((line, i) => (line.startsWith('layer_sizes = ') ? [i] : [])))
+    else if (comparable) changed = new Set(focusLines)
     setFlash(f => ({ lines: changed, id: f.id + 1 }))
-  }, [code, language, framework])
+  }, [code, framework, optimized]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const box = ref.current
     const plain = code.split('\n')
-    const wanted = [...(flash.lines.size ? flash.lines : layerLines)].filter(i => plain[i]?.trim() && !plain[i].startsWith('#'))
+    const wanted = [...(flash.lines.size ? flash.lines : focusLines)].filter(i => plain[i]?.trim() && !plain[i].startsWith('#'))
     if (!wanted.length) return
     const first = box.querySelector(`[data-line="${Math.min(...wanted)}"]`)
     const last = box.querySelector(`[data-line="${Math.max(...wanted)}"]`)
@@ -199,6 +206,7 @@ function Code({ code, language, framework, layerLines, color, focus }) {
 
   return (
     <div ref={ref} className="lp-code" style={{ '--layer': color }}>
+      {note && <p className="lp-note">{note}</p>}
       <pre>
         {lines.map((html, i) => (
           <div
@@ -223,15 +231,22 @@ export default function LegoPhone({
   const values = useMemo(() => ({ ...laptopValues, sigmoid: { ...laptopValues.sigmoid, color: SIGMOID } }), [laptopValues])
   const [selected, setSelected] = useState(null)
   const [focus, setFocus] = useState(0)
-  const optimized = codeMode === 'optimized'
+  const [aspect, setAspect] = useState(null)
+  // The loop needs one activation for all hidden layers. With mixed ones the generator writes the raw code.
+  const mixed = codeMode === 'optimized' && !canOptimize && layers.length > 1
+  const optimized = codeMode === 'optimized' && canOptimize
   const layer = selected === null ? null : layers[selected]
   const isOutput = selected === layers.length - 1
   const code = generate(layers, optimized)
   const layerLines = useMemo(
     () => (layer ? linesOfLayer(generate, layers, selected, optimized) : new Set()),
     [generate, layers, layer, selected, optimized])
+  const focusLines = useMemo(
+    () => (layer && aspect ? linesOfLayer(generate, layers, selected, optimized, aspect) : layerLines),
+    [generate, layers, layer, selected, optimized, aspect, layerLines])
 
-  const select = (index) => { resetConfirm(); setSelected(index); setFocus(f => f + 1) }
+  const select = (index, part = null) => { resetConfirm(); setSelected(index); setAspect(part); setFocus(f => f + 1) }
+  const cycle = (index) => { cycleActivation(index); select(index, 'activation') }
   const add = () => { addLayer(); select(layers.length === 0 ? 0 : layers.length - 1) }
   const remove = () => { removeLayer(selected); if (deleteConfirm === selected) setSelected(null) }
   const color = !layer ? '#FCCC0A' : isOutput ? '#22c55e' : values[layer.activation].color
@@ -240,7 +255,7 @@ export default function LegoPhone({
     <div className="lp">
       <Network
         layers={layers} weights={weights} values={values} activations={activations} selected={layer ? selected : null}
-        onSelect={select} onCycle={cycleActivation} onAdd={add} maxHidden={maxHidden}
+        onSelect={select} onCycle={cycle} onAdd={add} maxHidden={maxHidden}
       />
 
       <div className="lp-strip" style={{ '--layer': color }}>
@@ -252,11 +267,11 @@ export default function LegoPhone({
               <button onClick={() => addNeuron(selected)} disabled={layer.neuronCount >= maxNeurons} aria-label="Add a neuron">+</button>
             </div>
             {!isOutput && (
-              <button className="lp-activation" onClick={() => cycleActivation(selected)}>{values[layer.activation].label} ↻</button>
+              <button className="lp-activation" onClick={() => cycle(selected)}>{values[layer.activation].label} ↻</button>
             )}
             {!isOutput && layers.length > 2 && (
               <button className={`lp-delete ${deleteConfirm === selected ? 'sure' : ''}`} onClick={remove}>
-                {deleteConfirm === selected ? 'Confirm?' : 'Delete'}
+                {deleteConfirm === selected ? 'Sure?' : 'Delete'}
               </button>
             )}
           </>
@@ -279,17 +294,20 @@ export default function LegoPhone({
       <div className="lp-codebar">
         {locked ? <span>{frameworks[framework]}</span> : (
           <select value={framework} onChange={(e) => setFramework(e.target.value)} aria-label="Framework">
-            {Object.entries(frameworks).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            {Object.entries(frameworks).map(([key, label]) => <option key={key} value={key}>{label.split(' / ')[0]}</option>)}
           </select>
         )}
         <div className="lp-mode">
-          <button className={optimized ? '' : 'on'} onClick={() => setCodeMode('raw')}>Raw</button>
-          <button className={optimized ? 'on' : ''} disabled={!canOptimize} onClick={() => setCodeMode('optimized')}>Optimized</button>
+          <button className={optimized ? '' : 'on'} onClick={() => { setAspect(null); setCodeMode('raw') }}>Raw</button>
+          <button className={optimized ? 'on' : ''} disabled={!canOptimize} onClick={() => { setAspect(null); setCodeMode('optimized') }}>Optimized</button>
         </div>
         <button className={copied ? 'done' : ''} onClick={copyCode}>{copied ? '✓' : 'Copy'}</button>
       </div>
 
-      <Code code={code} framework={framework} language={framework === 'julia' ? 'julia' : 'python'} layerLines={layerLines} color={color} focus={focus} />
+      <Code code={code} framework={framework} language={framework === 'julia' ? 'julia' : 'python'} optimized={optimized}
+        layerLines={layerLines} focusLines={focusLines} focusActivation={aspect === 'activation'} color={color} focus={focus}
+        note={mixed && 'Mixed activations: no single loop fits, so this is the raw code.'}
+      />
     </div>
   )
 }

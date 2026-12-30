@@ -205,6 +205,20 @@ const ElectrostaticEquilibrium = () => {
         animatingRef.current = false;
         setAnimating(false);
       }
+    } else if (isPhone) {
+      // At the center: a tiny push, and from there it moves away, slowly at first and then faster and faster
+      let dx = pos.x - triangleCenter.x, dy = pos.y - triangleCenter.y;
+      const r = Math.hypot(dx, dy);
+      if (r < 0.5) {
+        const angle = Math.random() * 2 * Math.PI;
+        dx = Math.cos(angle); dy = Math.sin(angle);
+      } else {
+        dx /= r; dy /= r;
+      }
+      const step = Math.max(1, r) * 0.06;
+      posRef.current = { x: pos.x + dx * step, y: pos.y + dy * step };
+      setTestChargePos(posRef.current);
+      animationRef.current = requestAnimationFrame(animate);
     } else {
       // Field too weak (at equilibrium point) - add tiny perturbation
       posRef.current = { x: pos.x + (Math.random() - 0.5) * 2, y: pos.y + (Math.random() - 0.5) * 2 };
@@ -315,6 +329,10 @@ const ElectrostaticEquilibrium = () => {
     ctx.fillStyle = '#1a1a2e';
     ctx.fillRect(0, 0, width, height);
     
+    // On a phone, the ring's own arrows are the ones to read, so the others leave room for them
+    const hidden = (p) => isPhone && showGaussianSurface &&
+      Math.hypot(p.x - testChargePos.x, p.y - testChargePos.y) < gaussianRadius + 38;
+
     // Draw field lines with arrows showing direction and magnitude
     if (showFieldLines || showFieldVectors) {
       negativeCharges.forEach(charge => {
@@ -357,6 +375,7 @@ const ElectrostaticEquilibrium = () => {
             const arrowInterval = 10; // Every 10th point
             for (let j = 5; j < linePoints.length - 2; j += arrowInterval) {
               const p = linePoints[j];
+              if (hidden(p)) continue;
               const { Ex, Ey, magnitude } = p;
               
               // Arrow points TOWARD the negative charge (direction of E field)
@@ -429,7 +448,7 @@ const ElectrostaticEquilibrium = () => {
           negativeCharges.forEach(c => {
             if (Math.sqrt((point.x - c.x) ** 2 + (point.y - c.y) ** 2) < 40) tooClose = true;
           });
-          if (tooClose) return;
+          if (tooClose || hidden(point)) return;
           
           const { Ex, Ey, magnitude } = calculateField(point.x, point.y);
           if (magnitude < 0.1) return;
@@ -517,7 +536,7 @@ const ElectrostaticEquilibrium = () => {
       ctx.setLineDash([]);
       
       // Draw flux arrows on the Gaussian surface showing E·n component
-      const numVectors = 24;
+      const numVectors = isPhone ? 12 : 24;
       for (let i = 0; i < numVectors; i++) {
         const angle = (i / numVectors) * 2 * Math.PI;
         const px = testChargePos.x + gaussianRadius * Math.cos(angle);
@@ -532,15 +551,15 @@ const ElectrostaticEquilibrium = () => {
         // E·n is the flux density - positive = outward, negative = inward
         const EdotN = Ex * nx + Ey * ny;
         
-        if (Math.abs(EdotN) > 0.1) {
+        if (Math.abs(EdotN) > (isPhone ? 0.01 : 0.1)) {
           // Arrow length proportional to |E·n|
-          const arrowLen = isPhone ? Math.min(32, Math.abs(EdotN) * 7) : Math.min(25, Math.abs(EdotN) * 3);
+          const arrowLen = isPhone ? Math.min(EdotN > 0 ? 34 : gaussianRadius - 10, 10 + 14 * Math.sqrt(Math.abs(EdotN))) : Math.min(25, Math.abs(EdotN) * 3);
           
           // Color: red for outward (positive flux), cyan for inward (negative flux)
           const isOutward = EdotN > 0;
           ctx.strokeStyle = isOutward ? '#ff6b6b' : '#4ecdc4';
           ctx.fillStyle = isOutward ? '#ff6b6b' : '#4ecdc4';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = isPhone ? 3 : 2;
           
           // Arrow points along normal direction (outward or inward based on flux sign)
           const arrowDir = isOutward ? 1 : -1;
@@ -556,7 +575,7 @@ const ElectrostaticEquilibrium = () => {
           ctx.stroke();
           
           // Draw arrowhead
-          const headSize = 5;
+          const headSize = isPhone ? 9 : 5;
           const headAngle = Math.atan2(endY - startY, endX - startX);
           ctx.beginPath();
           ctx.moveTo(endX, endY);
@@ -576,8 +595,18 @@ const ElectrostaticEquilibrium = () => {
       // Label
       ctx.fillStyle = 'yellow';
       ctx.font = `${isPhone ? 16 : 12}px Arial`;
-      ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
-      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + (isPhone ? 8 : 5));
+      if (isPhone) {
+        // Beyond the arrows, on the side that has room
+        const right = testChargePos.x < triangleCenter.x + 1;
+        ctx.textAlign = right ? 'left' : 'right';
+        const x = testChargePos.x + (right ? 1 : -1) * (gaussianRadius + 40);
+        ctx.fillText('Gaussian', x, testChargePos.y - 4);
+        ctx.fillText('Surface', x, testChargePos.y + 14);
+        ctx.textAlign = 'left';
+      } else {
+        ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
+        ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + 5);
+      }
     }
     
     // Draw test charge (positive)
@@ -613,7 +642,7 @@ const ElectrostaticEquilibrium = () => {
     // Point P₀ label
     ctx.fillStyle = 'white';
     ctx.font = `${isPhone ? 16 : 14}px Arial`;
-    ctx.fillText('P₀', testChargePos.x + (isPhone ? -38 : 15), testChargePos.y - 15);
+    ctx.fillText('P₀', testChargePos.x + (isPhone ? 12 : 15), testChargePos.y - (isPhone ? 12 : 15));
     
   }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints, isPhone]);
 
@@ -663,6 +692,8 @@ const ElectrostaticEquilibrium = () => {
     (testChargePos.y - triangleCenter.y) ** 2
   ) < 15;
 
+  const landed = !animating && negativeCharges.some((c) => Math.hypot(testChargePos.x - c.x, testChargePos.y - c.y) < 24);
+
   if (isPhone) {
     return (
       <Layout className="sim-layout">
@@ -681,7 +712,7 @@ const ElectrostaticEquilibrium = () => {
                 onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}
               />
             )}
-            animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter}
+            animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter} landed={landed}
             surface={showGaussianSurface} setSurface={setShowGaussianSurface} lines={showFieldLines} setLines={setShowFieldLines}
             vectors={showFieldVectors} setVectors={setShowFieldVectors} radius={gaussianRadius} setRadius={setGaussianRadius}
             data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}

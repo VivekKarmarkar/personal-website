@@ -5,18 +5,23 @@ import './EarnshawPhone.css'
 // the arrows on the ring would all have to point in (cyan), and there are always some that point out (red).
 // The charge, its ring, Release and those words are on the screen together.
 export default function EarnshawPhone({
-  canvas, animating, toggle, center, magnitude, isAtCenter, surface, setSurface, lines, setLines, vectors, setVectors,
+  canvas, animating, toggle, center, magnitude, isAtCenter, landed, surface, setSurface, lines, setLines, vectors, setVectors,
   radius, setRadius, data,
 }) {
+  const state = landed ? 'It fell onto a fixed charge'
+    : animating ? (isAtCenter ? 'A tiny push…' : '… and it runs away')
+    : isAtCenter ? '⚠️ At center (unstable!)' : 'Off-center: a force pulls on it'
   const panel = (
     <>
       <div className="ph-row">
         <button onClick={center}>⊙ Center</button>
-        <button className={`ew-main ${animating ? 'ph-stop' : 'ph-go'}`} onClick={toggle}>{animating ? '⏹ Stop' : '▶ Release Charge!'}</button>
+        {landed
+          ? <button className="ew-main ph-amber" onClick={center}>↺ Again from the center</button>
+          : <button className={`ew-main ${animating ? 'ph-stop' : 'ph-go'}`} onClick={toggle}>{animating ? '⏹ Stop' : '▶ Release Charge!'}</button>}
       </div>
       <p className="ew-state">
         <span className="ph-num">|E| at P₀: <b>{magnitude.toFixed(1)}</b></span>
-        <span className={isAtCenter ? 'at' : ''}>{isAtCenter ? '⚠️ At center (unstable!)' : 'Off-center: it is pulled away'}</span>
+        <span className={isAtCenter ? 'at' : ''}>{state}</span>
       </p>
       <p className="ew-why">
         To hold the charge, all arrows on the ring would have to point <b className="in">in</b>. With no other charge inside, some always point <b className="out">out</b>.
@@ -36,6 +41,7 @@ export default function EarnshawPhone({
         <p><b className="try">Try it:</b> Drag the red charge anywhere, then release it. Then put it at the center and release it: E ≈ 0 there, but any tiny displacement will cause it to accelerate away.</p>
         <p><b className="why">Why?</b> For stable equilibrium, a displaced charge must feel a restoring force (E pointing back). This means E must point <em>inward</em> everywhere around P₀ → negative flux through any surrounding surface.</p>
         <p><b className="out">But Gauss's Law says:</b> ∮E·dA = Q<sub>enclosed</sub>/ε₀ = 0 (no charge inside). The flux <em>must</em> be zero, not negative. <b>Contradiction!</b></p>
+        <p>The ring is a slice through a sphere. More goes out through the ring than comes in, because the field also comes in from in front of the screen and from behind it: over the whole sphere the total is zero.</p>
       </div>
       <DataCard {...data} unit="snapshots recorded" />
     </Stage>

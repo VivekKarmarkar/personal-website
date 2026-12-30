@@ -3,23 +3,24 @@ interface LightBulb2DProps {
   brightness: number; // 0-1
   power: number;
   isPlaying?: boolean;
+  wide?: boolean; // a glow that keeps growing over the whole range of the brightness (phones)
 }
 
-export function LightBulb2D({ position, brightness, power, isPlaying = true }: LightBulb2DProps) {
-  const glowRadius = 30 + brightness * 20;
+export function LightBulb2D({ position, brightness, power, isPlaying = true, wide = false }: LightBulb2DProps) {
+  const glowRadius = wide ? 22 + brightness * 40 : 30 + brightness * 20;
   const filamentOpacity = 0.3 + brightness * 0.7;
 
   return (
     <g transform={`translate(${position.x}, ${position.y})`}>
       {/* Glow effect */}
-      {brightness > 0.1 && (
+      {brightness > (wide ? 0 : 0.1) && (
         <circle
           cx={0}
           cy={0}
           r={glowRadius}
           fill="hsl(50, 100%, 70%)"
-          opacity={brightness * 0.3}
-          style={isPlaying ? { animation: 'pulse 2s ease-in-out infinite' } : {}}
+          opacity={brightness * (wide ? 0.85 : 0.3)}
+          style={isPlaying && !wide ? { animation: 'pulse 2s ease-in-out infinite' } : {}}
         />
       )}
 

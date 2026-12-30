@@ -55,6 +55,7 @@ export default function MatrixTransformsSim() {
   const ghostRef = useRef(null)
   const originalPoints = useRef([])
   const frameId = useRef(null)
+  const stepBack = useRef(null)
 
   // State
   const [mode, setMode] = useState('identity')
@@ -163,6 +164,10 @@ export default function MatrixTransformsSim() {
       } else {
         colors[i*3] = 0.2; colors[i*3+1] = 0.2; colors[i*3+2] = 1
       }
+      // A phone adds a yellow patch, so that a turn around any axis can be followed
+      if (isPhone && (p.x + p.y + p.z) / Math.sqrt(3) > 0.9) {
+        colors[i*3] = 1; colors[i*3+1] = 0.9; colors[i*3+2] = 0.1
+      }
     })
 
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -177,7 +182,7 @@ export default function MatrixTransformsSim() {
     let dragging = false
     let prevX = 0, prevY = 0
     let theta = Math.PI / 4, phi = Math.PI / 3
-    const radius = isPhone ? 4.7 : 4
+    let radius = isPhone ? 4.7 : 4
 
     const updateCamera = () => {
       camera.position.x = radius * Math.sin(phi) * Math.cos(theta)
@@ -186,6 +191,8 @@ export default function MatrixTransformsSim() {
       camera.lookAt(0, 0, 0)
     }
     updateCamera()
+    // On a phone the camera steps back for a large scale, so that the ball stays in the picture
+    stepBack.current = (largest) => { radius = Math.max(4.7, 2.5 * largest + 0.3); updateCamera() }
 
     const onDown = (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY }
     const onUp = () => { dragging = false }
@@ -275,7 +282,8 @@ export default function MatrixTransformsSim() {
       default: m = identity()
     }
     setMatrix(m)
-  }, [mode, axis, angle, uniformScale, scaleX, scaleY, scaleZ])
+    if (isPhone) stepBack.current?.(mode === 'uniform' ? uniformScale : mode === 'nonuniform' ? Math.max(scaleX, scaleY, scaleZ) : 1)
+  }, [isPhone, mode, axis, angle, uniformScale, scaleX, scaleY, scaleZ])
 
   const reset = () => {
     setMode('identity')

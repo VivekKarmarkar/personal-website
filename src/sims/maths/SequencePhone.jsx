@@ -60,9 +60,10 @@ function Plot({ data, epsilon, n, revealed, tooLow, selected, onPick }) {
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1; ctx.beginPath()
     terms.forEach((term, i) => ctx.lineTo(X(i + 1), Y(term)))
     ctx.stroke()
+    // Red is outside the band, always; green is from N on; gray is inside, but too early
     terms.forEach((term, i) => {
       const escapes = tooLow && i + 1 >= tooLow && Math.abs(term - limit) >= epsilon
-      ctx.fillStyle = escapes ? '#ef4444' : !revealed ? '#9ca3af' : i + 1 >= n ? '#10b981' : '#ef4444'
+      ctx.fillStyle = escapes ? '#ef4444' : !revealed ? '#9ca3af' : i + 1 >= n ? '#10b981' : Math.abs(term - limit) >= epsilon ? '#ef4444' : '#9ca3af'
       ctx.beginPath(); ctx.arc(X(i + 1), Y(term), escapes ? 4 : 2.6, 0, 7); ctx.fill()
     })
 
@@ -75,6 +76,7 @@ function Plot({ data, epsilon, n, revealed, tooLow, selected, onPick }) {
       line(X(n), TOP - 4, X(n), height - BOTTOM, '#a78bfa', [6, 3], 2)
       write(`N = ${n}`, Math.min(X(n), end - 26), 13, '#c4b5fd', X(n) < 34 ? 'left' : 'center')
     }
+    if (revealed && n > terms.length) write(n < Infinity ? `N = ${n} →` : 'N →', end, 13, '#c4b5fd', 'right')
     if (selected) {
       const x = X(selected.n), y = Y(selected.term)
       line(x, TOP, x, height - BOTTOM, 'rgba(251,191,36,0.55)', [], 1)
@@ -104,9 +106,10 @@ function Plot({ data, epsilon, n, revealed, tooLow, selected, onPick }) {
 // player moves N along the plot instead, and sees for the term under the finger whether it is within ε.
 export default function SequencePhone({
   data, types, type, setType, renew, epsilon, setEpsilon, n, playing, playPause, speed, setSpeed,
-  selected, select, challenge, result, userN, setUserN, start, exit, check,
+  selected, select, clear, challenge, result, userN, setUserN, start, exit, check,
 }) {
   const total = data.terms.length
+  const beyond = n > total
   const caught = Math.max(0, total - n + 1)
   const guess = Number(userN) || null
   const pick = (k) => {
@@ -114,8 +117,8 @@ export default function SequencePhone({
     select(k)
     if (challenge) setUserN(String(k))
   }
-  const step = (by) => pick(Math.max(1, Math.min(total, (selected?.n ?? (challenge ? 1 : n)) + by)))
-  const shownN = challenge ? guess ?? 'N' : n
+  const step = (by) => pick(Math.max(1, Math.min(total, (selected?.n ?? (challenge ? 1 : Math.min(n, total))) + by)))
+  const shownN = challenge ? guess ?? 'N' : n < Infinity ? n : 'N'
   const speeds = { 0.5: 'Slow', 1: 'Medium', 2: 'Fast' }
 
   const view = (
@@ -135,15 +138,17 @@ export default function SequencePhone({
     <div className="sq-term">
       <button onClick={() => step(-1)} aria-label="Term before">‹</button>
       {selected ? (
-        <p>
+        <p onClick={challenge ? undefined : clear}>
           <span>|x<sub>{selected.n}</sub> − {data.limit}| = {selected.distance.toFixed(3)}</span>
           <b className={selected.withinEpsilon ? 'in' : 'out'}>
-            {selected.withinEpsilon ? '< ε ✓ within ε' : '≥ ε ✗ outside'}
+            {selected.withinEpsilon ? '< ε ✓ within ε' : '≥ ε ✗ outside'}{!challenge && <small> ✕</small>}
           </b>
         </p>
       ) : (
-        <p><span>{challenge ? 'Slide a finger along the plot' : <><b className="in">{caught}</b> of {total} terms from N on</>}</span>
-          <span>{challenge ? 'to try values of N' : 'Touch the plot to check a term'}</span></p>
+        <p>
+          <span>{challenge ? 'Slide a finger along the plot' : beyond ? 'N is beyond these terms:' : <><b className="in">{caught}</b> of {total} terms from N on</>}</span>
+          <span>{challenge ? 'to try N, and step with ‹ ›' : beyond ? 'further away, but it exists' : 'Touch the plot to check a term'}</span>
+        </p>
       )}
       <button onClick={() => step(1)} aria-label="Next term">›</button>
     </div>
@@ -175,7 +180,7 @@ export default function SequencePhone({
         <>
           <div className={`sq-result ${result || ''}`} role="status">
             {!result && <>Find the smallest N for <i className="e">ε = {epsilon.toFixed(3)}</i>.</>}
-            {result === 'too_low' && <><b>✗ Too low!</b> Some terms after n = {userN} still escape the ε-band. They are red.</>}
+            {result === 'too_low' && <><b>✗ Too low!</b> From n = {userN} on, some terms are still outside the band: the red ones.</>}
             {result === 'correct' && (guess === n
               ? <><b>✓ Correct!</b> N = {n} is the smallest value.</>
               : <><b>✓ N = {userN} works,</b> but the smallest value is N = {n}.</>)}

@@ -92,6 +92,17 @@ const calculateNThreshold = (sequenceData, epsilon) => {
   return terms.length + 1;
 };
 
+// For phones: N for all terms of the sequence, not only the 200 on the plot. For the random one the terms after
+// the plot aren't known, but they stay within 0.03 of the limit, so below that N can't be told (Infinity).
+const NOISE = 0.03;
+const trueN = (data, epsilon) => {
+  if (data.type === 'noisy') return epsilon < NOISE ? Infinity : calculateNThreshold(data, epsilon);
+  // From 1/ε² on, every term of both formulas is smaller than ε
+  let last = Math.floor(1 / (epsilon * epsilon) + 1e-9);
+  if (data.type === 'oscillating') while (last > 0 && Math.abs(Math.sin(last / 5)) / Math.sqrt(last) < epsilon) last--;
+  return last + 1;
+};
+
 // Sequence Visualizer Component
 const SequenceVisualizer = ({ sequenceData, epsilon, nThreshold, selectedPoint, onCanvasClick }) => {
   const canvasRef = useRef(null);
@@ -583,16 +594,33 @@ export default function SequenceConvergenceSim() {
       const distance = Math.abs(term - sequenceData.limit);
       setSelectedPoint({ index: n - 1, n, term, distance, withinEpsilon: distance < activeEpsilon });
     };
+    // An ε whose N can be found on the plot, and is not squeezed into its first terms
+    const challengeWith = (data) => {
+      startChallenge();
+      let value, answer;
+      do {
+        value = Math.round((0.05 + Math.random() * 0.3) * 1000) / 1000;
+        answer = trueN(data, value);
+      } while (answer < 12 || answer > 185);
+      setIsPlaying(false);
+      setChallengeEpsilon(value);
+    };
+    const show = (type) => {
+      const data = generateSequence(type);
+      handleSequenceTypeChange(type);
+      setSequenceData(data);
+      if (challengeMode) challengeWith(data);
+    };
     return (
       <SequencePhone
-        data={sequenceData} types={SEQUENCE_TYPES} type={sequenceType} renew={() => { generateNewSequence(); setUserN(''); setChallengeResult(null); }}
-        setType={(type) => { handleSequenceTypeChange(type); setUserN(''); setChallengeResult(null); }}
-        epsilon={activeEpsilon} setEpsilon={(value) => { setIsPlaying(false); setEpsilon(value); }} n={nThreshold}
+        data={sequenceData} types={SEQUENCE_TYPES} type={sequenceType} renew={() => show(sequenceType)} setType={show}
+        epsilon={activeEpsilon} setEpsilon={(value) => { setIsPlaying(false); setEpsilon(value); }} n={trueN(sequenceData, activeEpsilon)}
         playing={isPlaying} playPause={handlePlayPause} speed={playSpeed} setSpeed={setPlaySpeed}
         selected={selectedPoint} select={selectTerm}
         challenge={challengeMode} result={challengeResult}
         userN={userN} setUserN={(value) => { setUserN(value); setChallengeResult(null); }}
-        start={() => { setIsPlaying(false); startChallenge(); }} exit={() => { exitChallenge(); setSelectedPoint(null); }} check={checkAnswer}
+        clear={() => setSelectedPoint(null)}
+        start={() => challengeWith(sequenceData)} exit={() => { exitChallenge(); setSelectedPoint(null); }} check={checkAnswer}
       />
     );
   }

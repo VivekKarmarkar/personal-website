@@ -44,8 +44,8 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
 ## Earnshaw's Theorem
 - **Together:** the charge, the arrows on its ring, Release, and why no place can hold it.
 - **Made:** the drawing is closer to the charges, and the ring's arrows are longer.
-- **Thrown out:** a first text said that there are always arrows both ways. At the center all of them point out, so
-  it now says only what is always true.
+- **Thrown out:** a first text said that there are always arrows both ways. With a
+  fixed charge inside the ring that is false, so it now says only what is always true.
 
 ## Feynman's blocks
 - **Together:** the blocks that can be seen, the instruments, and the account of all 28.
@@ -55,3 +55,23 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
   and showing the right number next to a wrong answer.
 
 ## Rounds with a fresh judge
+
+### Round 1: none of the seven held up
+- **Earnshaw:** released at the center, the charge only trembled for seconds, as if it were stable: the opposite of the
+  lesson. Now a tiny push, and it runs away, slowly at first and then faster. The arrows on the ring were specks; now
+  they are half as many, clear, and the other vectors leave room for them. The words follow what happens.
+- **Generator:** the bulb was at its brightest from the first settings on, and a paused machine ignored the sliders.
+  Now the light grows over the whole range, the peak values answer at once, and a small trace shows the EMF of the
+  last seconds: faster water, a higher and quicker wave.
+- **Projectile:** two launches could not be compared. Now the last path stays as a dotted line. Walls and ceiling can
+  be seen. "e is what a bounce leaves of the speed" was wrong: it is the speed into the surface.
+- **Matrix:** a turn around z could not be seen, as the ball is colored by z. Now a yellow patch can be followed. The
+  camera steps back for large scales.
+- **Sequence:** for a small ε it named an N from the 200 terms on the plot, which was false (1/√n < 0.01 needs 10001).
+  Now N is the true one, "beyond these terms" when it is. Red always means outside the band. Every challenge has its
+  answer on the plot.
+- **Lego:** in the optimized code, a tap could turn it into raw code without a word, with the changed line out of
+  sight. Now it says so, and every tap brings its own line into view.
+- **Feynman:** blocks could not be taken out of the toy box; the wrong block came out; blocks lay on top of each other.
+  The best lesson was missed: when a block had moved after counting, a right formula was called wrong. Now such a
+  measurement is marked "old" and the game says to measure again. Typing 28 no longer wins.

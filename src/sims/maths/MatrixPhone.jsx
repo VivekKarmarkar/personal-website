@@ -20,7 +20,7 @@ export default function MatrixPhone({
     <>
       <div ref={viewRef} className="mx-view" />
       <button className="mx-reset" onClick={reset}>Reset</button>
-      <p className="mx-hint">Drag to look around</p>
+      <p className="mx-hint">Follow the yellow patch · Drag to look around</p>
     </>
   )
   const panel = (

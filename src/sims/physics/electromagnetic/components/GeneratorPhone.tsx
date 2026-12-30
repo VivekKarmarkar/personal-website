@@ -2,7 +2,8 @@ import { Stage, Slide, Chip } from '../../../../components/phone/PhoneParts';
 import { SimulationScene2D } from './SimulationScene2D';
 import { SimulationState } from '../hooks/useSimulationState';
 import { MagneticDipole2D } from '../lib/dipoleField';
-import { CircularCoil2D } from '../lib/flux';
+import { CircularCoil2D, calculateInducedCurrent, calculatePower } from '../lib/flux';
+import { PHYSICS_CONSTANTS } from '../lib/constants';
 import './GeneratorPhone.css';
 
 interface GeneratorPhoneProps {
@@ -14,16 +15,29 @@ interface GeneratorPhoneProps {
 
 // The generator on a phone. The point is the chain from the water to the light: the whole machine, the values of
 // EMF, current and power, and everything that feeds the chain are on the screen together.
-export function GeneratorPhone({ state, magneticDipole, circularCoil, onUpdateState }: GeneratorPhoneProps) {
+export function GeneratorPhone({ state: given, magneticDipole, circularCoil, onUpdateState }: GeneratorPhoneProps) {
   const set = (key: keyof SimulationState) => (value: number | boolean) => onUpdateState({ [key]: value });
-  const values: [string, number, string][] = [
-    ['EMF', state.inducedEMF, 'V'], ['Current', state.inducedCurrent, 'A'], ['Power', state.power, 'W'],
+
+  // The peak of each value follows from the settings (the same formula as in useSimulationState), so it answers a
+  // slider at once, also while paused, and can be read. How it swings in between is seen on the bulb and the EMF trace.
+  const distance = Math.hypot(magneticDipole.position.x - circularCoil.center.x, magneticDipole.position.y - circularCoil.center.y);
+  const field = (PHYSICS_CONSTANTS.MAX_FIELD_STRENGTH * magneticDipole.strength) / distance ** 2;
+  const peakEMF = circularCoil.turns * field * circularCoil.area * ((given.rpm * 2 * Math.PI) / 60);
+  const at = (emf: number) => {
+    const current = calculateInducedCurrent(emf, PHYSICS_CONSTANTS.COIL_RESISTANCE);
+    return { inducedEMF: emf, inducedCurrent: current, power: calculatePower(current, PHYSICS_CONSTANTS.COIL_RESISTANCE) };
+  };
+  const peak = at(peakEMF);
+  const state = { ...given, ...at(peakEMF * Math.sin(given.magnetRotation)) };
+  const milli = (value: number) => (value * 1000).toFixed(value < 0.1 ? 1 : 0);
+  const values = [
+    ['Peak EMF', `${peak.inducedEMF.toFixed(2)} V`], ['Peak current', `${milli(peak.inducedCurrent)} mA`], ['Peak power', `${milli(peak.power)} mW`],
   ];
   const view = <SimulationScene2D state={state} magneticDipole={magneticDipole} circularCoil={circularCoil} onUpdateState={onUpdateState} />;
   const panel = (
     <>
       <div className="gn-values ph-num">
-        {values.map(([name, value, unit]) => <span key={name}>{name}<b>{value.toFixed(3)} {unit}</b></span>)}
+        {values.map(([name, value]) => <span key={name}>{name}<b>{value}</b></span>)}
       </div>
       <Slide label="💧 Water" show={`${state.rpm} RPM`} color="#7dd3fc" min="0" max="120" value={state.rpm} onChange={set('rpm')} />
       <Slide label="🧲 Magnet" show={`${state.magnetStrength}%`} color="#f87171" min="0" max="100" value={state.magnetStrength} onChange={set('magnetStrength')} />
