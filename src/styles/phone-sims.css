@@ -17,6 +17,7 @@
 .phone-sim-matrix .matrix-panel { color: #1f2937; }
 
 .landscape-notice .rn-fullscreen { display: none !important; }
+.phone-beta-notice { display: none; }
 
 /* Everything up to "Laptops" is for phones only. usePhone.js has the same condition.
    The rule: the simulation is on the first screen, with its controls beside it or right below it. */
@@ -24,9 +25,14 @@
   .fullscreen-notice { display: none !important; }
   .landscape-notice .rn-rotate { margin-bottom: 0.75rem; padding: 0.5rem; }
   .landscape-notice strong { white-space: nowrap; }
+  .phone-beta-notice {
+    display: block; margin-bottom: 0.75rem; padding: 0.375rem 0.5rem; border-radius: 0.5rem;
+    font-size: 0.875rem; line-height: 1.25rem; text-align: center;
+    background-color: #f9731620; color: #f97316; border: 1px solid #f9731640;
+  }
   .sim-title h1 { font-size: 1.25rem; }
 
-  /* The site's header takes one line, and "Explore my work" moves to the end of the page */
+  /* The site's header takes one line. "Explore my work" is left out: "Back to Simulations" is at the top */
   .sim-layout { display: flex; flex-direction: column; }
   .sim-layout > header { padding: 0.5rem 1rem; }
   .sim-layout > header a { gap: 0.625rem; }
@@ -34,7 +40,7 @@
   .sim-layout > header a > div:first-child span { font-size: 0.8125rem; }
   .sim-layout > header h1 { font-size: 1.125rem; }
   .sim-layout > header p { display: none; }
-  .sim-layout > section { order: 9; padding-block: 1rem; }
+  .sim-layout > section { display: none; }
   .sim-layout > button { position: absolute; top: 0.375rem; right: 0.75rem; width: 2.25rem; height: 2.25rem; font-size: 1rem; }
   .sim-layout > article, .sim-layout > div { min-height: 0; padding-block: 0.25rem 1rem; }
 
