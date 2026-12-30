@@ -1,0 +1,13 @@
+.ph-projectile { --ratio: .625; --least: 13.5rem; --value: 5.25rem; --label: 2.75rem; --split: auto minmax(0, 1fr); }
+.pj-state { display: flex; justify-content: space-between; font-size: 0.8125rem; color: #cbd5e1; }
+.pj-state small { color: #94a3b8; }
+.pj-state span { min-width: 0; }
+.ph .pj-main { flex: 2; min-height: 2.75rem; font-size: 1rem; }
+.ph .ph-projectile .ph-chip, .ph-projectile .ph-chip { min-height: 2.75rem; }
+
+@media (orientation: landscape) {
+  /* The drawing is 800 by 500 */
+  .ph-projectile .ph-view { width: min(58vw, (max(13.75rem, var(--stage)) - 2px) * 1.6); }
+  .ph-projectile .ph-slide { height: 1.9375rem; }
+  .pj-state { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; line-height: 1.3; }
+}

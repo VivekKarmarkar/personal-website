@@ -41,7 +41,7 @@ export default function ElectromagneticGenerator() {
           <SplitNotice />
 
           {/* Simulation - breaks out of container for full width */}
-          <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
+          <div className="sim-wide w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
             <PhoneSim name="generator">
               <ElectromagneticGeneratorSim height="750px" />
             </PhoneSim>

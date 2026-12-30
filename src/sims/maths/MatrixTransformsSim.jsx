@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import usePhone from '../../hooks/usePhone'
+import MatrixPhone from './MatrixPhone'
 
 // Generate unit sphere points
 function generateSphere(n = 2000) {
@@ -42,6 +44,9 @@ function transform(m, p) {
 }
 
 export default function MatrixTransformsSim() {
+  const isPhone = usePhone()
+  // The ball is red and blue by z, so turning it around z shows least. A phone starts with y.
+  const firstAxis = isPhone ? 'y' : 'z'
   const containerRef = useRef(null)
   const sceneRef = useRef(null)
   const rendererRef = useRef(null)
@@ -53,7 +58,7 @@ export default function MatrixTransformsSim() {
 
   // State
   const [mode, setMode] = useState('identity')
-  const [axis, setAxis] = useState('z')
+  const [axis, setAxis] = useState(firstAxis)
   const [angle, setAngle] = useState(45)
   const [uniformScale, setUniformScale] = useState(1)
   const [scaleX, setScaleX] = useState(1)
@@ -172,7 +177,7 @@ export default function MatrixTransformsSim() {
     let dragging = false
     let prevX = 0, prevY = 0
     let theta = Math.PI / 4, phi = Math.PI / 3
-    const radius = 4
+    const radius = isPhone ? 4.7 : 4
 
     const updateCamera = () => {
       camera.position.x = radius * Math.sin(phi) * Math.cos(theta)
@@ -224,7 +229,7 @@ export default function MatrixTransformsSim() {
       container.removeChild(renderer.domElement)
       renderer.dispose()
     }
-  }, [])
+  }, [isPhone])
 
   // Update points when matrix changes
   useEffect(() => {
@@ -274,10 +279,20 @@ export default function MatrixTransformsSim() {
 
   const reset = () => {
     setMode('identity')
-    setAxis('z')
+    setAxis(firstAxis)
     setAngle(45)
     setUniformScale(1)
     setScaleX(1); setScaleY(1); setScaleZ(1)
+  }
+
+  if (isPhone) {
+    return (
+      <MatrixPhone
+        viewRef={containerRef} matrix={matrix} mode={mode} setMode={setMode} axis={axis} setAxis={setAxis}
+        angle={angle} setAngle={setAngle} uniformScale={uniformScale} setUniformScale={setUniformScale}
+        scales={[[scaleX, setScaleX], [scaleY, setScaleY], [scaleZ, setScaleZ]]} reset={reset}
+      />
+    )
   }
 
   return (

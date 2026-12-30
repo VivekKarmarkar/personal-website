@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import ProjectilePhone from './ProjectilePhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 800;
@@ -253,6 +254,7 @@ const ProjectileMotion = () => {
     const width = WIDTH;
     const height = HEIGHT;
     ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
+    const big = isPhone ? 2 : 1; // lines and arrowheads, which the smaller drawing would make too thin
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -350,10 +352,10 @@ const ProjectileMotion = () => {
     // Launch indicator (when not launched)
     if (!launched) {
       const angleRad = (launchAngle * Math.PI) / 180;
-      const indicatorLength = launchSpeed * 4;
+      const indicatorLength = launchSpeed * 4 * big;
       ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 2 * big;
+      ctx.setLineDash([5 * big, 5 * big]);
       ctx.beginPath();
       ctx.moveTo(launchX, groundY);
       ctx.lineTo(
@@ -369,8 +371,8 @@ const ProjectileMotion = () => {
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.moveTo(endX, endY);
-      ctx.lineTo(endX - 10 * Math.cos(angleRad - 0.3), endY + 10 * Math.sin(angleRad - 0.3));
-      ctx.lineTo(endX - 10 * Math.cos(angleRad + 0.3), endY + 10 * Math.sin(angleRad + 0.3));
+      ctx.lineTo(endX - 10 * big * Math.cos(angleRad - 0.3), endY + 10 * big * Math.sin(angleRad - 0.3));
+      ctx.lineTo(endX - 10 * big * Math.cos(angleRad + 0.3), endY + 10 * big * Math.sin(angleRad + 0.3));
       ctx.closePath();
       ctx.fill();
     }
@@ -378,7 +380,7 @@ const ProjectileMotion = () => {
     // Trail
     if (trail.length > 1) {
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3 * big;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -404,10 +406,10 @@ const ProjectileMotion = () => {
     // Projectile ball
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
-    ctx.arc(position.x, position.y, 10, 0, Math.PI * 2);
+    ctx.arc(position.x, position.y, 10 * (isPhone ? 1.3 : 1), 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2 * big;
     ctx.stroke();
     
     // Velocity vector
@@ -418,7 +420,7 @@ const ProjectileMotion = () => {
       const vyCanvas = -velocity.vy * arrowScale; // flip for canvas coords
       
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2 * big;
       ctx.beginPath();
       ctx.moveTo(position.x, position.y);
       ctx.lineTo(position.x + vxCanvas, position.y + vyCanvas);
@@ -430,8 +432,8 @@ const ProjectileMotion = () => {
       ctx.fillStyle = '#ef4444';
       ctx.beginPath();
       ctx.moveTo(endX, endY);
-      ctx.lineTo(endX - 8 * Math.cos(vAngle - 0.4), endY - 8 * Math.sin(vAngle - 0.4));
-      ctx.lineTo(endX - 8 * Math.cos(vAngle + 0.4), endY - 8 * Math.sin(vAngle + 0.4));
+      ctx.lineTo(endX - 8 * big * Math.cos(vAngle - 0.4), endY - 8 * big * Math.sin(vAngle - 0.4));
+      ctx.lineTo(endX - 8 * big * Math.cos(vAngle + 0.4), endY - 8 * big * Math.sin(vAngle + 0.4));
       ctx.closePath();
       ctx.fill();
     }
@@ -440,6 +442,18 @@ const ProjectileMotion = () => {
   
   // Get physics values for display
   const phys = toPhysics(position.x, position.y);
+
+  if (isPhone) {
+    return (
+      <ProjectilePhone
+        canvas={<canvas ref={canvasRef} width={WIDTH * SHARP} height={HEIGHT * SHARP} />}
+        launched={launched} launch={launch} reset={reset}
+        angle={launchAngle} setAngle={setLaunchAngle} speed={launchSpeed} setSpeed={setLaunchSpeed}
+        wind={wind} setWind={setWind} damping={damping} setDamping={setDamping} phys={phys} velocity={velocity}
+        data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}
+      />
+    );
+  }
   
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">

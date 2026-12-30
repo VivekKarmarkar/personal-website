@@ -108,6 +108,8 @@ export function WaterFaucet2D({ position, rpm, onRPMChange }: WaterFaucet2DProps
             strokeWidth={2}
           />
           <circle cx={0} cy={0} r={6} fill="hsl(200, 30%, 35%)" />
+          {/* A finger needs a larger place to take it */}
+          <circle className="faucet-reach" r={30} fill="transparent" display="none" />
         </g>
 
         {/* Labels */}

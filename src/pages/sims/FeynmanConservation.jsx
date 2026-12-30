@@ -26,7 +26,7 @@ export default function FeynmanConservation() {
         <SplitNotice />
 
         {/* Simulation - full width */}
-        <div className="w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
+        <div className="sim-wide w-[calc(100vw-2rem)] ml-[calc(-50vw+50%+1rem)]">
           {isPhone ? <FeynmanPhone /> : <FeynmanConservationSim />}
         </div>
       </div>

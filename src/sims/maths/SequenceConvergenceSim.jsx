@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import usePhone from '../../hooks/usePhone';
+import SequencePhone from './SequencePhone';
 
 // Types
 const SEQUENCE_TYPES = {
@@ -383,6 +385,7 @@ const SequenceVisualizer = ({ sequenceData, epsilon, nThreshold, selectedPoint, 
 
 // Main Simulation Component
 export default function SequenceConvergenceSim() {
+  const isPhone = usePhone();
   const [epsilon, setEpsilon] = useState(0.5);
   const [sequenceType, setSequenceType] = useState('noisy');
   const [sequenceData, setSequenceData] = useState(() => generateSequence('noisy'));
@@ -573,6 +576,26 @@ export default function SequenceConvergenceSim() {
 
   const convergentCount = sequenceData.terms.filter((_, index) => index + 1 >= nThreshold).length;
   const totalTerms = sequenceData.terms.length;
+
+  if (isPhone) {
+    const selectTerm = (n) => {
+      const term = sequenceData.terms[n - 1];
+      const distance = Math.abs(term - sequenceData.limit);
+      setSelectedPoint({ index: n - 1, n, term, distance, withinEpsilon: distance < activeEpsilon });
+    };
+    return (
+      <SequencePhone
+        data={sequenceData} types={SEQUENCE_TYPES} type={sequenceType} renew={() => { generateNewSequence(); setUserN(''); setChallengeResult(null); }}
+        setType={(type) => { handleSequenceTypeChange(type); setUserN(''); setChallengeResult(null); }}
+        epsilon={activeEpsilon} setEpsilon={(value) => { setIsPlaying(false); setEpsilon(value); }} n={nThreshold}
+        playing={isPlaying} playPause={handlePlayPause} speed={playSpeed} setSpeed={setPlaySpeed}
+        selected={selectedPoint} select={selectTerm}
+        challenge={challengeMode} result={challengeResult}
+        userN={userN} setUserN={(value) => { setUserN(value); setChallengeResult(null); }}
+        start={() => { setIsPlaying(false); startChallenge(); }} exit={() => { exitChallenge(); setSelectedPoint(null); }} check={checkAnswer}
+      />
+    );
+  }
 
   return (
     <div className="seq w-full text-white">

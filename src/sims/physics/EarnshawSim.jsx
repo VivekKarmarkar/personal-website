@@ -1,16 +1,24 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneNotice, SplitNotice } from '../../components/PhoneSim';
+import Layout from '../../components/Layout';
 import DemoVideoButton from '../../components/DemoVideoButton';
 import usePhone, { PHONE_QUERY } from '../../hooks/usePhone';
+import EarnshawPhone from './EarnshawPhone';
 
 // The drawing's size, and how many canvas pixels each of its units gets: more on a phone, where it is small
 const WIDTH = 600;
 const HEIGHT = 500;
 const SHARP = window.matchMedia(PHONE_QUERY).matches ? Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))) : 1;
 
+// What the canvas shows: all of the drawing, or on a phone the part around the charges, larger
+const FULL = { x: 0, y: 0, width: WIDTH };
+const CLOSE = { x: 90, y: 45, width: 420 };
+
 const ElectrostaticEquilibrium = () => {
   const isPhone = usePhone(); // the drawing is smaller there, so its words are larger
+  const shown = isPhone ? CLOSE : FULL;
+  const zoom = WIDTH / shown.width;
   const canvasRef = useRef(null);
   const [testChargePos, setTestChargePos] = useState({ x: 300, y: 250 });
   const [isDragging, setIsDragging] = useState(false);
@@ -301,7 +309,7 @@ const ElectrostaticEquilibrium = () => {
     const ctx = canvas.getContext('2d');
     const width = WIDTH;
     const height = HEIGHT;
-    ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
+    ctx.setTransform(SHARP * zoom, 0, 0, SHARP * zoom, -shown.x * SHARP * zoom, -shown.y * SHARP * zoom);
     
     // Clear
     ctx.fillStyle = '#1a1a2e';
@@ -526,7 +534,7 @@ const ElectrostaticEquilibrium = () => {
         
         if (Math.abs(EdotN) > 0.1) {
           // Arrow length proportional to |E·n|
-          const arrowLen = Math.min(25, Math.abs(EdotN) * 3);
+          const arrowLen = isPhone ? Math.min(32, Math.abs(EdotN) * 7) : Math.min(25, Math.abs(EdotN) * 3);
           
           // Color: red for outward (positive flux), cyan for inward (negative flux)
           const isOutward = EdotN > 0;
@@ -567,9 +575,9 @@ const ElectrostaticEquilibrium = () => {
       
       // Label
       ctx.fillStyle = 'yellow';
-      ctx.font = `${isPhone ? 20 : 12}px Arial`;
+      ctx.font = `${isPhone ? 16 : 12}px Arial`;
       ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
-      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + (isPhone ? 13 : 5));
+      ctx.fillText('Surface', testChargePos.x + gaussianRadius + 5, testChargePos.y + (isPhone ? 8 : 5));
     }
     
     // Draw test charge (positive)
@@ -604,7 +612,7 @@ const ElectrostaticEquilibrium = () => {
     
     // Point P₀ label
     ctx.fillStyle = 'white';
-    ctx.font = `${isPhone ? 20 : 14}px Arial`;
+    ctx.font = `${isPhone ? 16 : 14}px Arial`;
     ctx.fillText('P₀', testChargePos.x + (isPhone ? -38 : 15), testChargePos.y - 15);
     
   }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints, isPhone]);
@@ -612,8 +620,8 @@ const ElectrostaticEquilibrium = () => {
   // Mouse handlers
   const handleMouseDown = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (WIDTH / rect.width);
-    const y = (e.clientY - rect.top) * (HEIGHT / rect.height);
+    const x = shown.x + (e.clientX - rect.left) * (shown.width / rect.width);
+    const y = shown.y + (e.clientY - rect.top) * (shown.width / rect.width);
     
     const dist = Math.sqrt((x - testChargePos.x) ** 2 + (y - testChargePos.y) ** 2);
     if (dist < 25) {
@@ -629,8 +637,8 @@ const ElectrostaticEquilibrium = () => {
   const handleMouseMove = (e) => {
     if (!isDragging) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = Math.max(50, Math.min(550, (e.clientX - rect.left) * (WIDTH / rect.width)));
-    const y = Math.max(50, Math.min(450, (e.clientY - rect.top) * (HEIGHT / rect.height)));
+    const x = Math.max(isPhone ? 115 : 50, Math.min(isPhone ? 485 : 550, shown.x + (e.clientX - rect.left) * (shown.width / rect.width)));
+    const y = Math.max(isPhone ? 70 : 50, Math.min(isPhone ? 370 : 450, shown.y + (e.clientY - rect.top) * (shown.width / rect.width)));
     setTestChargePos({ x, y });
     posRef.current = { x, y };
   };
@@ -654,6 +662,34 @@ const ElectrostaticEquilibrium = () => {
     (testChargePos.x - triangleCenter.x) ** 2 + 
     (testChargePos.y - triangleCenter.y) ** 2
   ) < 15;
+
+  if (isPhone) {
+    return (
+      <Layout className="sim-layout">
+        <article>
+          <div className="sim-back">
+            <Link to="/interactive-sims" className="inline-flex items-center text-dark-muted">← Back to Simulations</Link>
+            <DemoVideoButton simId="earnshaw-theorem" />
+            <PhoneNotice />
+          </div>
+          <EarnshawPhone
+            canvas={(
+              <canvas
+                ref={canvasRef}
+                data-charge={`${(testChargePos.x - shown.x) / shown.width},${(testChargePos.y - shown.y) / (shown.width * HEIGHT / WIDTH)}`}
+                width={WIDTH * SHARP} height={HEIGHT * SHARP}
+                onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}
+              />
+            )}
+            animating={animating} toggle={toggleAnimation} center={moveToCenter} magnitude={magnitude} isAtCenter={isAtCenter}
+            surface={showGaussianSurface} setSurface={setShowGaussianSurface} lines={showFieldLines} setLines={setShowFieldLines}
+            vectors={showFieldVectors} setVectors={setShowFieldVectors} radius={gaussianRadius} setRadius={setGaussianRadius}
+            data={{ collecting: collectingData, count: collectedData.length, onToggle: toggleDataCollection, onDownload: downloadData }}
+          />
+        </article>
+      </Layout>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-4">

@@ -1,13 +1,20 @@
 import { useSimulationState } from './hooks/useSimulationState';
 import { SimulationScene2D } from './components/SimulationScene2D';
 import { ControlPanel } from './components/ControlPanel';
+import { GeneratorPhone } from './components/GeneratorPhone';
+import usePhone from '../../../hooks/usePhone';
 
 interface ElectromagneticGeneratorSimProps {
   height?: string;
 }
 
 export function ElectromagneticGeneratorSim({ height = '700px' }: ElectromagneticGeneratorSimProps) {
+  const isPhone = usePhone();
   const { state, updateState, magneticDipole, circularCoil } = useSimulationState();
+
+  if (isPhone) {
+    return <GeneratorPhone state={state} magneticDipole={magneticDipole} circularCoil={circularCoil} onUpdateState={updateState} />;
+  }
 
   return (
     <div className="emg w-full bg-gray-950 rounded-lg overflow-hidden" style={{ height }}>

@@ -26,7 +26,7 @@ export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdat
         width="100%"
         height="100%"
         // On a phone, only the part with something in it, so that it is larger
-        viewBox={isPhone ? '-315 -290 590 430' : `${-viewBox.width / 2} ${-viewBox.height / 2} ${viewBox.width} ${viewBox.height}`}
+        viewBox={isPhone ? '-312 -258 582 365' : `${-viewBox.width / 2} ${-viewBox.height / 2} ${viewBox.width} ${viewBox.height}`}
         className="border border-gray-700 rounded-lg"
       >
         {/* Magnetic field lines (render first, behind everything) */}
