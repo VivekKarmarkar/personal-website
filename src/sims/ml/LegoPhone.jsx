@@ -37,6 +37,8 @@ const linesOfLayer = (generate, layers, index, optimized, only) => {
   if ((!optimized || only === 'activation') && index < layers.length - 1) {
     compare({ activation: layers[index].activation === 'tanh' ? 'sigmoid' : 'tanh' }, optimized)
   }
+  // The output layer has no activation to compare, but where it is used is its line too
+  if (index === layers.length - 1) lines.forEach((line, i) => { if (line.includes(`self.layers[${index}](x)`)) found.add(i) })
   return found
 }
 
@@ -171,6 +173,7 @@ function Code({ code, language, framework, optimized, layerLines, focusLines, fo
   const lines = useMemo(
     () => Prism.highlight(code, Prism.languages[language], language).split('\n'), [code, language])
   const [flash, setFlash] = useState({ lines: new Set(), id: 0 })
+  const seen = useRef(0) // the last change that was brought into view
   const previous = useRef({ code, framework, optimized })
 
   // Show the lines that the last tap changed, and bring them into view
@@ -192,7 +195,11 @@ function Code({ code, language, framework, optimized, layerLines, focusLines, fo
   useEffect(() => {
     const box = ref.current
     const plain = code.split('\n')
-    const wanted = [...(flash.lines.size ? flash.lines : focusLines)].filter(i => plain[i]?.trim() && !plain[i].startsWith('#'))
+    // After a change, its lines that are the layer's own; after a tap on a layer, that layer's lines
+    const isNew = seen.current !== flash.id
+    seen.current = flash.id
+    const own = [...flash.lines].filter(i => focusLines.has(i))
+    const wanted = [...(!isNew || !flash.lines.size ? focusLines : own.length ? own : flash.lines)].filter(i => plain[i]?.trim() && !plain[i].startsWith('#'))
     if (!wanted.length) return
     const first = box.querySelector(`[data-line="${Math.min(...wanted)}"]`)
     const last = box.querySelector(`[data-line="${Math.max(...wanted)}"]`)
@@ -248,7 +255,12 @@ export default function LegoPhone({
   const select = (index, part = null) => { resetConfirm(); setSelected(index); setAspect(part); setFocus(f => f + 1) }
   const cycle = (index) => { cycleActivation(index); select(index, 'activation') }
   const add = () => { addLayer(); select(layers.length === 0 ? 0 : layers.length - 1) }
-  const remove = () => { removeLayer(selected); if (deleteConfirm === selected) setSelected(null) }
+  // After deleting, the layer beside it is selected: another tap on the same place then does no harm
+  const remove = () => {
+    const sure = deleteConfirm === selected
+    removeLayer(selected)
+    if (sure) { setSelected(Math.max(0, selected - 1)); setAspect(null); setFocus(f => f + 1) }
+  }
   const color = !layer ? '#FCCC0A' : isOutput ? '#22c55e' : values[layer.activation].color
 
   return (

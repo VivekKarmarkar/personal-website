@@ -594,6 +594,7 @@ export default function SequenceConvergenceSim() {
       const distance = Math.abs(term - sequenceData.limit);
       setSelectedPoint({ index: n - 1, n, term, distance, withinEpsilon: distance < activeEpsilon });
     };
+    const shownEpsilon = Math.round(activeEpsilon * 1000) / 1000; // 0.51 − 0.41 is not quite 0.1
     // An ε whose N can be found on the plot, and is not squeezed into its first terms
     const challengeWith = (data) => {
       startChallenge();
@@ -614,7 +615,7 @@ export default function SequenceConvergenceSim() {
     return (
       <SequencePhone
         data={sequenceData} types={SEQUENCE_TYPES} type={sequenceType} renew={() => show(sequenceType)} setType={show}
-        epsilon={activeEpsilon} setEpsilon={(value) => { setIsPlaying(false); setEpsilon(value); }} n={trueN(sequenceData, activeEpsilon)}
+        epsilon={shownEpsilon} setEpsilon={(value) => { setIsPlaying(false); setEpsilon(value); }} n={trueN(sequenceData, shownEpsilon)}
         playing={isPlaying} playPause={handlePlayPause} speed={playSpeed} setSpeed={setPlaySpeed}
         selected={selectedPoint} select={selectTerm}
         challenge={challengeMode} result={challengeResult}

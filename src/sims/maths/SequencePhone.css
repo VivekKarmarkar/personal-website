@@ -8,8 +8,8 @@
 .sq-types .ph-tabs { flex: 1; }
 .ph .sq-types > button { min-height: 2.5rem; font-size: 1.125rem; }
 .sq-term { display: flex; align-items: center; gap: 0.5rem; }
-.ph .sq-term button { width: 3rem; font-size: 1.5rem; line-height: 1; color: #fbbf24; }
-.sq-term p { flex: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ph .sq-term button { flex: none; width: 2.75rem; font-size: 1.5rem; line-height: 1; color: #fbbf24; }
+.sq-term p { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sq-epsilon { display: flex; align-items: center; gap: 0.5rem; }
 .sq-epsilon label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; }
 .sq-epsilon label span { font: 700 0.875rem ui-monospace, Menlo, Consolas, monospace; color: #34d399; white-space: nowrap; }

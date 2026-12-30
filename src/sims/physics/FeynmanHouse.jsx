@@ -17,32 +17,27 @@ const ROOMS = { living: '🛋️ Living Room', bath: '🚿 Bathroom' }
 const other = (room) => (room === 'living' ? 'bath' : 'living')
 const plural = (n) => `${n} block${n === 1 ? '' : 's'}`
 
-// Places on the floor, so that a block lands where it can be seen and taken. A little disorder is kept.
-const spot = (index, count) => {
-  const wide = window.matchMedia('(orientation: landscape)').matches
-  const columns = count > 15 ? (wide ? 6 : 10) : count > 8 ? 5 : 4
-  const rows = Math.ceil(count / columns)
-  const jitter = () => count > 15 ? 0 : (Math.random() - 0.5) * 0.08
-  return {
-    x: Math.max(0, Math.min(1, (index % columns) / (columns - 1) + jitter())),
-    y: Math.max(0, Math.min(1, (rows > 1 ? Math.floor(index / columns) / (rows - 1) : 0.4) + jitter())),
-  }
+// A floor is a grid of places as large as a block, so that blocks can lie there without covering each other
+const cellOf = ({ columns, rows }, i) => ({
+  x: columns > 1 ? (i % columns) / (columns - 1) : 0.5,
+  y: rows > 1 ? Math.floor(i / columns) / (rows - 1) : 0.5,
+})
+const spread = (grid, i, count) => {
+  const cells = grid.columns * grid.rows
+  return cellOf(grid, count <= cells ? Math.floor(((i + 0.5) * cells) / count) : i % cells)
 }
-// A free place on the floor: of many, the one farthest from the blocks that lie there
-const free = (others, ratio = 2) => {
+// Of the places, the one farthest from the blocks that lie there
+const free = (others, grid = { columns: 5, rows: 3 }) => {
   let best = null
-  for (let i = 0; i < 200; i++) {
-    const at = { x: Math.random(), y: Math.random() }
-    const room = Math.min(9, ...others.map(b => Math.max(Math.abs(b.x - at.x) * ratio, Math.abs(b.y - at.y))))
+  for (let i = 0; i < grid.columns * grid.rows; i++) {
+    const at = cellOf(grid, i)
+    const room = Math.min(1.5, ...others.map(b => Math.max(Math.abs(b.x - at.x) * (grid.columns - 1), Math.abs(b.y - at.y) * (grid.rows - 1)))) + Math.random() * 0.1
     if (!best || room > best.room) best = { ...at, room }
   }
   return { x: best.x, y: best.y }
 }
 
-const place = (counts) => {
-  let id = 0
-  return Object.entries(counts).flatMap(([at, count]) => Array.from({ length: count }, (_, i) => ({ id: id++, at, ...spot(i, count) })))
-}
+const place = (counts) => Object.entries(counts).flatMap(([at, count]) => Array(count).fill(at)).map((at, id) => ({ id, at, x: 0, y: 0 }))
 
 // The same house as on the laptop: the game starts with the blocks hidden, the playground with all in sight
 export const newHouse = (game) => ({
@@ -50,6 +45,7 @@ export const newHouse = (game) => ({
   room: 'living',
   doors: { living: false, bath: false },
   windowOpen: false, rugFolded: false, boxOpen: false, boxOnScale: false, ruler: false, mom: game,
+  grids: {}, // the places on the floor of each room, once it has been seen
   measurements: [], formula: [], target: 'toybox', results: { toybox: null, tub: null, total: null },
 })
 
@@ -79,6 +75,7 @@ const evaluate = (formula) => {
 }
 const written = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(2))
 
+const RESULTS_AND_ROOMS = ['living', 'bath', 'toybox', 'tub']
 const RESULTS = { toybox: ['🧸', 'Toybox'], tub: ['🛁', 'Bathtub'], total: ['🎯', 'Total'] }
 
 function Calculator({ house, change, count, isOld, onClose, say }) {
@@ -92,16 +89,21 @@ function Calculator({ house, change, count, isOld, onClose, say }) {
     const right = Math.abs(value - (target === 'total' ? TOTAL : count(target))) < 0.01
     const used = formula.filter(item => item.id).map(item => measurements.find(m => m.id === item.id)).filter(Boolean)
     const old = used.find(isOld)
-    if (target === 'total' && right && !used.some(m => m.kind)) return setWrong('28 it is, but only a number you typed. Find it from what you saw and measured.')
+    if (right && !used.some(m => m.kind)) return setWrong('That is only a number you typed. Find it from what you measured.')
+    // A right account of the places counted so far, with others still to be found, as Feynman's mother has it
+    const missing = target === 'total' && value < TOTAL && used.length > 0
+      && used.every(m => RESULTS_AND_ROOMS.includes(m.kind) && !isOld(m)) && new Set(used.map(m => m.kind)).size === used.length
+      && Math.abs(value - used.reduce((sum, m) => sum + m.value, 0)) < 0.01
     const name = RESULTS[target][1]
     const number = measurements.filter(m => m.name.startsWith(`${name} #`)).length + 1
     change(h => ({
-      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: count(target) } },
-      measurements: [{ id: Date.now(), name: `${name} #${number}`, value, unit: 'blocks', kind: target, was: count(target) }, ...h.measurements],
+      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: count(target), missing } },
+      measurements: right ? [{ id: Date.now(), name: `${name} #${number}`, value, unit: 'blocks', kind: target, was: count(target) }, ...h.measurements] : h.measurements,
     }))
-    if (!right) return setWrong(old ? `A block moved after you saved “${old.name}”. Measure it again.` : 'Not right yet. Try another formula.')
+    if (!right) return setWrong(old ? `“${old.name}” is old: a block has moved since.`
+      : missing ? `${plural(TOTAL - value)} missing. Where have you not looked?` : 'Not right yet. Try another formula.')
     say(target === 'total'
-      ? `🎉 ${text} = 28. Wherever the blocks are, their number stays the same.`
+      ? `🎉 ${text} = 28. Move a block and count again: it stays 28.`
       : `✅ ${name}: ${written(value)}. You counted them without looking.`)
     onClose()
   }
@@ -123,8 +125,7 @@ function Calculator({ house, change, count, isOld, onClose, say }) {
       <div className="fh-sum">
         <div className="fh-display">
           <p>{text || 'Tap measurements and signs'}</p>
-          <b>{value === null ? '--' : `= ${written(value)}`}{wrong && ' ❌'}</b>
-          {wrong && <p className="out" role="status">{wrong}</p>}
+          <div><p className="out" role="status">{wrong}</p><b>{value === null ? '--' : `= ${written(value)}`}</b></div>
         </div>
         <div className="fh-signs">
           {['(', ')', '+', '−', '÷'].map(op => <button key={op} onClick={() => add({ op })}>{op}</button>)}
@@ -196,16 +197,15 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     setMessage(`💾 ${name}: ${written(value)} ${unit}, saved for the calculator.${next}`)
   }
   const put = (id, at, where = {}) => change(h => ({ ...h, blocks: h.blocks.map(b => (b.id === id ? { ...b, at, ...where } : b)) }))
-  const place = (to) => {
-    const floor = to === room && floorRef.current
-    return free(blocks.filter(b => b.at === to), floor ? (floor.clientWidth - 34) / (floor.clientHeight - 34) : 2)
-  }
+  const freePlace = (to) => free(blocks.filter(b => b.at === to), house.grids[to])
   const takeOut = (from, id = blocks.filter(b => b.at === from).pop()?.id) => {
     if (id === undefined) return
     const to = from === 'tub' ? 'bath' : 'living'
-    put(id, to, place(to))
+    put(id, to, freePlace(to))
     setMessage(`On the floor, and counted. Tap ${to === 'bath' ? '🚿' : '🛋️'} at the top to save the count.`)
   }
+
+  const blockSize = () => parseFloat(getComputedStyle(stageRef.current).getPropertyValue('--block')) * 16
 
   // Which part of the room is under the finger
   const under = (x, y) => [...stageRef.current.querySelectorAll('[data-drop]')].find(el => {
@@ -240,11 +240,11 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     }
     if (target === 'door') {
       if (!doors[other(room)]) return setMessage(`The door of the ${ROOMS[other(room)].slice(3).trim().toLowerCase()} is closed. Open it first.`)
-      put(id, other(room), place(other(room)))
+      put(id, other(room), freePlace(other(room)))
       return setMessage(`The block is now in the ${ROOMS[other(room)].slice(3).trim().toLowerCase()}.`)
     }
     const floor = floorRef.current.getBoundingClientRect()
-    const size = parseFloat(getComputedStyle(stageRef.current).getPropertyValue('--block')) * 16
+    const size = blockSize()
     put(id, room, {
       x: Math.max(0, Math.min(1, (x - floor.left - size / 2) / (floor.width - size))),
       y: Math.max(0, Math.min(1, (y - floor.top - size / 2) / (floor.height - size))),
@@ -312,6 +312,28 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
+  // When a floor is seen for the first time, or has another shape because the phone was turned, its blocks are laid out
+  useLayoutEffect(() => {
+    const layOut = () => {
+      const floor = floorRef.current
+      if (!floor) return
+      const size = blockSize() + 1
+      const grid = { columns: Math.max(1, Math.floor((floor.clientWidth + 1) / size)), rows: Math.max(1, Math.floor((floor.clientHeight + 1) / size)) }
+      change(h => {
+        const old = h.grids[room]
+        if (old && old.columns === grid.columns && old.rows === grid.rows) return h
+        const here = h.blocks.filter(b => b.at === room)
+        return {
+          ...h, grids: { ...h.grids, [room]: grid },
+          blocks: h.blocks.map(b => (b.at === room ? { ...b, ...spread(grid, here.indexOf(b), here.length) } : b)),
+        }
+      })
+    }
+    layOut()
+    window.addEventListener('resize', layOut)
+    return () => window.removeEventListener('resize', layOut)
+  }, [room, open]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // Blocks in a hiding place are as large as they can be with all of them in sight
   useLayoutEffect(() => {
     stageRef.current.querySelectorAll('.fh-fit').forEach((box) => {
@@ -339,7 +361,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
             }}
           >
             <small>{icon}{truth === null ? <i> seen</i> : key === 'total' ? ' of 28' : ''}</small>
-            <b>{value === null ? (truth === null ? '--' : '?') : written(value)}{truth !== null && value !== null && (isOld(results[key]) ? <i> old</i> : Math.abs(value - truth) < 0.01 ? ' ✅' : ' ❌')}</b>
+            <b>{value === null ? (truth === null ? '--' : '?') : written(value)}{truth !== null && value !== null && (results[key].missing ? '' : isOld(results[key]) ? <i> old</i> : Math.abs(value - truth) < 0.01 ? ' ✅' : ' ❌')}</b>
           </button>
         ))}
       </div>

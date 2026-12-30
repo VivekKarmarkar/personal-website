@@ -126,6 +126,7 @@ export default function SequencePhone({
       <p className="sq-definition">
         {!challenge && <>For <i className="e">ε = {epsilon.toFixed(3)}</i>: </>}
         n ≥ <i className="n">{shownN}</i> ⟹ |xₙ − <i className="l">{data.limit}</i>| &lt; <i className="e">{epsilon.toFixed(3)}</i>
+        {challenge && (result === 'correct' ? <i className="in"> ✓</i> : result ? <i className="out"> ✗ false</i> : ' ?')}
       </p>
       <Plot
         data={data} epsilon={epsilon} n={n} revealed={!challenge || result === 'correct'}
@@ -140,14 +141,14 @@ export default function SequencePhone({
       {selected ? (
         <p onClick={challenge ? undefined : clear}>
           <span>|x<sub>{selected.n}</sub> − {data.limit}| = {selected.distance.toFixed(3)}</span>
-          <b className={selected.withinEpsilon ? 'in' : 'out'}>
-            {selected.withinEpsilon ? '< ε ✓ within ε' : '≥ ε ✗ outside'}{!challenge && <small> ✕</small>}
+          <b className={selected.distance < epsilon ? 'in' : 'out'}>
+            {selected.distance < epsilon ? '< ε: within ✓' : '≥ ε: outside'}{!challenge && <small> ✕</small>}
           </b>
         </p>
       ) : (
         <p>
-          <span>{challenge ? 'Slide a finger along the plot' : beyond ? 'N is beyond these terms:' : <><b className="in">{caught}</b> of {total} terms from N on</>}</span>
-          <span>{challenge ? 'to try N, and step with ‹ ›' : beyond ? 'further away, but it exists' : 'Touch the plot to check a term'}</span>
+          <span>{challenge ? 'Slide along the plot' : beyond ? 'N is beyond the plot:' : <><b className="in">{caught}</b> terms from N on</>}</span>
+          <span>{challenge ? 'to try N, step with ‹ ›' : beyond ? 'further, but it exists' : 'Touch one to check it'}</span>
         </p>
       )}
       <button onClick={() => step(1)} aria-label="Next term">›</button>

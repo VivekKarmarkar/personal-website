@@ -31,7 +31,7 @@
   box-shadow: 0 1px 3px #0006;
 }
 /* A playground has up to 28 on this floor. The size stays, so that they never grow into each other */
-.fh.many { --block: 1.5rem; }
+.fh.many { --block: 1.4375rem; }
 .fh-block::after { content: ''; position: absolute; inset: -0.25rem; }
 [data-held] { filter: brightness(1.1) drop-shadow(0 6px 6px #0007); z-index: 20 !important; }
 .ph .fh-small { width: var(--small); height: var(--small); min-height: 0; padding: 0; border-radius: 0.25rem; border: 2px solid #dc2626; background: #f87171; font-size: min(0.75rem, calc(var(--small) * 0.55)); line-height: 1; }
@@ -90,7 +90,9 @@
 .fh-sum { display: grid; gap: 0.375rem; align-content: start; }
 .fh-display { padding: 0.25rem 0.5rem; border-radius: 0.5rem; background: #030712; min-height: 3.375rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
 .fh-display p { color: #d1d5db; min-height: 1.25rem; overflow-wrap: anywhere; }
-.fh-display b { display: block; text-align: right; font-size: 1.25rem; line-height: 1.2; color: #4ade80; }
+.fh-display > div { display: flex; align-items: center; gap: 0.5rem; min-height: 1.875rem; }
+.fh-display > div p { flex: 1; min-height: 0; font-size: 0.75rem; line-height: 1.2; }
+.fh-display b { white-space: nowrap; font-size: 1.25rem; line-height: 1.2; color: #4ade80; }
 .fh-signs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; }
 .ph .fh-signs button { padding: 0; font-size: 1.125rem; background: #6d28d9; }
 .ph .fh-signs .ph-stop { background: #dc2626; }
