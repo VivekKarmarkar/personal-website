@@ -70,9 +70,9 @@ export default function SimDemo() {
 
             <h2>How It Was Created</h2>
             <p>
-              This was a test of Opus 5.6 in Claude Code Projects. Could Claude, on its own cloud computer with all
-              domains allowed, use my custom harness and skills to go to my website, {verb} this {kind}, record the
-              screen, add music, upload the video to YouTube and create this web page? What you see here is the
+              This was a test of Opus 5.6 in Claude Code Projects. Claude, on its own cloud computer with all
+              domains allowed, used my custom harness and skills to go to my website, {verb} this {kind}, record the
+              screen, add music, upload the video to YouTube and create this web page. What you see here is the
               result.{demo.howExtra && ` ${demo.howExtra}`}
             </p>
           </section>
