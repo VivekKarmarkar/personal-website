@@ -6,7 +6,7 @@ An interactive, NYC-subway-themed portfolio and educational platform: physics, m
 
 The site is organized as a subway map. Each **line** is a theme (P — AI for Physics, A — Physics for AI, E — Education, D — AI Demos, I — Claude Code Borough, W — Writing, G — Generative Art, S — Physics for Sports, F — Fun), and each **station** is a project page. The core philosophy: as AI gets better at writing code, the valuable human skill becomes *understanding* — so the flagship content makes the architecture-to-code mapping visceral instead of just presenting it.
 
-Live site: [vivekkarmarkar.vercel.app](https://vivekkarmarkar.vercel.app) (pushes to `main` auto-deploy).
+Live site: [vivekkarmarkar.tech](https://vivekkarmarkar.tech) (pushes to `main` auto-deploy).
 
 ## Features
 
