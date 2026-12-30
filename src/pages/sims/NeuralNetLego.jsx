@@ -55,13 +55,13 @@ export default function NeuralNetLego() {
             <div className="bg-neutral-900 rounded-xl p-4">
               <h3 className="text-white font-semibold mb-2 text-sm">Adding Layers</h3>
               <p className="text-dark-muted text-xs">
-                Drag the "Layer" block from the toolbox into the building area, or click the + button after existing layers.
+                Click the + button after the existing layers.
               </p>
             </div>
             <div className="bg-neutral-900 rounded-xl p-4">
               <h3 className="text-white font-semibold mb-2 text-sm">Adding Neurons</h3>
               <p className="text-dark-muted text-xs">
-                Drag neurons with different activation functions into layers, or click the + inside a layer. Click a neuron to cycle its activation.
+                Click the + below a layer to add a neuron. Click the activation box above a layer to change its activation function.
               </p>
             </div>
             <div className="bg-neutral-900 rounded-xl p-4">
