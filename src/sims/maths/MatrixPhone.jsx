@@ -16,6 +16,12 @@ export default function MatrixPhone({
   }
   const colorOf = (row) => (mode === 'nonuniform' ? AXES[row][2] : '#22d3ee')
 
+  // Under a finger the slider holds on at every 45°, where the matrix is easiest to read
+  const turn = (value) => {
+    const near = Math.round(value / 45) * 45
+    setAngle(Math.abs(value - near) <= 3 && Math.abs(value - angle) > 1 ? near : value)
+  }
+
   const view = (
     <>
       <div ref={viewRef} className="mx-view" />
@@ -26,13 +32,13 @@ export default function MatrixPhone({
   const panel = (
     <>
       <Tabs label="Transform" options={MODES} value={mode} onChange={setMode} />
-      <div className="mx-work">
+      <div className={`mx-work ${mode}`}>
         <div className="mx-sliders">
           {mode === 'identity' && <p>The identity leaves every point where it is. Choose a transform.</p>}
           {mode === 'rotation' && (
             <>
               <Tabs label="Axis" options={AXES} value={axis} onChange={setAxis} />
-              <Slide label="Angle" show={`${angle}°`} color="#22d3ee" min="0" max="360" value={angle} onChange={setAngle} />
+              <Slide label="Angle" show={`${angle}°`} color="#22d3ee" min="0" max="360" value={angle} onChange={turn} />
             </>
           )}
           {mode === 'uniform' && (

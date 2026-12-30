@@ -170,6 +170,10 @@ const ElectrostaticEquilibrium = () => {
     return snapshot;
   };
 
+  // Release on a phone: the charge follows the field, slowly where it is weak. Where there is none, it gets a tiny push
+  // in any direction, so that it can't rest at the center, nor at the three other points without a field.
+  const pull = (magnitude) => Math.min(3, 14 * magnitude);
+
   // Animation loop using refs to avoid stale closure issues
   const animate = () => {
     if (!animatingRef.current) return;
@@ -177,9 +181,9 @@ const ElectrostaticEquilibrium = () => {
     const pos = posRef.current;
     const { Ex, Ey, magnitude } = calculateField(pos.x, pos.y);
     
-    if (magnitude > 0.1) {
+    if (isPhone ? pull(magnitude) > 0.05 : magnitude > 0.1) {
       // Positive charge moves IN DIRECTION of field (attracted to negative charges)
-      const speed = 3;
+      const speed = isPhone ? pull(magnitude) : 3;
       const newX = pos.x + (Ex / magnitude) * speed;
       const newY = pos.y + (Ey / magnitude) * speed;
       
@@ -206,17 +210,8 @@ const ElectrostaticEquilibrium = () => {
         setAnimating(false);
       }
     } else if (isPhone) {
-      // At the center: a tiny push, and from there it moves away, slowly at first and then faster and faster
-      let dx = pos.x - triangleCenter.x, dy = pos.y - triangleCenter.y;
-      const r = Math.hypot(dx, dy);
-      if (r < 0.5) {
-        const angle = Math.random() * 2 * Math.PI;
-        dx = Math.cos(angle); dy = Math.sin(angle);
-      } else {
-        dx /= r; dy /= r;
-      }
-      const step = Math.max(1, r) * 0.06;
-      posRef.current = { x: pos.x + dx * step, y: pos.y + dy * step };
+      const angle = Math.random() * 2 * Math.PI;
+      posRef.current = { x: pos.x + Math.cos(angle), y: pos.y + Math.sin(angle) };
       setTestChargePos(posRef.current);
       animationRef.current = requestAnimationFrame(animate);
     } else {
@@ -597,11 +592,16 @@ const ElectrostaticEquilibrium = () => {
       ctx.font = `${isPhone ? 16 : 12}px Arial`;
       if (isPhone) {
         // Beyond the arrows, on the side that has room
-        const right = testChargePos.x < triangleCenter.x + 1;
+        const right = (trailPoints.length ? trailPoints[0].x : testChargePos.x) < triangleCenter.x + 1.5;
         ctx.textAlign = right ? 'left' : 'right';
         const x = testChargePos.x + (right ? 1 : -1) * (gaussianRadius + 40);
-        ctx.fillText('Gaussian', x, testChargePos.y - 4);
-        ctx.fillText('Surface', x, testChargePos.y + 14);
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 5;
+        ctx.lineJoin = 'round';
+        [['Gaussian', -4], ['Surface', 14]].forEach(([word, down]) => {
+          ctx.strokeText(word, x, testChargePos.y + down);
+          ctx.fillText(word, x, testChargePos.y + down);
+        });
         ctx.textAlign = 'left';
       } else {
         ctx.fillText('Gaussian', testChargePos.x + gaussianRadius + 5, testChargePos.y - 10);
@@ -642,6 +642,12 @@ const ElectrostaticEquilibrium = () => {
     // Point P₀ label
     ctx.fillStyle = 'white';
     ctx.font = `${isPhone ? 16 : 14}px Arial`;
+    if (isPhone) {
+      ctx.strokeStyle = '#1a1a2e';
+      ctx.lineWidth = 5;
+      ctx.lineJoin = 'round';
+      ctx.strokeText('P₀', testChargePos.x + 12, testChargePos.y - 12);
+    }
     ctx.fillText('P₀', testChargePos.x + (isPhone ? 12 : 15), testChargePos.y - (isPhone ? 12 : 15));
     
   }, [testChargePos, showGaussianSurface, showFieldLines, showFieldVectors, gaussianRadius, trailPoints, isPhone]);

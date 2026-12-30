@@ -191,8 +191,16 @@ export default function MatrixTransformsSim() {
       camera.lookAt(0, 0, 0)
     }
     updateCamera()
-    // On a phone the camera steps back for a large scale, so that the ball stays in the picture
-    stepBack.current = (largest) => { radius = Math.max(4.7, 2.5 * largest + 0.3); updateCamera() }
+    // On a phone the camera stands where the axes' names fit, and for the scales where the largest ball fits.
+    // It doesn't move with the slider, so that a ball that grows is seen to grow.
+    let scales = false
+    const stand = () => {
+      const { aspect } = camera
+      const half = 0.55 * Math.min(1, aspect)
+      radius = scales ? 3 * Math.sqrt(1 + 1 / half ** 2) : Math.max(4.7, 1.35 + 3.05 / aspect)
+      updateCamera()
+    }
+    stepBack.current = (isScale) => { scales = isScale; stand() }
 
     const onDown = (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY }
     const onUp = () => { dragging = false }
@@ -221,6 +229,7 @@ export default function MatrixTransformsSim() {
       const w = container.clientWidth, h = container.clientHeight
       camera.aspect = w / h
       camera.updateProjectionMatrix()
+      if (isPhone) stand()
       renderer.setSize(w, h)
     }
     const observer = new ResizeObserver(onResize)
@@ -282,7 +291,7 @@ export default function MatrixTransformsSim() {
       default: m = identity()
     }
     setMatrix(m)
-    if (isPhone) stepBack.current?.(mode === 'uniform' ? uniformScale : mode === 'nonuniform' ? Math.max(scaleX, scaleY, scaleZ) : 1)
+    if (isPhone) stepBack.current?.(mode === 'uniform' || mode === 'nonuniform')
   }, [isPhone, mode, axis, angle, uniformScale, scaleX, scaleY, scaleZ])
 
   const reset = () => {

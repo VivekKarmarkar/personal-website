@@ -29,9 +29,14 @@ export function GeneratorPhone({ state: given, magneticDipole, circularCoil, onU
   };
   const peak = at(peakEMF);
   const state = { ...given, ...at(peakEMF * Math.sin(given.magnetRotation)) };
-  const milli = (value: number) => (value * 1000).toFixed(value < 0.1 ? 1 : 0);
+  // Three digits with the prefix that fits, so that a small value is not shown as zero
+  const written = (value: number, unit: string) => {
+    const [factor, prefix] = value >= 1 || value === 0 ? [1, ''] : value >= 1e-3 ? [1e3, 'm'] : [1e6, 'µ'];
+    const shown = value * factor;
+    return `${shown.toFixed(shown >= 100 || shown === 0 ? 0 : shown >= 10 ? 1 : 2)} ${prefix}${unit}`;
+  };
   const values = [
-    ['Peak EMF', `${peak.inducedEMF.toFixed(2)} V`], ['Peak current', `${milli(peak.inducedCurrent)} mA`], ['Peak power', `${milli(peak.power)} mW`],
+    ['Peak EMF', written(peak.inducedEMF, 'V')], ['Peak current', written(peak.inducedCurrent, 'A')], ['Peak power', written(peak.power, 'W')],
   ];
   const view = <SimulationScene2D state={state} magneticDipole={magneticDipole} circularCoil={circularCoil} onUpdateState={onUpdateState} />;
   const panel = (

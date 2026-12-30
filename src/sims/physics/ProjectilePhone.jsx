@@ -8,13 +8,13 @@ export default function ProjectilePhone({
 }) {
   const state = [
     ['x', phys.x, 'm', '#fbbf24'], ['y', Math.max(0, phys.y), 'm', '#fbbf24'],
-    ['vₓ', velocity.vx, 'm/s', '#f87171'], ['vᵧ', velocity.vy, 'm/s', '#f87171'],
+    [<>v<sub>x</sub></>, velocity.vx, 'm/s', '#f87171'], [<>v<sub>y</sub></>, velocity.vy, 'm/s', '#f87171'],
   ]
   const panel = (
     <>
       <div className="pj-state ph-num">
-        {state.map(([name, value, unit, color]) => (
-          <span key={name}>{name} <b style={{ color }}>{value.toFixed(1)}</b> <small>{unit}</small></span>
+        {state.map(([name, value, unit, color], i) => (
+          <span key={i}>{name} <b style={{ color }}>{value.toFixed(1)}</b> <small>{unit}</small></span>
         ))}
       </div>
       <Slide label="Angle" show={`${angle}°`} min="10" max="80" value={angle} onChange={setAngle} disabled={launched} />
@@ -33,7 +33,7 @@ export default function ProjectilePhone({
       <DataCard {...data} unit="points" />
       <div className="ph-card">
         <h3>Constants</h3>
-        <p>g = 9.8 m/s² · e = 0.5 (each bounce keeps half of the speed into the surface) · b = 0.3 /s (air resistance)</p>
+        <p>g = 9.8 m/s² · e = 0.5 (each bounce keeps half of the speed into the surface) · the ground also takes 5% of the speed along it at each touch · b = 0.3 /s (air resistance)</p>
       </div>
     </Stage>
   )

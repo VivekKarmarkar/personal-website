@@ -62,7 +62,7 @@ export function DraggableCompass2D({ dipole, visible, size, initialPosition }: D
       style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
       className="draggable-compass"
     >
-      <Compass2D position={position} dipole={dipole} visible={true} size={size} />
+      <Compass2D position={position} dipole={dipole} visible={true} size={size} bold={isPhone} />
       {isPhone && !moved && (
         <text x={position.x} y={position.y + size + 24} textAnchor="middle" fontSize={20} fill="#fca5a5">drag me</text>
       )}

@@ -2,9 +2,10 @@ interface WoodenWheel2DProps {
   position: { x: number; y: number };
   radius: number;
   rotation: number;
+  letters?: number; // size of N and S
 }
 
-export function WoodenWheel2D({ position, radius, rotation }: WoodenWheel2DProps) {
+export function WoodenWheel2D({ position, radius, rotation, letters = 12 }: WoodenWheel2DProps) {
   const transform = `translate(${position.x}, ${position.y}) rotate(${(rotation * 180) / Math.PI})`;
 
   return (
@@ -64,20 +65,20 @@ export function WoodenWheel2D({ position, radius, rotation }: WoodenWheel2DProps
         {/* Labels */}
         <text
           x={radius * 0.5}
-          y={3}
+          y={letters / 4}
           textAnchor="middle"
           fill="white"
-          style={{ fontSize: '12px', fontWeight: 'bold' }}
+          style={{ fontSize: `${letters}px`, fontWeight: 'bold' }}
         >
           N
         </text>
 
         <text
           x={-radius * 0.5}
-          y={3}
+          y={letters / 4}
           textAnchor="middle"
           fill="white"
-          style={{ fontSize: '12px', fontWeight: 'bold' }}
+          style={{ fontSize: `${letters}px`, fontWeight: 'bold' }}
         >
           S
         </text>

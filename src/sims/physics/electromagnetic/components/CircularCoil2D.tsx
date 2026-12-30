@@ -4,9 +4,10 @@ interface CircularCoil2DProps {
   turns: number;
   current: number;
   showElectrons: boolean;
+  swing?: number; // the angle by which the current has moved the electrons, where it is known
 }
 
-export function CircularCoil2D({ position, radius, turns, current, showElectrons }: CircularCoil2DProps) {
+export function CircularCoil2D({ position, radius, turns, current, showElectrons, swing }: CircularCoil2DProps) {
   const coilWidth = turns * 12; // Width based on number of turns (horizontal orientation)
   const wireThickness = 8; // Increased thickness for more substantial appearance
   const electronsPerTurn = 8; // Number of electrons per coil turn
@@ -70,7 +71,7 @@ export function CircularCoil2D({ position, radius, turns, current, showElectrons
 
             // Time-based movement with physics velocity
             const timePhase = performance.now() * 0.001; // Remove modulo to allow continuous movement
-            const angle = baseAngle + (electronVelocity * timePhase) % (2 * Math.PI);
+            const angle = baseAngle + (swing ?? (electronVelocity * timePhase) % (2 * Math.PI));
 
             // Position along the elliptical coil winding path
             const turnCenterX = turns === 1 ? 0 : -coilWidth / 2 + (turnIndex * coilWidth) / (turns - 1);

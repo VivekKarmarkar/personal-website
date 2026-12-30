@@ -155,7 +155,8 @@ const ProjectileMotion = () => {
   };
   
   const keepTrail = () => {
-    if (trailRef.current.length > 1) setLastTrail(trailRef.current);
+    // A flight that was stopped in the air is no comparison
+    if (trailRef.current.some((p, i) => i > 0 && p.y >= groundY)) setLastTrail(trailRef.current);
   };
 
   // Launch projectile

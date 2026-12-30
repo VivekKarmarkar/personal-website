@@ -10,7 +10,7 @@ export default function EarnshawPhone({
 }) {
   const state = landed ? 'It fell onto a fixed charge'
     : animating ? (isAtCenter ? 'A tiny push…' : '… and it runs away')
-    : isAtCenter ? '⚠️ At center (unstable!)' : 'Off-center: a force pulls on it'
+    : isAtCenter ? '⚠️ At center (unstable!)' : magnitude < 0.05 ? 'Hardly any force here. Release it!' : 'Off-center: a force pulls on it'
   const panel = (
     <>
       <div className="ph-row">
@@ -20,7 +20,7 @@ export default function EarnshawPhone({
           : <button className={`ew-main ${animating ? 'ph-stop' : 'ph-go'}`} onClick={toggle}>{animating ? '⏹ Stop' : '▶ Release Charge!'}</button>}
       </div>
       <p className="ew-state">
-        <span className="ph-num">|E| at P₀: <b>{magnitude.toFixed(1)}</b></span>
+        <span className="ph-num">|E| at P₀: <b>{magnitude.toFixed(2)}</b></span>
         <span className={isAtCenter ? 'at' : ''}>{state}</span>
       </p>
       <p className="ew-why">

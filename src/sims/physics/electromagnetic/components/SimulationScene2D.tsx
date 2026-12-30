@@ -20,6 +20,14 @@ interface SimulationScene2DProps {
 // On a phone the light keeps growing over the whole range of the power, from 0.01 mW to 1 W
 const phoneBrightness = (power: number) => Math.max(0, Math.min(1, (Math.log10(power + 1e-9) + 5) / 5));
 
+// On a phone the electrons go to and fro as the current does: the charge that has passed is the current added up over
+// time, which for this generator is a cosine. The swing doesn't depend on the speed of the water, but its pace does.
+// The square root keeps a small swing visible, and the largest one short enough to follow.
+const electronSwing = ({ turns, area }: CircularCoilType, { strength }: MagneticDipole2D, rotation: number) => {
+  const largest = 10 * Math.PI * 70 ** 2;
+  return -1.9 * Math.sqrt((turns * area * strength) / largest) * Math.cos(rotation);
+};
+
 export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdateState }: SimulationScene2DProps) {
   const viewBox = { width: 800, height: 600 };
   const isPhone = usePhone();
@@ -40,6 +48,7 @@ export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdat
           viewBox={viewBox}
           density={12}
           strength={state.magnetStrength / 100}
+          clear={isPhone}
         />
 
         {/* Water faucet controller */}
@@ -50,7 +59,7 @@ export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdat
         />
 
         {/* Wooden wheel with attached bar magnet */}
-        <WoodenWheel2D position={{ x: -180, y: 0 }} radius={80} rotation={state.magnetRotation} />
+        <WoodenWheel2D position={{ x: -180, y: 0 }} radius={80} rotation={state.magnetRotation} letters={isPhone ? 20 : 12} />
 
         {/* Circular coil */}
         <CircularCoil2D
@@ -59,6 +68,7 @@ export function SimulationScene2D({ state, magneticDipole, circularCoil, onUpdat
           turns={circularCoil.turns}
           current={state.inducedCurrent}
           showElectrons={state.showElectrons}
+          swing={isPhone ? electronSwing(circularCoil, magneticDipole, state.magnetRotation) : undefined}
         />
 
         {/* Connecting wires from coil terminals to light bulb */}
