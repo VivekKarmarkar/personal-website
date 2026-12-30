@@ -50,57 +50,97 @@ export const newHouse = (game) => ({
   measurements: [], formula: [], target: 'toybox', results: { toybox: null, tub: null, total: null },
 })
 
-// The value of the formula, or null while it is not complete
+// The value of the formula, or null while it is not complete. It carries the powers of ounces and inches along,
+// because only a plain number can be a number of blocks. When different things are added, there is no unit.
 const evaluate = (formula) => {
   let i = 0
+  const nothing = { value: NaN, unit: null }
   const primary = () => {
     const item = formula[i++]
     if (item?.op === '(') {
-      const value = sum()
-      return formula[i++]?.op === ')' ? value : NaN
+      const inside = sum()
+      return formula[i++]?.op === ')' ? inside : nothing
     }
-    return item && !item.op ? item.value : NaN
+    return item && !item.op ? { value: item.value, unit: [item.unit === 'oz' ? 1 : 0, item.unit === 'in' ? 1 : 0] } : nothing
   }
   const quotient = () => {
-    let value = primary()
-    while (formula[i]?.op === '÷') { i++; value /= primary() }
-    return value
+    let a = primary()
+    while (formula[i]?.op === '÷') {
+      i++
+      const b = primary()
+      a = { value: a.value / b.value, unit: a.unit && b.unit && a.unit.map((power, k) => power - b.unit[k]) }
+    }
+    return a
   }
   const sum = () => {
-    let value = quotient()
-    while (formula[i]?.op === '+' || formula[i]?.op === '−') value = formula[i++].op === '+' ? value + quotient() : value - quotient()
-    return value
+    let a = quotient()
+    while (formula[i]?.op === '+' || formula[i]?.op === '−') {
+      const sign = formula[i++].op === '+' ? 1 : -1
+      const b = quotient()
+      a = { value: a.value + sign * b.value, unit: a.unit && b.unit && String(a.unit) === String(b.unit) ? a.unit : null }
+    }
+    return a
   }
-  const value = sum()
-  return formula.length && i === formula.length && Number.isFinite(value) ? value : null
+  const { value, unit } = sum()
+  if (!formula.length || i !== formula.length || !Number.isFinite(value)) return { value: null, unit: '' }
+  return { value, unit: { '0,0': 'blocks', '1,0': 'oz', '0,1': 'in' }[String(unit)] ?? (unit ? 'other' : 'mixed') }
 }
-const written = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(2))
+const written = (value) => (Math.abs(value - Math.round(value)) < 1e-6 ? String(Math.round(value)) : value.toFixed(2))
 
 const RESULTS_AND_ROOMS = ['living', 'bath', 'toybox', 'tub']
 const RESULTS = { toybox: ['🧸', 'Toybox'], tub: ['🛁', 'Bathtub'], total: ['🎯', 'Total'] }
 
-function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong, aim }) {
+function Calculator({ house, change, count, now, places, solved, isOld, onClose, say, wrong, setWrong, aim }) {
   const { formula, measurements, target } = house
   const [own, setOwn] = useState(null)
-  const value = evaluate(formula)
+  const { value, unit } = evaluate(formula)
+  const typed = formula.some(item => measurements.some(m => m.id === item.id && !m.kind)) // the player answers for its unit
   const add = (item) => { setWrong(''); change(h => ({ ...h, formula: [...h.formula, item] })) }
   const text = formula.map(item => item.op || written(item.value)).join(' ')
   const save = () => {
     const right = Math.abs(value - (target === 'total' ? TOTAL : count(target))) < 0.01
     const used = formula.filter(item => item.id).map(item => measurements.find(m => m.id === item.id)).filter(Boolean)
     // An old measurement beside a new one of the same thing is how one block's share is found, so that is no mistake
-    const old = used.find(m => isOld(m) && !used.some(n => n.kind === m.kind && !isOld(n)))
+    const isStale = (m) => isOld(m) && !used.some(n => n.kind === m.kind && n.unit === m.unit && !isOld(n))
+    const old = used.find(isStale)
     if (right && !used.some(m => m.kind)) return setWrong('That is only a number you typed. Find it from what you measured.')
+    if (!typed && unit !== 'blocks') {
+      return setWrong(unit === 'oz' ? `${written(value)} ounces, not blocks. What does one block weigh?`
+        : unit === 'in' ? `${written(value)} inches, not blocks. How far does one block raise it?`
+        : unit === 'mixed' ? `Blocks, ounces and inches can’t be added together.${formula.some(item => item.op === '÷') ? ' Brackets?' : ''}` : 'The units don’t give blocks. Check what you divide.')
+    }
+    // The right number has to come from the right things, or it is luck
+    if (right && target === 'total') {
+      if (used.some(m => m.kind === 'total')) return setWrong('That is your earlier answer. Count every place again.')
+      if (old) return setWrong('It was 28 before a block moved. Count again.')
+      const looked = house.doors.living && house.doors.bath && ['toybox', 'tub'].every(kind => measurements.some(m => m.kind === kind))
+      if (typed && !looked) return setWrong('28 with a number you typed. Look and measure everywhere first.')
+      if (!typed && ['living', 'bath', 'toybox', 'tub', 'rug', 'garden'].some(at => now(at) && !used.some(m => m.kind === at))) return setWrong('28, but a place with blocks is not in your sum.')
+    } else if (right && !typed && !used.some(m => m.kind === target || m.kind === 'total')) {
+      return setWrong(target === 'toybox' ? 'This says nothing about the toy box. Weigh it.' : 'This says nothing about the tub. Measure the water.')
+    }
     // A right account of the places counted so far, with others still to be found, as Feynman's mother has it
-    const missing = target === 'total' && value < TOTAL && used.length > 0
-      && used.every(m => RESULTS_AND_ROOMS.includes(m.kind) && !isOld(m)) && new Set(used.map(m => m.kind)).size === used.length
-      && Math.abs(value - used.reduce((sum, m) => sum + m.value, 0)) < 0.01
+    const summed = [...new Set(used.map(m => m.kind))].filter(kind => RESULTS_AND_ROOMS.includes(kind))
+    const missing = target === 'total' && value < TOTAL && summed.length > 0 && !typed && !old && !used.some(m => m.kind === 'total')
+      && Math.abs(value - summed.reduce((sum, kind) => sum + now(kind), 0)) < 0.01
     // The right number for the moment of a measurement, but a block has moved since: the thinking was right
     const before = !right && target !== 'total' && used.find(m => m.kind === target && isOld(m) && Math.abs(value - m.was) < 0.01)
+    if (!right && !before) {
+      // A sum that is right for another place isn't a mistake, only in the wrong place
+      const fits = Object.keys(RESULTS).find(key => key !== target && Math.abs(value - (key === 'total' ? TOTAL : count(key))) < 0.01
+        && (key === 'total' ? new Set(used.map(m => m.kind)).size > 2 : used.some(m => m.kind === key && m.unit !== 'blocks')))
+      if (fits) return setWrong(`This fits ${RESULTS[fits].join(' ')}. Tap it below and save it there.`)
+      const several = target === 'toybox' && used.find(m => m.kind === 'pad' && m.was > 1 && Math.abs(value * m.was - count('toybox')) < 0.01)
+      if (several) return setWrong(`You divided by the weight of ${several.was} blocks. What does one weigh?`)
+      const heights = target === 'tub' ? used.filter(m => m.kind === 'tub' && m.unit === 'in').map(m => m.was) : []
+      const added = Math.max(...heights) - Math.min(...heights)
+      if (added > 1 && Math.abs(value * added - count('tub')) < 0.01) return setWrong(`${added} blocks lie between the two heights. How much does one add?`)
+      if (solved(target)) return setWrong('This is not it, but your earlier answer is still right.')
+    }
     const name = RESULTS[target][1]
     const number = measurements.filter(m => m.name.startsWith(`${name} #`)).length + 1
     change(h => ({
-      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: before ? before.was : count(target), missing } },
+      ...h, formula: right ? [] : h.formula, results: { ...h.results, [target]: { value, kind: target, was: before ? before.was : count(target), missing, places } },
       measurements: right ? [{ id: Date.now(), name: `${name} #${number}`, value, unit: 'blocks', kind: target, was: count(target) }, ...h.measurements] : h.measurements,
     }))
     if (!right) return setWrong(before ? `${written(value)} was right before a block moved. How many are there now?`
@@ -119,7 +159,7 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
     setOwn(null)
   }
   const chip = (m) => (
-    <button key={m.id} className="fh-measure" onClick={() => add({ value: m.value, id: m.id })}>
+    <button key={m.id} className="fh-measure" onClick={() => add({ value: m.value, unit: m.unit, id: m.id })}>
       <span>{m.name}{isOld(m) && <i> old</i>}</span><b>{withUnit(m.value, m.unit)}</b>
     </button>
   )
@@ -129,7 +169,7 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
       <div className="fh-sum">
         <div className="fh-display">
           <p>{text || 'Tap measurements and signs'}</p>
-          <div><p className="out" role="status">{wrong}</p><b>{value === null ? '--' : `= ${written(value)}`}</b></div>
+          <div><p className="out" role="status">{wrong}</p><b>{value === null ? '--' : `= ${written(value)}${!typed && (unit === 'oz' || unit === 'in') ? ` ${unit}` : ''}`}</b></div>
         </div>
         <div className="fh-signs">
           {['(', ')', '+', '−', '÷'].map(op => <button key={op} onClick={() => add({ op })}>{op}</button>)}
@@ -159,7 +199,7 @@ function Calculator({ house, change, count, isOld, onClose, say, wrong, setWrong
         ) : (
           <div className="ph-row">
             <button onClick={() => setOwn({ name: '', value: '', unit: 'blocks' })}>+ My own</button>
-            {measurements.length > 0 && <button onClick={() => change(h => ({ ...h, measurements: [] }))}>Clear all</button>}
+            {measurements.length > 0 && <button onClick={() => { setWrong(''); change(h => ({ ...h, measurements: [], formula: [] })) }}>Clear all</button>}
           </div>
         )}
       </div>
@@ -193,6 +233,9 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
   // How many blocks a measurement was about. When that has changed since, the measurement is old.
   const now = (kind) => ({ living: seen.living, bath: seen.bath, pad: onPad }[kind] ?? count(kind))
   const isOld = (m) => !!m.kind && m.kind !== 'total' && m.kind !== 'pad' && now(m.kind) !== m.was
+
+  // Where all blocks are. When one has moved, the total has to be counted again, although it stays 28.
+  const places = [seen.living, seen.bath, count('toybox'), count('tub'), count('rug'), count('garden')].join()
 
   const save = (name, value, unit, kind) => {
     const first = !measurements.some(m => m.kind === kind)
@@ -245,8 +288,8 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     if (target === 'tub') {
       if (count('tub') >= TUB_HOLDS) {
         // Without two levels, what one block adds can't be found any more
-        const stuck = game && new Set(measurements.filter(m => m.kind === 'tub').map(m => m.value)).size < 2
-        return setMessage(`The tub is full to the rim.${stuck ? ' Reset, and measure before you add blocks.' : ''}`)
+        const levels = new Set(measurements.filter(m => m.kind === 'tub').map(m => m.value))
+        return setMessage(`The tub is full to the rim.${!game || levels.size > 1 ? '' : levels.size && !levels.has(level) ? ' Save this height too. How many blocks did you add?' : ' Reset, and measure before you add blocks.'}`)
       }
       put(id, 'tub')
       return setMessage('Splash! It is gone in the dirty water, but the water rose.')
@@ -256,6 +299,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       put(id, other(room), freePlace(other(room)))
       return setMessage(`The block is now in the ${ROOMS[other(room)].slice(3).trim().toLowerCase()}.`)
     }
+    if (onPad === 1 && blocks.find(b => b.id === id).at === 'pad') setMessage('The scale is free again.')
     const floor = floorRef.current.getBoundingClientRect()
     const size = blockSize()
     put(id, room, {
@@ -341,9 +385,18 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
     ['tub', '🛁', results.tub?.value ?? null, count('tub'), 'Bathtub'],
     ['total', '🎯', results.total?.value ?? null, TOTAL, 'Total'],
   ]
-  // Another target starts afresh after a wrong sum
-  const aim = (target) => { change(h => ({ ...h, target, formula: wrong ? [] : h.formula })); setWrong('') }
-  const calculate = (target) => { if (target !== house.target) aim(target); setCalculating(true) }
+  const solved = (key) => {
+    const result = results[key]
+    return !!result && Math.abs(result.value - (key === 'total' ? TOTAL : count(key))) < 0.01 && (key !== 'total' || result.places === places)
+  }
+  const aim = (target) => { change(h => ({ ...h, target })); setWrong('') }
+  // Another target, chosen at the top, starts afresh after a wrong sum
+  const calculate = (target) => {
+    if (target !== house.target) { if (wrong) change(h => ({ ...h, formula: [] })); aim(target) }
+    setCalculating(true)
+  }
+  // The calculator opens for what is not found yet, first for the room where the player is
+  const next = () => ((room === 'bath' ? ['tub', 'toybox'] : ['toybox', 'tub']).find(key => !solved(key) && measurements.some(m => m.kind === key))) || (solved('toybox') && solved('tub') ? 'total' : house.target)
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
@@ -391,7 +444,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       <div className="fh-account">
         {account.map(([key, icon, value, truth, label]) => (
           <button
-            key={key} className={`${truth === null ? 'counted' : 'found'} ${key === 'total' && value === TOTAL ? 'won' : ''}`} aria-label={label}
+            key={key} className={`${truth === null ? 'counted' : 'found'} ${key === 'total' && value === TOTAL && results.total.places === places ? 'won' : ''}`} aria-label={label}
             onClick={() => {
               if (truth !== null) return calculate(key)
               if (value === null) { go(key); return setMessage('Open the door to count the blocks inside.') }
@@ -399,7 +452,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
             }}
           >
             <small>{icon}{truth === null ? <i> seen</i> : key === 'total' ? ' of 28' : ''}</small>
-            <b>{value === null ? (truth === null ? '--' : '?') : written(value)}{truth !== null && value !== null && (results[key].missing ? '' : isOld(results[key]) ? <i> old</i> : Math.abs(value - truth) < 0.01 ? ' ✅' : ' ❌')}</b>
+            <b>{value === null ? (truth === null ? '--' : '?') : written(value)}{truth !== null && value !== null && (results[key].missing ? '' : isOld(results[key]) ? <i> old</i> : key === 'total' && value === TOTAL && results.total.places !== places ? <i>?</i> : Math.abs(value - truth) < 0.01 ? ' ✅' : ' ❌')}</b>
           </button>
         ))}
       </div>
@@ -477,7 +530,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
       <p className="fh-message" role="status">{message}</p>
 
       <div className="fh-tools">
-        <button className="ph-violet" onClick={() => setCalculating(true)}>🧮 Calculator{measurements.length ? ` (${measurements.length})` : ''}</button>
+        <button className="ph-violet" onClick={() => calculate(house.formula.length ? house.target : next())}>🧮 Calculator{measurements.length ? ` (${measurements.length})` : ''}</button>
         <button
           className={`ph-fit ${sure ? 'ph-stop' : ''}`} onBlur={() => setSure(false)}
           onClick={() => {
@@ -488,7 +541,7 @@ export default function FeynmanHouse({ game, house, setHouse, onBack }) {
         <button className="ph-fit" onClick={onBack}>{game ? 'Rules' : 'Guide'}</button>
       </div>
 
-      {calculating && <Calculator house={house} change={change} count={count} isOld={isOld} say={setMessage} wrong={wrong} setWrong={setWrong} aim={aim} onClose={() => setCalculating(false)} />}
+      {calculating && <Calculator house={house} change={change} count={count} now={now} places={places} solved={solved} isOld={isOld} say={setMessage} wrong={wrong} setWrong={setWrong} aim={aim} onClose={() => setCalculating(false)} />}
     </div>
   )
 }
