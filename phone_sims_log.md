@@ -132,3 +132,6 @@ Checked at 360x560, 412x780, 640x280 and 863x330, with touch.
   sum doesn't replace a right answer. Dividing by the weight of two blocks gets its own hint.
 - A fourth judge: 12 + 2 + (31 − 16) ÷ 3 + 4 is as good a count of the places so far as 12 + 2 + 5 + 4, and now gets the
   same answer, "5 blocks missing". Two water levels with several blocks between them get their own hint.
+- A fifth judge, on the live site: held up, nothing that must be fixed. Two small things were taken over: forgetting the
+  weight of the empty box, or the water without blocks, gets its own hint; and in the full tub it is Dennis who takes a
+  block out.
