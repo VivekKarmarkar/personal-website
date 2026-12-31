@@ -103,16 +103,24 @@ export function AxesDiagram() {
 
 /* ── 3. Keeping software true to its math ─────────────────────── */
 
+// A stack of disks, the usual sign for a database
+const Disks = () => (
+  <g className="ob-disks">
+    {[7, 0, -7].map(y => <path key={y} d={`M-12 ${y - 3}V${y + 3}A12 4 0 0 0 12 ${y + 3}V${y - 3}A12 4 0 0 0 -12 ${y - 3}A12 4 0 0 0 12 ${y - 3}`} />)}
+  </g>
+)
+
 export function ProofLoopDiagram() {
   return (
     <Loop
-      label="Diagram: formal math, verified in Lean, and software sit side by side. The agent above them has a feedback loop with each. A deterministic translator below them takes the formal math to the software and sends errors up to the agent. An arrow around everything says the entire thing is a feedback loop"
-      height={452}
+      label="Diagram: formal math, verified in Lean, and software sit side by side. The agent above them has a feedback loop with each. A deterministic translator below them goes both ways, from the math to the software and from the software to the math, and sends errors up to the agent. An arrow around everything says the entire thing is a feedback loop. That whole loop is connected to hardware, with a stopwatch and a runner beside it, because it has to be fast"
+      height={612}
       nodes={{
         agent: { x: 110, y: 40, w: 140, icon: '🤖', label: 'The agent' },
         math: { x: 24, y: 190, w: 140, h: 84, icon: '📐', label: 'Formal math', note: '✓ Verified in Lean' },
         software: { x: 196, y: 190, w: 140, h: 84, icon: '💻', label: 'Software' },
         translator: { x: 100, y: 340, w: 160, icon: '⚙️', label: 'Deterministic translator' },
+        hardware: { x: 110, y: 510, w: 140, icon: <Disks />, label: 'Hardware' },
       }}
       lines={{
         around: 'M180 10H330Q350 10 350 30V422Q350 442 330 442H30Q10 442 10 422V30Q10 10 30 10Z',
@@ -120,9 +128,13 @@ export function ProofLoopDiagram() {
         proved: 'M64 190L150 104',
         code: 'M238 104L324 190',
         coded: 'M296 190L210 104',
-        take: 'M59 274L125 340',
-        give: 'M235 340L301 274',
+        fromMath: 'M50 274L116 340',
+        toMath: 'M144 340L78 274',
+        toSoftware: 'M216 340L282 274',
+        fromSoftware: 'M310 274L244 340',
         errors: 'M180 340V104',
+        run: 'M166 442V510',
+        ran: 'M194 510V442',
       }}
       tips={[
         ['around', 180, 10, 0],
@@ -131,16 +143,26 @@ export function ProofLoopDiagram() {
         ['proved', 107, 147, -45],
         ['code', 281, 147, 45],
         ['coded', 253, 147, -135],
-        ['take', 92, 307, 45],
-        ['give', 268, 307, -45],
+        ['fromMath', 83, 307, 45],
+        ['toMath', 111, 307, -135],
+        ['toSoftware', 249, 307, -45],
+        ['fromSoftware', 277, 307, 135],
         ['errors', 180, 147, -90],
+        ['run', 166, 476, 90],
+        ['ran', 194, 476, -90],
       ]}
       notes={[
         { x: 188, y: 180, text: 'errors', anchor: 'start' },
         { x: 180, y: 428, text: 'the entire thing is a feedback loop' },
+        { x: 180, y: 600, text: 'it runs on hardware, and it needs to be fast' },
       ]}
-      back={['proved', 'coded', 'errors']}
-      seconds={{ around: 9, errors: 2.4 }}
-    />
+      back={['proved', 'coded', 'errors', 'toMath', 'fromSoftware', 'ran']}
+      seconds={{ around: 9, errors: 2.4, run: 1, ran: 1 }}
+    >
+      <text x="62" y="555" fontSize="36">⏱️</text>
+      {/* The runner emoji faces left, so it is turned around */}
+      <text transform="translate(304 555) scale(-1 1)" fontSize="36">🏃</text>
+      <path d="M264 532H280M258 543H276M264 554H280" className="ob-speed" />
+    </Loop>
   )
 }

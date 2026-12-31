@@ -74,8 +74,9 @@ export default function WillItBecomeObsolete() {
         <section>
           <h2>The verification axis</h2>
           <p>Even if the model gets really good and gets everything correct, a feedback loop that verifies things will still help. The example I keep thinking about is software that depends strongly on a piece of math. The math describes what you want, and the software is an implementation of it.</p>
-          <p>Say you translate that math into a formally verified version, in something like Lean. Then you want a deterministic engine that sits between Lean and the software.</p>
+          <p>Say you translate that math into a formally verified version, in something like Lean. Then you want a deterministic engine that sits between Lean and the software. There’s no strict direction to it: it can go from the math to the software, or from the software back to the math.</p>
           <ProofLoopDiagram />
+          <p>And having the loop isn’t enough. All of it runs on hardware, and it needs to be fast.</p>
           <p>Regardless of how good the models get, a loop like that would keep the software consistent with the math, as long as the formal version says what you meant. We haven’t built this. I think it’s an interesting feedback loop to think about going forward.</p>
         </section>
 
