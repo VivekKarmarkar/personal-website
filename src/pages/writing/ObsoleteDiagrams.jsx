@@ -8,25 +8,29 @@ export function BreakdownDiagram() {
   return (
     <StepFlow
       label="Interactive diagram: from the Sora clip to understanding the story, writing the rest, making the audio and making the video, with a feedback loop between audio and video"
-      height={456}
+      height={478}
       nodes={{
         clip: { x: 100, y: 12, w: 160, icon: '🎬', label: 'The Sora clip', step: 0 },
         story: { x: 100, y: 112, w: 160, icon: '🧠', label: 'Understand the story', step: 0 },
         plot: { x: 100, y: 212, w: 160, icon: '✍️', label: 'Write the rest', step: 1 },
-        audio: { x: 14, y: 322, w: 150, icon: '🔊', label: 'Make the audio', step: 2 },
-        video: { x: 196, y: 322, w: 150, icon: '🎥', label: 'Make the video', step: 3 },
+        audio: { x: 14, y: 350, w: 150, icon: '🔊', label: 'Make the audio', step: 2 },
+        video: { x: 196, y: 350, w: 150, icon: '🎥', label: 'Make the video', step: 3 },
       }}
       lines={{
         watch: 'M180 76V112',
         write: 'M180 176V212',
-        speak: 'M150 276C150 300 89 296 89 322',
-        film: 'M210 276C210 300 271 296 271 322',
-        there: 'M70 386C70 440 290 440 290 386',
-        back: 'M252 386C252 416 108 416 108 386',
+        speak: 'M130 276C130 312 52 304 52 350',
+        film: 'M230 276C230 312 308 304 308 350',
+        there: 'M100 414C100 458 260 458 260 414',
+        back: 'M260 350C260 306 100 306 100 350',
       }}
+      tips={[
+        ['there', 180, 447, 0],
+        ['back', 180, 317, 180],
+      ]}
       notes={[
         { x: 268, y: 248, text: 'stays fixed', anchor: 'start' },
-        { x: 180, y: 446, text: 'feedback loop' },
+        { x: 180, y: 472, text: 'feedback loop' },
       ]}
       steps={[
         { title: 'Do you understand the story?', nodes: ['clip', 'story'], lines: ['watch'],
@@ -102,36 +106,50 @@ export function AxesDiagram() {
 export function ProofLoopDiagram() {
   return (
     <StepFlow
-      label="Interactive diagram: the math becomes a formally verified version in Lean, an agent writes the software, a deterministic translator carries the software to the proof, and if the proof crashes the agent has to fix the software"
-      height={384}
+      label="Interactive diagram: formal math, verified in Lean, and software sit side by side. The agent above them has a feedback loop with each. A deterministic translator below them takes the formal math to the software and sends errors up to the agent. An arrow around everything says the entire thing is a feedback loop"
+      height={452}
       nodes={{
-        math: { x: 14, y: 12, w: 150, icon: '📐', label: 'The math', step: 0 },
-        lean: { x: 14, y: 122, w: 150, icon: '📜', label: 'Verified in Lean', step: 0 },
-        agent: { x: 188, y: 12, w: 150, icon: '🤖', label: 'The agent', step: 1 },
-        software: { x: 188, y: 122, w: 150, icon: '💻', label: 'The software', step: 1 },
-        translator: { x: 188, y: 232, w: 150, icon: '⚙️', label: 'Deterministic translator', step: 2 },
-        check: { x: 14, y: 232, w: 150, icon: '⚖️', label: 'Does the proof hold?', step: 3 },
+        agent: { x: 110, y: 40, w: 140, icon: '🤖', label: 'The agent', step: 1 },
+        math: { x: 24, y: 190, w: 140, h: 84, icon: '📐', label: 'Formal math', note: '✓ Verified in Lean', step: 0 },
+        software: { x: 196, y: 190, w: 140, h: 84, icon: '💻', label: 'Software', step: 1 },
+        translator: { x: 100, y: 340, w: 160, icon: '⚙️', label: 'Deterministic translator', step: 2 },
       }}
       lines={{
-        formalize: 'M89 76V122',
-        code: 'M263 76V122',
-        translate: 'M263 186V232',
-        compare: 'M188 264H164',
-        proof: 'M89 186V232',
-        crash: 'M89 296V330Q89 340 99 340H342Q352 340 352 330V54Q352 44 338 44',
+        around: 'M180 10H330Q350 10 350 30V422Q350 442 330 442H30Q10 442 10 422V30Q10 10 30 10Z',
+        prove: 'M122 104L36 190',
+        proved: 'M64 190L150 104',
+        code: 'M238 104L324 190',
+        coded: 'M296 190L210 104',
+        take: 'M59 274L125 340',
+        give: 'M235 340L301 274',
+        errors: 'M180 340V104',
       }}
-      notes={[{ x: 220, y: 362, text: 'the proof crashes: fix the software' }]}
+      tips={[
+        ['around', 180, 10, 0],
+        ['around', 180, 442, 180],
+        ['prove', 79, 147, 135],
+        ['proved', 107, 147, -45],
+        ['code', 281, 147, 45],
+        ['coded', 253, 147, -135],
+        ['take', 92, 307, 45],
+        ['give', 268, 307, -45],
+        ['errors', 180, 147, -90],
+      ]}
+      notes={[
+        { x: 188, y: 180, text: 'errors', anchor: 'start' },
+        { x: 180, y: 428, text: 'the entire thing is a feedback loop' },
+      ]}
       steps={[
-        { title: 'Verify the math first', nodes: ['math', 'lean'], lines: ['formalize'],
-          text: 'The piece of math gets a formally verified version, in Lean or something like it. The agent can write it, or it already exists.' },
-        { title: 'The agent writes the software', nodes: ['agent', 'software'], lines: ['code'],
-          text: 'The software is meant to be an implementation of that math.' },
-        { title: 'Translate the software back', nodes: ['software', 'translator'], lines: ['translate', 'compare'],
-          text: 'The translator was designed beforehand and it’s deterministic. So no new, stochastic judgment gets exercised here.' },
-        { title: 'Check it against the proof', nodes: ['lean', 'check'], lines: ['proof', 'compare'],
-          text: 'If the proof holds, the software reflects the math.' },
-        { title: 'If the proof crashes, you’re in trouble', nodes: ['check', 'agent'], lines: ['crash'],
-          text: 'The software is not reflecting what it should. The agent has to go back and fix it, however good the model is.' },
+        { title: 'Verify the math first', nodes: ['agent', 'math'], lines: ['prove', 'proved'],
+          text: 'The piece of math gets a formally verified version, in Lean or something like it. The agent can write it and fix it until the proof holds, or it already exists.' },
+        { title: 'The agent writes the software', nodes: ['agent', 'software'], lines: ['code', 'coded'],
+          text: 'The software is meant to be an implementation of that math. The agent can edit both.' },
+        { title: 'The translator ties the two together', nodes: ['math', 'translator', 'software'], lines: ['take', 'give'],
+          text: 'It sits between the formal math and the software. It was designed beforehand and it’s deterministic, so no new, stochastic judgment gets exercised here.' },
+        { title: 'If the proof crashes, the agent hears about it', nodes: ['translator', 'agent'], lines: ['errors'],
+          text: 'Then the software is not reflecting what it should. The errors go straight up to the agent, one way, and it has to go back and fix things, however good the model is.' },
+        { title: 'The entire thing is a feedback loop', nodes: ['agent', 'math', 'software', 'translator'], lines: ['around'],
+          text: 'It goes around until the software reflects the math.' },
       ]}
     />
   )

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
 import BackToWriting from '../../components/BackToWriting'
 import Layout from '../../components/Layout'
 import { AxesDiagram, BreakdownDiagram, ProofLoopDiagram } from './ObsoleteDiagrams'
@@ -52,15 +53,15 @@ export default function WillItBecomeObsolete() {
         <section>
           <h2>So, does it become obsolete?</h2>
           <p>With models getting better, I think it would. What wouldn’t become obsolete, I think, is packaging these things. Imagine a file called philosophy.md that you hand to the model:</p>
-          <figure className="ob-file">
-            <figcaption>philosophy.md</figcaption>
+          <details className="ob-file">
+            <summary>philosophy.md <ChevronDown size={18} aria-hidden="true" /></summary>
             <div>
               <p><strong>If you get stuck, break the problem down.</strong> Get the smaller pieces to work, then move to the other pieces.</p>
               <p><strong>Use what worked to fix what didn’t.</strong> Sometimes it comes down to how a human perceives it. Then show the human, and use their feedback to alter your strategy.</p>
               <p><strong>If pieces depend on each other, create a feedback loop between them.</strong> If someone can give you an external feedback loop, that’s better.</p>
               <p><strong>Exercise your own discretion and judgment.</strong></p>
             </div>
-          </figure>
+          </details>
         </section>
 
         <section>

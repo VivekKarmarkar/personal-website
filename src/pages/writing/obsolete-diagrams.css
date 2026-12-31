@@ -41,7 +41,12 @@
 }
 
 .ob-file { margin: 2rem 0; border: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); border-radius: 14px; overflow: hidden; }
-.ob-file figcaption { padding: 10px 18px; border-bottom: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--color-dark-muted); }
+.ob-file summary { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; list-style: none; cursor: pointer; font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--color-dark-muted); }
+.ob-file summary::-webkit-details-marker { display: none; }
+.ob-file summary:hover { color: var(--color-dark-text); }
+.ob-file summary svg { transition: transform 0.2s; }
+.ob-file[open] summary { border-bottom: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); }
+.ob-file[open] summary svg { transform: rotate(180deg); }
 .ob-file > div { padding: 18px; }
 .prose-medium .ob-file p { margin: 0; font-size: 16px; line-height: 1.65; }
 .prose-medium .ob-file p + p { margin-top: 14px; }

@@ -42,6 +42,10 @@
 .cf-line { fill: none; stroke: var(--cf-edge); stroke-width: 2; transition: stroke 0.3s; }
 .cf-line.cf-on { stroke: var(--cf-ask); }
 .cf-line.cf-on.cf-back { stroke: var(--cf-done); }
+.cf-tip { fill: var(--color-dark-muted); transition: fill 0.3s; }
+.cf-tip.cf-on { fill: var(--cf-ask); }
+.cf-tip.cf-on.cf-back { fill: var(--cf-done); }
+.cf-canvas .cf-check { font-size: 11px; font-weight: 700; fill: var(--cf-done); }
 .cf-dot { fill: var(--cf-ask); }
 .cf-dot.cf-back { fill: var(--cf-done); }
 

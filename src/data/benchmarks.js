@@ -5,7 +5,7 @@ export const benchmarks = [
     title: 'NetflixBench',
     description: 'Can GPT Astra 6.3 watch ten seconds of a Hindi thriller and make the rest of the episode? One old Sora clip, about twenty takes.',
     model: 'GPT Astra 6.3',
-    capability: 'Audio & video understanding',
+    capability: ['Audio understanding', 'Video understanding'],
     space: 'DevRel',
     url: '/benchmarks/netflix-bench',
     color: '#ff9f97',

@@ -5,7 +5,10 @@ import BenchLayout from '../components/BenchLayout'
 import { benchmarks } from '../data/benchmarks'
 
 function Tag({ bench, kind }) {
-  return <span className={`bench-tag bench-tag-${kind} whitespace-nowrap rounded-full border px-2.5 py-0.5`}>{bench[kind]}</span>
+  // Most have one word per kind. A bench that tests two capabilities has a tag for each.
+  return [bench[kind]].flat().map(word => (
+    <span key={word} className={`bench-tag bench-tag-${kind} whitespace-nowrap rounded-full border px-2.5 py-0.5`}>{word}</span>
+  ))
 }
 
 function BenchmarkCard({ bench }) {
