@@ -17,14 +17,14 @@ export const simDemos = {
     shows: 'Claude launches the ball at 45°, then steeper and faster, then with air resistance, and finally into a headwind that blows it back past where it started. At the end Claude collects the data of a flight and downloads it.',
   },
   'matrix-transforms': {
-    youtubeId: null,
+    youtubeId: 'y3W0TOIS8VM',
     width: 1920,
     height: 1080,
     about: 'A ball made of points shows what a 3×3 matrix does to space. Choose a rotation, a uniform scale or a non-uniform scale, move the sliders, and watch the points and the numbers in the matrix change together.',
     shows: 'Claude rotates the ball about two axes, makes it smaller and larger, stretches it into an ellipsoid with a different scale on each axis, and turns the camera to look at it from other sides.',
   },
   'neural-net-lego': {
-    youtubeId: null,
+    youtubeId: 'LkeZatdYHJY',
     width: 1920,
     height: 1200,
     about: 'Build a neural network like Lego: add layers, add neurons and pick the activation functions. The code for your network appears beside it, in JAX, PyTorch, TensorFlow or Julia.',
@@ -46,7 +46,7 @@ export const simDemos = {
     shows: 'Claude tries a smooth and an oscillating sequence, then plays Challenge Mode on the noisy one. With ε = 0.273, Claude clicks points to check them, sees that n = 46 is still outside, answers N = 47, and wins.',
   },
   'feynman-conservation': {
-    youtubeId: null,
+    youtubeId: 'pbjst-4dAPk',
     width: 1728,
     height: 1080,
     isGame: true,
