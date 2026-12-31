@@ -271,3 +271,5 @@ Source: Vivek's dictation, and `netflix_bench_context.md` in the assistant's Goo
 **Videos:** Take 20 is on YouTube (Physics Animated). The Sora clip is `public/netflix-bench/sora-clip.mp4`, compressed from the original, with Sora's watermark left in.
 **Reusable:** `src/pages/writing/StepFlow.jsx` plays any diagram step by step, in the look of `CloudFlowDiagram`. A diagram is data: nodes, lines, notes and steps.
 **"Minimal use" of video models:** the film's own notes say that one approach to the door came from an image-to-video model, so don't write that it used none.
+
+**Tag rules (Vivek, 30 December 2026):** models are orange, capabilities blue, the audience (DevRel) green. One capability per tag, never a combined one, and `capability` can be a list. "Claude Code Cloud" counts as a capability, so the `platform` field is gone. On phones each kind has its own line, across the whole card, so that two capabilities fit side by side.

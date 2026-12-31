@@ -4,37 +4,35 @@ import BenchIcon from '../components/BenchIcon'
 import BenchLayout from '../components/BenchLayout'
 import { benchmarks } from '../data/benchmarks'
 
-function Tag({ bench, kind }) {
-  // Most have one word per kind. A bench that tests two capabilities has a tag for each.
-  return [bench[kind]].flat().map(word => (
-    <span key={word} className={`bench-tag bench-tag-${kind} whitespace-nowrap rounded-full border px-2.5 py-0.5`}>{word}</span>
-  ))
+// One line of tags of one kind. Models are orange, capabilities blue, and the space (the audience) green.
+function Tags({ bench, kind }) {
+  return (
+    <span className="flex flex-wrap gap-2">
+      {[bench[kind]].flat().map(word => (
+        <span key={word} className={`bench-tag bench-tag-${kind} whitespace-nowrap rounded-full border px-2.5 py-0.5`}>{word}</span>
+      ))}
+    </span>
+  )
 }
 
 function BenchmarkCard({ bench }) {
   return (
     <Link
       to={bench.url}
-      className="flex items-center gap-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-4 transition-colors hover:border-neutral-500 hover:bg-neutral-900/50"
+      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-4 transition-colors hover:border-neutral-500 hover:bg-neutral-900/50"
     >
-      <BenchIcon bench={bench} />
-      <span className="min-w-0 flex-1">
+      <span className="sm:row-span-2"><BenchIcon bench={bench} /></span>
+      <span>
         <span className="block text-lg font-semibold leading-snug">{bench.title}</span>
         <span className="mt-1 block text-sm leading-relaxed text-dark-muted">{bench.description}</span>
-        {/* Phones: model (and platform, if there is one) on its own line, capability and space together below, however long the words are.
-            The row may run under the chevron so that it fits. Wider screens: all in one row. */}
-        <span className="-mr-9 mt-2 flex flex-col items-start gap-2 text-xs sm:mr-0 sm:flex-row">
-          <span className="flex flex-wrap gap-2">
-            <Tag bench={bench} kind="model" />
-            {bench.platform && <Tag bench={bench} kind="platform" />}
-          </span>
-          <span className="flex flex-wrap gap-2 max-[349px]:flex-col max-[349px]:items-start">
-            <Tag bench={bench} kind="capability" />
-            <Tag bench={bench} kind="space" />
-          </span>
-        </span>
       </span>
-      <ChevronRight size={20} className="flex-shrink-0 text-dark-muted" aria-hidden="true" />
+      <ChevronRight size={20} className="text-dark-muted sm:row-span-2" aria-hidden="true" />
+      {/* Phones: one line per kind, across the whole card, so that two capabilities fit side by side. Wider screens: all in one row. */}
+      <span className="col-span-3 mt-3 flex flex-col items-start gap-2 text-xs sm:col-span-1 sm:col-start-2 sm:mt-2 sm:flex-row">
+        <Tags bench={bench} kind="model" />
+        <Tags bench={bench} kind="capability" />
+        <Tags bench={bench} kind="space" />
+      </span>
     </Link>
   )
 }
