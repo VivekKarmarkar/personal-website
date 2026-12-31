@@ -86,6 +86,14 @@ export default function WillItBecomeObsolete() {
           <p>I think the problem space needs to keep getting richer for humans to actually collaborate with AI in the future. Which means you need to work on your deep fundamental knowledge, and on your understanding of various ideas and directions.</p>
           <p>Then there’s the other end of the axis, understanding what happened. With a movie, maybe later anyone could direct it, the movie would be good, and there’s nothing much to understand. In scientific domains, it might matter a lot more.</p>
         </section>
+
+        <section>
+          <h2>Two directions for science</h2>
+          <p>Scientific domains are also where that loop between the math and the software matters. People are already thinking in this direction.</p>
+          <p>One is <a href="https://arxiv.org/abs/2602.22631" target="_blank" rel="noopener noreferrer">TorchLean</a>. It’s a PyTorch-style framework inside Lean, where you can write a neural network, run it, and prove things about it. That includes physics-informed networks. Its authors say themselves that it isn’t trying to compete with PyTorch on speed.</p>
+          <p>The other is <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer">Rattle</a>, by Anthropic. It’s a Rust-like language, so it goes for memory safety and speed, and you can also prove that a program does what it’s supposed to do. The proofs are written in Anthropic’s own proof assistant, which is similar to Lean. But it’s a research preview on GitHub: it hasn’t been security audited, and Anthropic says not to use it in production.</p>
+          <p>So neither one is the finished answer, but I think they’re two directions to think about, particularly for scientific machine learning. There, the math is what you care about, and the software has to stay true to it. That’s why this matters for scientific domains.</p>
+        </section>
       </article>
     </Layout>
   )
