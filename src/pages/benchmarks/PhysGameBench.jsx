@@ -76,7 +76,7 @@ export default function PhysGameBench() {
           {/* Vivek's write-up, condensed from his dictation */}
           <div className="mt-4 space-y-3">
             <p>
-              Can Opus 5.6, in Claude Code Projects on its own cloud computer, go to three websites with playable physics games and actually play them? And can it then show me how it played: record its screen, make the music with the ElevenLabs MCP, combine the two into a video, edit that video, upload it to YouTube, write a web page and put it in the right place on my website?
+              Can Claude Opus 5.6, in Claude Code Projects on its own cloud computer, go to three websites with playable physics games and actually play them? And can it then show me how it played: record its screen, make the music with the ElevenLabs MCP, combine the two into a video, edit that video, upload it to YouTube, write a web page and put it in the right place on my website?
             </p>
             <p>
               That tests a lot of things at once. Can the cloud computer reach all these websites? Does Claude have the computer use capabilities to play the games, and the intelligence to play them easily and explain them clearly? And does the custom harness I’ve set up in the cloud, with its skills, MCPs and API keys, work for it?

@@ -59,6 +59,9 @@
 .cf-node:hover rect { stroke: var(--color-dark-muted); }
 .cf-node.cf-on rect { stroke: var(--cf-ask); stroke-width: 2.5; }
 .cf-node:focus-visible rect { stroke: var(--color-dark-text); stroke-width: 3; }
+/* A picture that only moves: nothing to tap, no text beside it */
+.cf-node.cf-still { cursor: auto; }
+.cf-node.cf-still:hover rect { stroke: var(--cf-edge); }
 .cf-laptop { opacity: 0.5; }
 .cf-laptop rect { stroke-dasharray: 4 4; }
 
@@ -96,5 +99,6 @@
 
 @media (min-width: 700px) {
   .cf { grid-template-columns: 370px 1fr; align-items: center; padding: 24px 20px; }
+  .cf-loop { grid-template-columns: 1fr; }
   .cf-detail { min-height: 215px; }
 }

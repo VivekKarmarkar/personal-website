@@ -15,8 +15,8 @@ export const benchmarks = [
   {
     id: 'phys-game-bench',
     title: 'PhysGameBench',
-    description: 'Can Opus 5.6 play physics games on its own cloud computer, and film how it did it? Eleven games, three websites.',
-    model: 'Opus 5.6',
+    description: 'Can Claude Opus 5.6 play physics games on its own cloud computer, and film how it did it? Eleven games, three websites.',
+    model: 'Claude Opus 5.6',
     capability: ['Agentic AI', 'Claude Code Cloud'],
     space: 'DevRel',
     url: '/benchmarks/phys-game-bench',

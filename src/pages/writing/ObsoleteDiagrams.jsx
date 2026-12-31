@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import StepFlow from './StepFlow'
+import StepFlow, { Loop } from './StepFlow'
 import './obsolete-diagrams.css'
 
 /* ── 1. Breaking the problem down ─────────────────────────────── */
@@ -105,14 +105,14 @@ export function AxesDiagram() {
 
 export function ProofLoopDiagram() {
   return (
-    <StepFlow
-      label="Interactive diagram: formal math, verified in Lean, and software sit side by side. The agent above them has a feedback loop with each. A deterministic translator below them takes the formal math to the software and sends errors up to the agent. An arrow around everything says the entire thing is a feedback loop"
+    <Loop
+      label="Diagram: formal math, verified in Lean, and software sit side by side. The agent above them has a feedback loop with each. A deterministic translator below them takes the formal math to the software and sends errors up to the agent. An arrow around everything says the entire thing is a feedback loop"
       height={452}
       nodes={{
-        agent: { x: 110, y: 40, w: 140, icon: '🤖', label: 'The agent', step: 1 },
-        math: { x: 24, y: 190, w: 140, h: 84, icon: '📐', label: 'Formal math', note: '✓ Verified in Lean', step: 0 },
-        software: { x: 196, y: 190, w: 140, h: 84, icon: '💻', label: 'Software', step: 1 },
-        translator: { x: 100, y: 340, w: 160, icon: '⚙️', label: 'Deterministic translator', step: 2 },
+        agent: { x: 110, y: 40, w: 140, icon: '🤖', label: 'The agent' },
+        math: { x: 24, y: 190, w: 140, h: 84, icon: '📐', label: 'Formal math', note: '✓ Verified in Lean' },
+        software: { x: 196, y: 190, w: 140, h: 84, icon: '💻', label: 'Software' },
+        translator: { x: 100, y: 340, w: 160, icon: '⚙️', label: 'Deterministic translator' },
       }}
       lines={{
         around: 'M180 10H330Q350 10 350 30V422Q350 442 330 442H30Q10 442 10 422V30Q10 10 30 10Z',
@@ -139,18 +139,8 @@ export function ProofLoopDiagram() {
         { x: 188, y: 180, text: 'errors', anchor: 'start' },
         { x: 180, y: 428, text: 'the entire thing is a feedback loop' },
       ]}
-      steps={[
-        { title: 'Verify the math first', nodes: ['agent', 'math'], lines: ['prove', 'proved'],
-          text: 'The piece of math gets a formally verified version, in Lean or something like it. The agent can write it and fix it until the proof holds, or it already exists.' },
-        { title: 'The agent writes the software', nodes: ['agent', 'software'], lines: ['code', 'coded'],
-          text: 'The software is meant to be an implementation of that math. The agent can edit both.' },
-        { title: 'The translator ties the two together', nodes: ['math', 'translator', 'software'], lines: ['take', 'give'],
-          text: 'It sits between the formal math and the software. It was designed beforehand and it’s deterministic, so no new, stochastic judgment gets exercised here.' },
-        { title: 'If the proof crashes, the agent hears about it', nodes: ['translator', 'agent'], lines: ['errors'],
-          text: 'Then the software is not reflecting what it should. The errors go straight up to the agent, one way, and it has to go back and fix things, however good the model is.' },
-        { title: 'The entire thing is a feedback loop', nodes: ['agent', 'math', 'software', 'translator'], lines: ['around'],
-          text: 'It goes around until the software reflects the math.' },
-      ]}
+      back={['proved', 'coded', 'errors']}
+      seconds={{ around: 9, errors: 2.4 }}
     />
   )
 }

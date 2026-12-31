@@ -8,6 +8,9 @@ import './cloud-flow.css'
 // tips: [[line id, x, y, degrees]], arrowheads on the lines. 0 degrees points right
 // notes: [{ x, y, text, anchor }]
 // steps: [{ title, text, nodes: [ids], lines: [ids], back: [ids drawn in green] }]
+//
+// Loop is the same picture without steps: everything moves at once, and there is nothing to tap. back: [ids with a green dot],
+// seconds: { line id: how long its dot takes }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -18,9 +21,9 @@ function Node({ node, active, onSelect }) {
     e.preventDefault()
     onSelect()
   }
+  const tap = onSelect && { role: 'button', tabIndex: 0, 'aria-label': label, 'aria-pressed': active, onClick: onSelect, onKeyDown }
   return (
-    <g role="button" tabIndex={0} aria-label={label} aria-pressed={active}
-      className={active ? 'cf-node cf-on' : 'cf-node'} onClick={onSelect} onKeyDown={onKeyDown}>
+    <g {...tap} className={`cf-node${active ? ' cf-on' : ''}${tap ? '' : ' cf-still'}`}>
       <rect x={x} y={y} width={w} height={h} rx="12" />
       <text x={x + w / 2} y={y + 28} fontSize="20">{icon}</text>
       <text x={x + w / 2} y={y + 50} className="cf-label">{label}</text>
@@ -28,6 +31,37 @@ function Node({ node, active, onSelect }) {
     </g>
   )
 }
+
+function Dot({ path, seconds = 1.8, green }) {
+  if (reducedMotion) return null
+  return (
+    <circle r="4.5" className={green ? 'cf-dot cf-back' : 'cf-dot'}>
+      <animateMotion dur={`${seconds}s`} repeatCount="indefinite" path={path} />
+    </circle>
+  )
+}
+
+export function Loop({ label, height, nodes, lines, tips, notes, back = [], seconds = {} }) {
+  return (
+    <figure className="cf cf-loop" role="img" aria-label={label}>
+      <svg viewBox={`0 0 360 ${height}`} className="cf-canvas" aria-hidden="true">
+        {Object.entries(lines).map(([id, path]) => <path key={id} d={path} className="cf-line" />)}
+        <Tips tips={tips} />
+        <Notes notes={notes} />
+        {Object.entries(lines).map(([id, path]) => <Dot key={id} path={path} seconds={seconds[id]} green={back.includes(id)} />)}
+        {Object.entries(nodes).map(([id, node]) => <Node key={id} node={node} />)}
+      </svg>
+    </figure>
+  )
+}
+
+const Tips = ({ tips, tone = () => '' }) => tips.map(([id, x, y, degrees]) => (
+  <path key={id + x + y} d="M7 0L-5 -6.5V6.5Z" transform={`translate(${x} ${y}) rotate(${degrees})`} className={`cf-tip${tone(id)}`} />
+))
+
+const Notes = ({ notes }) => notes.map(note => (
+  <text key={note.text} x={note.x} y={note.y} className="cf-note" style={{ textAnchor: note.anchor }}>{note.text}</text>
+))
 
 export default function StepFlow({ label, height, nodes, lines, tips = [], notes = [], steps }) {
   const [step, setStep] = useState(0)
@@ -63,18 +97,9 @@ export default function StepFlow({ label, height, nodes, lines, tips = [], notes
         {Object.entries(lines).map(([id, path]) => (
           <path key={id} d={path} className={shown.includes(id) ? `cf-line cf-on${tone(id)}` : 'cf-line'} />
         ))}
-        {tips.map(([id, x, y, degrees]) => (
-          <path key={id + x + y} d="M7 0L-5 -6.5V6.5Z" transform={`translate(${x} ${y}) rotate(${degrees})`}
-            className={shown.includes(id) ? `cf-tip cf-on${tone(id)}` : 'cf-tip'} />
-        ))}
-        {notes.map(note => (
-          <text key={note.text} x={note.x} y={note.y} className="cf-note" style={{ textAnchor: note.anchor }}>{note.text}</text>
-        ))}
-        {!reducedMotion && shown.map(id => (
-          <circle key={step + id} r="4.5" className={`cf-dot${tone(id)}`}>
-            <animateMotion dur="1.8s" repeatCount="indefinite" path={lines[id]} />
-          </circle>
-        ))}
+        <Tips tips={tips} tone={id => (shown.includes(id) ? ` cf-on${tone(id)}` : '')} />
+        <Notes notes={notes} />
+        {shown.map(id => <Dot key={step + id} path={lines[id]} green={current.back?.includes(id)} />)}
         {Object.entries(nodes).map(([id, node]) => (
           <Node key={id} node={node} active={current.nodes.includes(id)} onSelect={() => show(node.step)} />
         ))}
