@@ -1,8 +1,18 @@
-import { Cloud, FlaskConical, KeyRound, Layers, Waypoints } from 'lucide-react'
+import { Clapperboard, Cloud, FlaskConical, KeyRound, Layers, Waypoints } from 'lucide-react'
 
 // One entry per piece of writing, newest first. Each becomes a card on /writing.
 // icon is any lucide-react icon, drawn in near-black on color, so pick a light color.
 export const writing = [
+  {
+    id: 'will-it-become-obsolete',
+    title: 'Will It Become Obsolete?',
+    description: 'What I did to help an AI finish a thriller, and what might outlast the next model',
+    date: '30 December 2026',
+    tags: ['agentic AI'],
+    url: '/writing/will-it-become-obsolete',
+    color: '#ff9f97',
+    icon: Clapperboard,
+  },
   {
     id: 'the-dream-architecture',
     title: 'The Dream Architecture',

@@ -265,3 +265,11 @@ Vivek found the simulations broken on his phone and remembered them working. The
 `SimNotice` is on all seven: phones say that phone mode is still in development, laptops in a split screen say to use fullscreen mode, and a full window says nothing. "Explore My Work" is left out of simulation pages on phones, because "Back to Simulations" is at the top.
 
 **The phone versions:** each simulation keeps its state and physics in its own file and hands them to a phone view beside it (`*Phone.jsx`, `GeneratorPhone.tsx`, `FeynmanHouse.jsx`), so the laptop's page is not touched. Shared parts are in `components/phone/`. What each game must show at the same moment, what was tried and what was thrown out: `phone_sims_log.md`. Read it before changing one of them.
+
+### NetflixBench and "Will It Become Obsolete?" — 2026-12-30 — fifth benchmark page, with an essay
+Source: Vivek's dictation, and `netflix_bench_context.md` in the assistant's Google Drive (written by the Codex session that made the film) for the facts. There is no standalone page or article. The bench page is `src/pages/benchmarks/NetflixBench.jsx`; the longer ideas are in the essay, `src/pages/writing/WillItBecomeObsolete.jsx`, and the two link to each other.
+**Videos:** Take 20 is on YouTube (Physics Animated). The Sora clip is `public/netflix-bench/sora-clip.mp4`, compressed from the original, with Sora's watermark left in.
+**Reusable:** `src/pages/writing/StepFlow.jsx` plays any diagram step by step, in the look of `CloudFlowDiagram`. A diagram is data: nodes, lines, notes and steps.
+**"Minimal use" of video models:** the film's own notes say that one approach to the door came from an image-to-video model, so don't write that it used none.
+
+**Tag rules (Vivek, 30 December 2026):** models are orange, capabilities blue, the audience (DevRel) green. One capability per tag, never a combined one, and `capability` can be a list. "Claude Code Cloud" counts as a capability, so the `platform` field is gone. On phones each kind has its own line, across the whole card, so that two capabilities fit side by side.
