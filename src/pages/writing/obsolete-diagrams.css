@@ -1,0 +1,47 @@
+/* The axes diagram and the philosophy.md file in "Will It Become Obsolete?" */
+.ob {
+  --ob-human: #fb923c;
+  --ob-verify: #4ade80;
+  --ob-spot: #fcd34d;
+  --ob-edge: #3a424d;
+  margin: 2.5rem 0;
+  padding: 20px 16px;
+  border: 1px solid var(--ob-edge);
+  border-radius: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+[data-theme="light"] .ob {
+  --ob-human: #c2410c;
+  --ob-verify: #15803d;
+  --ob-spot: #b45309;
+  --ob-edge: #cfd4da;
+}
+.ob svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.ob svg text { font-size: 13px; font-weight: 700; text-anchor: middle; }
+.ob-strong { fill: var(--color-dark-text); }
+.ob-capability { stroke: var(--color-dark-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.ob-tip { fill: var(--color-dark-muted); }
+.ob-plane { fill: color-mix(in srgb, var(--color-dark-text) 9%, transparent); stroke: var(--ob-edge); stroke-width: 1.5; }
+.ob-human { stroke: var(--ob-human); stroke-width: 2.5; }
+.ob-verify { stroke: var(--ob-verify); stroke-width: 2.5; }
+.ob-human-text { fill: var(--ob-human); }
+.ob-verify-text { fill: var(--ob-verify); }
+.ob-spot { fill: var(--ob-spot); }
+.ob figcaption { display: grid; gap: 12px; margin-top: 16px; }
+.prose-medium .ob p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--color-dark-muted); }
+.ob-slider { display: block; font-size: 14px; }
+.ob-name { font-weight: 700; }
+.ob-slider input { display: block; width: 100%; height: 36px; accent-color: var(--ob-human); cursor: pointer; }
+.ob-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--color-dark-muted); }
+@media (min-width: 640px) {
+  .ob { padding: 24px; }
+  .ob figcaption { grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+  .ob figcaption p { grid-column: 1 / -1; }
+}
+
+.ob-file { margin: 2rem 0; border: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); border-radius: 14px; overflow: hidden; }
+.ob-file figcaption { padding: 10px 18px; border-bottom: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--color-dark-muted); }
+.ob-file > div { padding: 18px; }
+.prose-medium .ob-file p { margin: 0; font-size: 16px; line-height: 1.65; }
+.prose-medium .ob-file p + p { margin-top: 14px; }

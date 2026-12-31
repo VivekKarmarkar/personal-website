@@ -1,6 +1,18 @@
 // One entry per mini benchmark, newest first. Each becomes a card on /benchmarks.
 export const benchmarks = [
   {
+    id: 'netflix-bench',
+    title: 'NetflixBench',
+    description: 'Can GPT Astra 6.3 watch ten seconds of a Hindi thriller and make the rest of the episode? One old Sora clip, about twenty takes.',
+    model: 'GPT Astra 6.3',
+    capability: 'Audio & video understanding',
+    space: 'DevRel',
+    url: '/benchmarks/netflix-bench',
+    color: '#ff9f97',
+    // A film clapperboard
+    icon: { viewBox: '0 0 38 38', path: 'M5 18h28v14H5zM5 18l-1-6 27-7 1 6zM14 9.5l4 5M23 7l4 5' },
+  },
+  {
     id: 'phys-game-bench',
     title: 'PhysGameBench',
     description: 'Can Opus 5.6 play physics games on its own cloud computer, and film how it did it? Eleven games, three websites.',
