@@ -10,7 +10,8 @@ import './cloud-flow.css'
 // steps: [{ title, text, nodes: [ids], lines: [ids], back: [ids drawn in green] }]
 //
 // Loop is the same picture without steps: everything moves at once, and there is nothing to tap. back: [ids with a green dot],
-// seconds: { line id: how long its dot takes }
+// seconds: { line id: how long its dot takes }. children are drawn on top.
+// An icon is an emoji, or an SVG element drawn around 0,0
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -25,7 +26,9 @@ function Node({ node, active, onSelect }) {
   return (
     <g {...tap} className={`cf-node${active ? ' cf-on' : ''}${tap ? '' : ' cf-still'}`}>
       <rect x={x} y={y} width={w} height={h} rx="12" />
-      <text x={x + w / 2} y={y + 28} fontSize="20">{icon}</text>
+      {typeof icon === 'string'
+        ? <text x={x + w / 2} y={y + 28} fontSize="20">{icon}</text>
+        : <g transform={`translate(${x + w / 2} ${y + 21})`}>{icon}</g>}
       <text x={x + w / 2} y={y + 50} className="cf-label">{label}</text>
       {note && <text x={x + w / 2} y={y + 70} className="cf-check">{note}</text>}
     </g>
@@ -41,7 +44,7 @@ function Dot({ path, seconds = 1.8, green }) {
   )
 }
 
-export function Loop({ label, height, nodes, lines, tips, notes, back = [], seconds = {} }) {
+export function Loop({ label, height, nodes, lines, tips, notes, back = [], seconds = {}, children }) {
   return (
     <figure className="cf cf-loop" role="img" aria-label={label}>
       <svg viewBox={`0 0 360 ${height}`} className="cf-canvas" aria-hidden="true">
@@ -50,6 +53,7 @@ export function Loop({ label, height, nodes, lines, tips, notes, back = [], seco
         <Notes notes={notes} />
         {Object.entries(lines).map(([id, path]) => <Dot key={id} path={path} seconds={seconds[id]} green={back.includes(id)} />)}
         {Object.entries(nodes).map(([id, node]) => <Node key={id} node={node} />)}
+        {children}
       </svg>
     </figure>
   )

@@ -40,6 +40,10 @@
   .ob figcaption p { grid-column: 1 / -1; }
 }
 
+/* The hardware under the feedback loop */
+.ob-disks { fill: #38bdf8; stroke: #075985; stroke-width: 1.5; }
+.ob-speed { fill: none; stroke: var(--color-dark-muted); stroke-width: 2.5; stroke-linecap: round; }
+
 .ob-file { margin: 2rem 0; border: 1px solid color-mix(in srgb, var(--color-dark-muted) 45%, transparent); border-radius: 14px; overflow: hidden; }
 .ob-file summary { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; list-style: none; cursor: pointer; font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--color-dark-muted); }
 .ob-file summary::-webkit-details-marker { display: none; }
